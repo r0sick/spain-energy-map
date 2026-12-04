@@ -179,11 +179,35 @@ a "TZ ID") are instead sourced from TransitionZero's Solar Asset Mapper under
 CC BY-NC 4.0 — **non-commercial use only** for those specific records. Don't
 drop this distinction if the dataset is ever filtered/re-exported.
 
-**Also evaluated, not integrated:** an open, OSM-derived academic dataset of
-wind/solar farm locations ("Harmonised global datasets of wind and solar
-farm locations and power", Dunnett et al. 2020) on Figshare — blocked
-automated access when checked; untried via a normal browser. GEM's own data
-already covers this ground, so there's no pressing need to chase it further.
+**Also evaluated, not integrated:**
+- An open, OSM-derived academic dataset of wind/solar farm locations
+  ("Harmonised global datasets of wind and solar farm locations and power",
+  Dunnett et al. 2020) on Figshare — blocked automated access when checked;
+  untried via a normal browser. GEM's own data already covers this ground,
+  so there's no pressing need to chase it further.
+- A similarly-named repo, `ningunaparte/spain-power-plants`, cites REE's own
+  ArcGIS FeatureServer (`georedservices.ree.es`) and MITECO's ELECTRA/RAIPEE
+  registry as alternative plant-location sources — checked, but REE's
+  terms require written authorization for reuse/extraction (not an open
+  data license like OMIE's or GEM's), so not pursued further.
+- REE's grid-access node endpoints
+  (`ree.es/es/access_grid/getnodes?vol={220,400}&group=GI`) — clean,
+  unauthenticated JSON (427 nodes @220kV, 161 @400kV), geographically
+  cross-checked against our OSM substations (~85% mutual overlap within
+  1km). The ~10% of REE nodes with no nearby OSM substation are
+  interesting (several are named after specific plants, e.g. "SAUCELLE
+  220" for the Saucelle hydro plant, suggesting these are
+  generation-interconnection points rather than general substations) but,
+  same issue as the ArcGIS lead: no stated reuse terms were found for this
+  endpoint specifically, and it's still served from `ree.es`'s domain
+  under that same restrictive general Aviso Legal. Not integrated pending
+  clarification from REE.
+- `tendido.org/centrales` — a well-presented independent map, but its own
+  plant pages state the per-plant data (name, capacity, operator) comes
+  from OpenStreetMap, not an independent source, and it only lists plants
+  ≥10MW by design. Neither property helps with the long tail of small,
+  internally-coded hydro/solar/wind UPs that's the actual gap here, so not
+  pursued further.
 
 ## Grid infrastructure: OpenStreetMap
 
