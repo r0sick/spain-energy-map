@@ -29,3 +29,10 @@ Thumbs.db
 # re-download from globalenergymonitor.org rather than version it.
 /data/manual_input/gem_power_tracker/*.xlsx
 
+# Per-UP, per-quarter-hour curtailment detail (~45MB/month) -- regenerable
+# from ESIOS via fetch_curtailment_by_agent.py, not meant to accumulate in
+# git history every month. The small agent-level rollup it also produces
+# (curtailment_by_agent.csv/.json) IS committed -- that's what the
+# dashboard actually reads.
+/data/processed/curtailment_by_up.csv
+

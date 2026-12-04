@@ -154,6 +154,12 @@
           <div class="row"><span class="line-sw" style="border-color:#eda100"></span> Línea 66–132 kV</div>
         </div>
       </div>
+      <div class="group" id="curtailment-legend-group" style="display:none;">
+        <h3>Restricciones técnicas</h3>
+        <div class="grid-key">
+          <div class="row"><span class="dot-sw" style="background:transparent;border:2.5px solid #e34948"></span> Central con curtailment (anillo = intensidad)</div>
+        </div>
+      </div>
     </div>
 
     <div id="map"></div>
@@ -273,6 +279,14 @@
 
   var clusterGroup = L.markerClusterGroup({ maxClusterRadius: 40 });
   map.addLayer(clusterGroup);
+  // Curtailment rings live in their own plain (non-clustering) layer, kept
+  // in sync with clusterGroup's own on/off state below. Adding them to
+  // clusterGroup itself would make Leaflet.markercluster treat each
+  // dot+ring pair as two co-located points and always cluster them into a
+  // "2" bubble -- found by testing: clicking a flagged plant triggered a
+  // cluster zoom/spiderfy instead of opening its popup.
+  var curtailmentRingLayer = L.layerGroup();
+  map.addLayer(curtailmentRingLayer);
   var gemRows = [];
 
   var ResetViewControl = L.Control.extend({
@@ -368,6 +382,7 @@
 
   function renderGemMarkers() {
     clusterGroup.clearLayers();
+    curtailmentRingLayer.clearLayers();
     gemRows.forEach(function (row) {
       var bucket = statusToBucket[row.status];
       if (!activeBuckets.has(bucket)) return;
@@ -377,14 +392,24 @@
       var marker = L.circleMarker([row.lat, row.lon], {
         radius: radius, color: color, fillColor: color, fillOpacity: 0.7, weight: 1
       });
-      marker.bindPopup(gemPopupHtml(row));
+      var curtailment = curtailmentByGemKey && curtailmentByGemKey[gemKey(row.plant_name, row.unit_name)];
+      marker.bindPopup(gemPopupHtml(row, curtailment));
       clusterGroup.addLayer(marker);
+      if (curtailment) {
+        // Purely visual flag, not interactive -- clicks always reach the
+        // marker above, never this ring (see note above renderGemMarkers).
+        var ringRadius = radius + 4 + Math.min(14, curtailment.curtailment_intensity_pct);
+        curtailmentRingLayer.addLayer(L.circleMarker([row.lat, row.lon], {
+          radius: ringRadius, color: CURTAILMENT_COLOR, weight: 2.5, fill: false,
+          opacity: 0.85, interactive: false
+        }));
+      }
     });
   }
 
   var LOCATION_ACCURACY_ES = { exact: "exacta", approximate: "aproximada" };
 
-  function gemPopupHtml(row) {
+  function gemPopupHtml(row, curtailment) {
     var name = row.plant_name + (row.unit_name && row.unit_name !== "--" ? " — " + row.unit_name : "");
     var statusBucket = STATUS_BUCKETS.filter(function (b) { return b.key === statusToBucket[row.status]; })[0];
     var html = '<div class="gem-popup">';
@@ -402,6 +427,12 @@
     }
     if (row.cc_by_nc_subset) {
       html += '<div class="nc-note">Fuente: TransitionZero (CC BY-NC) — solo uso no comercial</div>';
+    }
+    if (curtailment) {
+      html += '<div class="nc-note" style="color:' + CURTAILMENT_COLOR + '">Restricciones técnicas: ' +
+        Math.round(curtailment.curtailed_mwh).toLocaleString('es-ES') + ' MWh curtailados, intensidad ' +
+        curtailment.curtailment_intensity_pct.toLocaleString('es-ES', { maximumFractionDigits: 2 }) +
+        '% de su capacidad instalada (no de su producción real; ver UP ' + escapeHtml(curtailment.up_code) + ')</div>';
     }
     html += "</div>";
     return html;
@@ -550,7 +581,46 @@
   map.on("overlayadd", function (e) {
     if (e.layer === transmissionLayer) transmissionLayer.ensureLoaded();
     if (e.layer === distributionLayer) distributionLayer.ensureLoaded();
+    if (e.layer === clusterGroup) map.addLayer(curtailmentRingLayer);
   });
+  map.on("overlayremove", function (e) {
+    if (e.layer === clusterGroup) map.removeLayer(curtailmentRingLayer);
+  });
+
+  // ---- Curtailment (ESIOS I90DIA x GEM cross-match), folded into the
+  // EXISTING "Centrales (GEM)" layer rather than a separate toggle.
+  // Deliberately NOT attributed to substations -- there's no grid-
+  // connection dataset telling us which substation a given UP actually
+  // connects to, and guessing via nearest-substation proximity would
+  // misrepresent real electrical topology.
+  //
+  // A first version drew a second, separately-clickable ring on top of
+  // each curtailed plant's existing dot -- testing showed that's ambiguous
+  // (a hollow ring and a filled dot at the same point fight over which one
+  // answers a click; the filled dot always won, making the ring look
+  // decorative and unclickable). Folding curtailment into the SAME marker
+  // avoids that: the ring here is purely visual (non-interactive), and the
+  // marker's own popup gets a curtailment line when a match exists.
+  var CURTAILMENT_COLOR = "#e34948";
+  var curtailmentByGemKey = null; // null = not loaded yet; {} = loaded, no matches
+
+  function gemKey(plantName, unitName) {
+    return (plantName || "") + "|" + (unitName || "");
+  }
+
+  fetch("../data/processed/curtailment_by_plant.json")
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (rows) {
+      curtailmentByGemKey = {};
+      rows.forEach(function (row) {
+        curtailmentByGemKey[gemKey(row.gem_plant_name, row.gem_unit_name)] = row;
+      });
+      document.getElementById("curtailment-legend-group").style.display = rows.length ? "" : "none";
+      renderGemMarkers(); // re-render so already-loaded GEM markers pick up the rings/popup lines
+    })
+    .catch(function () {
+      curtailmentByGemKey = {}; // no curtailment data generated yet -- not an error, just not run
+    });
 })();
 </script>
 </body>

@@ -26,8 +26,9 @@ ESIOS_API_KEY=your_real_key_here
 ```
 
 Request a token at https://www.esios.ree.es/es/pagina/api. This key is only
-needed for the curtailment pipeline (`fetch_curtailment.py`) — the OMIE and
-ESIOS-export parts of the pipeline need no authentication at all.
+needed for the curtailment pipeline (`fetch_curtailment.py`,
+`fetch_curtailment_by_agent.py`) — the OMIE and ESIOS-export parts of the
+pipeline need no authentication at all.
 
 ## Running the pipeline
 
@@ -57,6 +58,19 @@ ESIOS (needs `ESIOS_API_KEY`):
 python scripts/fetch_curtailment.py --start 2026-10-01 --end 2026-10-31
 ```
 
+And **`fetch_curtailment_by_agent.py`** + **`curtailment_by_plant.py`** pull
+the per-UP curtailment report and attribute it to agents (exact join) and to
+GEM-matched plant locations (same cross-match as the map). See
+[Curtailment by agent](#curtailment-by-agent-i90dia) below — the short
+version: pick a date range comfortably older than ~95 days, since I90DIA is
+~90-day-lagged settlement data and the most recent week or two usually
+isn't published yet.
+
+```bash
+python scripts/fetch_curtailment_by_agent.py --start 2026-09-01 --end 2026-09-30
+python scripts/curtailment_by_plant.py
+```
+
 ## Viewing the dashboard
 
 The site is two pages under `map/`, sharing `shared.css` (design tokens,
@@ -71,13 +85,21 @@ python -m http.server 8000
 ```
 
 - **`map/index.html`** ("Resumen") — a stacked bar chart of installed MW per
-  Market Agent (top 20), broken down by technology group, with filters, an
-  agent search box, and a table view.
+  Market Agent, broken down by technology group, with filters, an agent
+  search box, and a table view. "Ranking por" / "Mostrar" controls turn it
+  into a story-mode ranking (e.g. "top 5 agents by Eólica MW" instead of
+  always the top 20 by total) — agents with zero MW in the selected
+  technology are excluded rather than padding out a short list. Below that,
+  a curtailment-by-agent card (hidden until `curtailment_by_agent.json`
+  exists) ranks agents by curtailment intensity or total MWh — see
+  [Curtailment by agent](#curtailment-by-agent-i90dia).
 - **`map/mapa.html`** ("Mapa") — the full-page interactive Leaflet map:
   GEM power plants, 220/400kV substations, and transmission/distribution
   lines, with satellite/terrain/light basemaps, a bubble-size and
   technology legend, and a status-filter control. See
-  [Grid infrastructure](#grid-infrastructure-openstreetmap) below.
+  [Grid infrastructure](#grid-infrastructure-openstreetmap) below. Curtailed,
+  GEM-matched plants also get a red ring (radius = intensity) and an extra
+  line in their popup.
 
 ## Data sources & provenance
 
@@ -87,7 +109,7 @@ python -m http.server 8000
 | Agent code → company name & role | OMIE `LISTA_AGENTES.XLS` | Automated, no auth |
 | (cross-check) UP code → owning agent name & technology | OMIE `LISTA_UNIDADES.XLS` | Automated, no auth (fetched, not yet merged into the master join) |
 | Curtailment by technology (fast, ~3-day lag) | ESIOS archive `I3DIA` (sheet `I3DIA03`) | Automated, needs `ESIOS_API_KEY` |
-| Curtailment by individual UP (authoritative, ~90-day settlement lag) | ESIOS archive `I90DIA` (sheet `I90DIA03`) | Not yet wired up — same mechanism as I3DIA |
+| Curtailment by individual UP (authoritative, ~90-day settlement lag) | ESIOS archive `I90DIA` (sheet `I90DIA03`) | Automated, needs `ESIOS_API_KEY`; see below |
 | Plant-level coordinates, capacity, owner, status | Global Energy Monitor "Global Integrated Power Tracker" | Manual, ~monthly (request-form gated — see below) |
 
 UP codes are cross-verified identical between ESIOS and OMIE (both are the
@@ -167,6 +189,51 @@ licensed — attribution is in the map's own tile/overlay credits.
   every few months — the grid doesn't change fast enough to need more, and
   it caches raw responses in `data/raw/osm_grid/` so re-running after a
   processing tweak doesn't re-hit the API.
+
+## Curtailment by agent (I90DIA)
+
+`scripts/fetch_curtailment_by_agent.py` pulls ESIOS archive 34 (I90DIA),
+table `I90DIA03` — technical-restriction redispatch broken down by
+individual UP, filtered to `Sentido == "Bajar"` (instructed to *reduce*
+output; `"Subir"` rows, instructed to increase, are a different story and
+aren't used here). Unlike the GEM↔UP cross-match, **this join is exact**:
+I90DIA03 already keys rows by the same UP codes used everywhere else in
+this pipeline (spot-checked at 96% overlap against `up_master.csv`).
+
+- **The lag is real, not cosmetic.** I90DIA is published ~90 days after the
+  fact. Pick a date range comfortably older than ~95 days — the most recent
+  1-2 weeks before "today" usually 404s/fails with a zip-parsing error
+  because it isn't published yet. The monthly GitHub Action
+  (`fetch-curtailment-by-agent.yml`) always targets the month that started
+  ~4 months before it runs, for a safety margin.
+- **"Curtailment intensity" is a proxy, not literal % of output.** It's
+  curtailed MWh ÷ (installed capacity × hours in the period) — a measure of
+  relative impact, not of what the agent/plant actually generated. A true
+  "% of actual output" figure would need a real-generation dataset (e.g.
+  P48 schedules), which isn't fetched here. The UI labels it as
+  "intensidad", not "% de producción", on purpose.
+- **Not attributed to substations.** There's no grid-connection dataset
+  in this project telling us which substation a given UP actually connects
+  to (REE's own ArcGIS portal might have that, but its terms require
+  written authorization for reuse — see the git history for that
+  evaluation). Guessing via nearest-substation proximity would misrepresent
+  real electrical topology, so curtailment is shown at the **plant** level
+  instead: on the map, a curtailed UP that also has a GEM-matched location
+  gets a red ring around its existing marker (radius = intensity) and an
+  extra line in its popup — it doesn't get a second, separately-clickable
+  marker (an earlier version did; testing showed a hollow ring and a filled
+  dot at the same point fight over which one answers a click).
+- **Two output files, different fates.** `curtailment_by_agent.csv/.json`
+  (small, one row per agent) is committed — it's what the dashboard reads.
+  `curtailment_by_up.csv` (the full per-UP, per-quarter-hour detail, ~45MB
+  for a full month) is **gitignored**, same treatment as `/data/raw/` —
+  regenerable from ESIOS, not meant to accumulate in git history every
+  month. `curtailment_by_plant.py` reads it locally (within the same run,
+  before CI's git-add step) to produce the small, committed
+  `curtailment_by_plant.json` (only the ~110 curtailed UPs that also have a
+  GEM-matched location — the other ~1,100 curtailed UPs have no
+  cross-matched coordinates, same caveat as the plant map layer generally).
+- **Automated monthly** via `.github/workflows/fetch-curtailment-by-agent.yml`.
 
 ## Known gaps
 

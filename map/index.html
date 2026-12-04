@@ -28,6 +28,22 @@
   }
   .chart-caption { margin: -4px 0 10px; color: var(--text-secondary); font-size: 0.85rem; }
 
+  .rank-row { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+  .rank-row .rank-name {
+    width: 220px; flex: none; font-size: 0.82rem; color: var(--text-primary);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .rank-row .rank-bar-track { flex: 1; background: var(--gridline); border-radius: 4px; height: 14px; overflow: hidden; }
+  .rank-row .rank-bar-fill { height: 100%; background: var(--series-8); border-radius: 4px; }
+  .rank-row .rank-value {
+    width: 90px; flex: none; text-align: right; font-size: 0.82rem;
+    font-variant-numeric: tabular-nums; color: var(--text-secondary);
+  }
+  @media (max-width: 560px) {
+    .rank-row .rank-name { width: 110px; }
+    .rank-row .rank-value { width: 64px; }
+  }
+
   .map-cta {
     display: flex;
     align-items: center;
@@ -108,6 +124,26 @@
       <div id="legend"></div>
     </div>
     <div id="table-view" style="display:none;"></div>
+  </section>
+
+  <section class="card" id="curtailment-card" style="display:none;">
+    <h2>Restricciones técnicas (curtailment) por agente</h2>
+    <p id="curtailment-caption" class="chart-caption"></p>
+    <div class="controls">
+      <label class="rank-label" for="curtailment-metric">Ranking por</label>
+      <select id="curtailment-metric" class="select-control">
+        <option value="curtailment_intensity_pct" selected>Intensidad (% de capacidad instalada)</option>
+        <option value="curtailed_mwh">MWh curtailados (total)</option>
+      </select>
+      <label class="rank-label" for="curtailment-count">Mostrar</label>
+      <select id="curtailment-count" class="select-control">
+        <option value="5">Top 5</option>
+        <option value="10" selected>Top 10</option>
+        <option value="20">Top 20</option>
+        <option value="0">Todos</option>
+      </select>
+    </div>
+    <div id="curtailment-list"></div>
   </section>
 </main>
 
@@ -502,6 +538,77 @@
       if (!loadFailed && document.getElementById("chart-view").style.display !== "none") render();
     }, 150);
   });
+
+  // ---- Curtailment by agent (ESIOS I90DIA, ~90-day settlement lag) ----
+  // Optional dataset: only generated once fetch_curtailment_by_agent.py has
+  // been run at least once. The whole card stays hidden rather than
+  // showing a load-error, since this is genuinely optional extra data, not
+  // a core page dependency like up_master.json.
+  var curtailmentData = null;
+  var curtailmentState = { metric: "curtailment_intensity_pct", count: 10 };
+  var MONTH_NAMES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+  function formatDateEs(iso) {
+    var parts = iso.split("-");
+    return parseInt(parts[2], 10) + " de " + MONTH_NAMES_ES[parseInt(parts[1], 10) - 1] + " de " + parts[0];
+  }
+
+  fetch("../data/processed/curtailment_by_agent.json")
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (payload) {
+      curtailmentData = payload;
+      document.getElementById("curtailment-card").style.display = "";
+      renderCurtailment();
+    })
+    .catch(function () {
+      // No curtailment data generated yet -- not an error, just not run.
+    });
+
+  document.getElementById("curtailment-metric").addEventListener("change", function (e) {
+    curtailmentState.metric = e.target.value;
+    renderCurtailment();
+  });
+  document.getElementById("curtailment-count").addEventListener("change", function (e) {
+    curtailmentState.count = parseInt(e.target.value, 10);
+    renderCurtailment();
+  });
+
+  function renderCurtailment() {
+    if (!curtailmentData) return;
+    var metric = curtailmentState.metric;
+    var isIntensity = metric === "curtailment_intensity_pct";
+    var caption = document.getElementById("curtailment-caption");
+    caption.textContent = "Del " + formatDateEs(curtailmentData.period_start) + " al " +
+      formatDateEs(curtailmentData.period_end) + " (ESIOS I90DIA, datos definitivos con ~90 días de retraso). " +
+      (isIntensity
+        ? "Intensidad = MWh curtailados ÷ (capacidad instalada × horas del periodo) -- una aproximación, no el % real de producción perdida."
+        : "MWh totales curtailados (instrucciones de reducción por restricciones técnicas) en el periodo.");
+
+    var rows = curtailmentData.agents.slice().sort(function (a, b) { return b[metric] - a[metric]; });
+    var n = curtailmentState.count > 0 ? curtailmentState.count : rows.length;
+    rows = rows.slice(0, n);
+
+    var maxVal = Math.max.apply(null, rows.map(function (r) { return r[metric]; }).concat([1]));
+    var el = document.getElementById("curtailment-list");
+    el.innerHTML = "";
+    if (!rows.length) {
+      el.innerHTML = '<div class="empty-state">Sin datos de curtailment para este periodo.</div>';
+      return;
+    }
+    rows.forEach(function (r) {
+      var pct = Math.max(2, (r[metric] / maxVal) * 100);
+      var valueText = isIntensity
+        ? r[metric].toLocaleString("es-ES", { maximumFractionDigits: 2 }) + "%"
+        : Math.round(r[metric]).toLocaleString("es-ES") + " MWh";
+      var row = document.createElement("div");
+      row.className = "rank-row";
+      row.innerHTML =
+        '<div class="rank-name" title="' + escapeHtml(r.agent_name) + '">' + escapeHtml(r.agent_name) + '</div>' +
+        '<div class="rank-bar-track"><div class="rank-bar-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="rank-value">' + valueText + '</div>';
+      el.appendChild(row);
+    });
+  }
 })();
 </script>
 </body>

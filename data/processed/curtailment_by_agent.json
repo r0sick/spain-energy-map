@@ -1,0 +1,438 @@
+{
+  "period_start": "2026-09-01",
+  "period_end": "2026-09-05",
+  "agents": [
+    {
+      "agent_name": "PULSAR SERVICIOS ENERGÉTICOS SL",
+      "curtailed_mwh": 69.94375,
+      "up_count": 1,
+      "installed_mw": 6.0,
+      "capacity_mwh_period": 720.0,
+      "curtailment_intensity_pct": 9.71
+    },
+    {
+      "agent_name": "SMURFIT KAPPA NERVION, S.A.",
+      "curtailed_mwh": 137.26875,
+      "up_count": 1,
+      "installed_mw": 21.4,
+      "capacity_mwh_period": 2568.0,
+      "curtailment_intensity_pct": 5.35
+    },
+    {
+      "agent_name": "MET ENERGIA ESPANA, S.A.",
+      "curtailed_mwh": 1473.075,
+      "up_count": 7,
+      "installed_mw": 263.1,
+      "capacity_mwh_period": 31572.000000000004,
+      "curtailment_intensity_pct": 4.67
+    },
+    {
+      "agent_name": "MANUEL GALLEGO MUDARRA",
+      "curtailed_mwh": 10.39375,
+      "up_count": 1,
+      "installed_mw": 2.0,
+      "capacity_mwh_period": 240.0,
+      "curtailment_intensity_pct": 4.33
+    },
+    {
+      "agent_name": "ENERGY BY COGEN",
+      "curtailed_mwh": 1286.35625,
+      "up_count": 17,
+      "installed_mw": 341.0,
+      "capacity_mwh_period": 40920.0,
+      "curtailment_intensity_pct": 3.14
+    },
+    {
+      "agent_name": "RENOVABLES SAMCA",
+      "curtailed_mwh": 352.9875,
+      "up_count": 2,
+      "installed_mw": 99.8,
+      "capacity_mwh_period": 11976.0,
+      "curtailment_intensity_pct": 2.95
+    },
+    {
+      "agent_name": "ATENCO ENERGIA",
+      "curtailed_mwh": 58.65,
+      "up_count": 2,
+      "installed_mw": 16.8,
+      "capacity_mwh_period": 2016.0,
+      "curtailment_intensity_pct": 2.91
+    },
+    {
+      "agent_name": "ENERGIA NUFRI SLU",
+      "curtailed_mwh": 247.71875,
+      "up_count": 5,
+      "installed_mw": 84.7,
+      "capacity_mwh_period": 10164.0,
+      "curtailment_intensity_pct": 2.44
+    },
+    {
+      "agent_name": "BARBO ENERGÍAS RENOVABLES S.A.",
+      "curtailed_mwh": 73.56875,
+      "up_count": 1,
+      "installed_mw": 25.900000000000002,
+      "capacity_mwh_period": 3108.0000000000005,
+      "curtailment_intensity_pct": 2.37
+    },
+    {
+      "agent_name": "STIN S.A.",
+      "curtailed_mwh": 7.550000000000001,
+      "up_count": 1,
+      "installed_mw": 2.7,
+      "capacity_mwh_period": 324.0,
+      "curtailment_intensity_pct": 2.33
+    },
+    {
+      "agent_name": "REPSOL SERVICIOS RENOVABLES, S.A.",
+      "curtailed_mwh": 11445.61875,
+      "up_count": 22,
+      "installed_mw": 4520.7,
+      "capacity_mwh_period": 542484.0,
+      "curtailment_intensity_pct": 2.11
+    },
+    {
+      "agent_name": "GALP ENERGÍA ESPAÑA, S.A.U.",
+      "curtailed_mwh": 7645.09375,
+      "up_count": 54,
+      "installed_mw": 3079.3,
+      "capacity_mwh_period": 369516.0,
+      "curtailment_intensity_pct": 2.07
+    },
+    {
+      "agent_name": "GNERA ENERGIA Y TECNOLOGIA",
+      "curtailed_mwh": 12810.70625,
+      "up_count": 154,
+      "installed_mw": 5496.4,
+      "capacity_mwh_period": 659568.0,
+      "curtailment_intensity_pct": 1.94
+    },
+    {
+      "agent_name": "WIND TO MARKET, S.A.",
+      "curtailed_mwh": 4878.8125,
+      "up_count": 43,
+      "installed_mw": 2428.4,
+      "capacity_mwh_period": 291408.0,
+      "curtailment_intensity_pct": 1.67
+    },
+    {
+      "agent_name": "SERVICIOS ENERGETICOS DE ALTA EFICIENCIA, S.A",
+      "curtailed_mwh": 1195.425,
+      "up_count": 4,
+      "installed_mw": 648.1,
+      "capacity_mwh_period": 77772.0,
+      "curtailment_intensity_pct": 1.54
+    },
+    {
+      "agent_name": "AUDAX RENOVABLES S.A.",
+      "curtailed_mwh": 711.6125,
+      "up_count": 10,
+      "installed_mw": 386.8,
+      "capacity_mwh_period": 46416.0,
+      "curtailment_intensity_pct": 1.53
+    },
+    {
+      "agent_name": "GESTERNOVA, S.A.",
+      "curtailed_mwh": 9279.5125,
+      "up_count": 124,
+      "installed_mw": 5272.1,
+      "capacity_mwh_period": 632652.0,
+      "curtailment_intensity_pct": 1.47
+    },
+    {
+      "agent_name": "REPSOL FUELS SA",
+      "curtailed_mwh": 972.3,
+      "up_count": 4,
+      "installed_mw": 555.1,
+      "capacity_mwh_period": 66612.0,
+      "curtailment_intensity_pct": 1.46
+    },
+    {
+      "agent_name": "SHELL ENERGY EUROPE LIMITED",
+      "curtailed_mwh": 2325.875,
+      "up_count": 21,
+      "installed_mw": 1335.0,
+      "capacity_mwh_period": 160200.0,
+      "curtailment_intensity_pct": 1.45
+    },
+    {
+      "agent_name": "ENERGYA VM GENERACIÓN (ACT. COMER. RE)",
+      "curtailed_mwh": 5099.525,
+      "up_count": 62,
+      "installed_mw": 2984.3,
+      "capacity_mwh_period": 358116.0,
+      "curtailment_intensity_pct": 1.42
+    },
+    {
+      "agent_name": "ENGIE ESPAÑA,S.L.U",
+      "curtailed_mwh": 2293.76875,
+      "up_count": 41,
+      "installed_mw": 1399.4,
+      "capacity_mwh_period": 167928.0,
+      "curtailment_intensity_pct": 1.37
+    },
+    {
+      "agent_name": "HOLALUZ-CLIDOM SA",
+      "curtailed_mwh": 447.075,
+      "up_count": 7,
+      "installed_mw": 272.9,
+      "capacity_mwh_period": 32747.999999999996,
+      "curtailment_intensity_pct": 1.37
+    },
+    {
+      "agent_name": "FALCK NEXT ENERGY SRL SPAIN SUCURSAL",
+      "curtailed_mwh": 434.01875,
+      "up_count": 5,
+      "installed_mw": 279.9,
+      "capacity_mwh_period": 33588.0,
+      "curtailment_intensity_pct": 1.29
+    },
+    {
+      "agent_name": "IGNIS ENERGIA S.L.",
+      "curtailed_mwh": 11726.51875,
+      "up_count": 126,
+      "installed_mw": 8119.9,
+      "capacity_mwh_period": 974388.0,
+      "curtailment_intensity_pct": 1.2
+    },
+    {
+      "agent_name": "ALPIQ ENERGÍA ESPAÑA, S.A.U.",
+      "curtailed_mwh": 2363.34375,
+      "up_count": 32,
+      "installed_mw": 1813.8,
+      "capacity_mwh_period": 217656.0,
+      "curtailment_intensity_pct": 1.09
+    },
+    {
+      "agent_name": "NEXUS ENERGÍA (ACT. COMERCIALIZACIÓN RE)",
+      "curtailed_mwh": 9041.025,
+      "up_count": 198,
+      "installed_mw": 7102.6,
+      "capacity_mwh_period": 852312.0,
+      "curtailment_intensity_pct": 1.06
+    },
+    {
+      "agent_name": "ENCE ENERGIA HUELVA DOS, S.L.U",
+      "curtailed_mwh": 51.5875,
+      "up_count": 1,
+      "installed_mw": 46.0,
+      "capacity_mwh_period": 5520.0,
+      "curtailment_intensity_pct": 0.93
+    },
+    {
+      "agent_name": "ENCE ENERGIA Y CELULOSA",
+      "curtailed_mwh": 175.28125,
+      "up_count": 2,
+      "installed_mw": 164.0,
+      "capacity_mwh_period": 19680.0,
+      "curtailment_intensity_pct": 0.89
+    },
+    {
+      "agent_name": "ENCE ENERGIA PUERTOLLANO",
+      "curtailed_mwh": 51.61875,
+      "up_count": 1,
+      "installed_mw": 50.0,
+      "capacity_mwh_period": 6000.0,
+      "curtailment_intensity_pct": 0.86
+    },
+    {
+      "agent_name": "ENDESA GENERACIÓN, S.A.",
+      "curtailed_mwh": 16868.28125,
+      "up_count": 34,
+      "installed_mw": 16679.7,
+      "capacity_mwh_period": 2001564.0,
+      "curtailment_intensity_pct": 0.84
+    },
+    {
+      "agent_name": "CELULOSAS DE ASTURIAS (ACTIVIDAD: GENERACIÓN)",
+      "curtailed_mwh": 67.2875,
+      "up_count": 2,
+      "installed_mw": 76.9,
+      "capacity_mwh_period": 9228.0,
+      "curtailment_intensity_pct": 0.73
+    },
+    {
+      "agent_name": "AXPO IBERIA, S.L.",
+      "curtailed_mwh": 5982.1,
+      "up_count": 54,
+      "installed_mw": 6949.9,
+      "capacity_mwh_period": 833988.0,
+      "curtailment_intensity_pct": 0.72
+    },
+    {
+      "agent_name": "EDP ESPAÑA, S.A.U.",
+      "curtailed_mwh": 2744.36875,
+      "up_count": 5,
+      "installed_mw": 3191.6,
+      "capacity_mwh_period": 382992.0,
+      "curtailment_intensity_pct": 0.72
+    },
+    {
+      "agent_name": "FENIE ENERGIA",
+      "curtailed_mwh": 449.46875,
+      "up_count": 8,
+      "installed_mw": 538.1,
+      "capacity_mwh_period": 64572.0,
+      "curtailment_intensity_pct": 0.7
+    },
+    {
+      "agent_name": "ACCIONA GREEN ENERGY DEVELOPMENTS (ACT. COMERCI",
+      "curtailed_mwh": 3568.0375,
+      "up_count": 10,
+      "installed_mw": 4289.7,
+      "capacity_mwh_period": 514764.0,
+      "curtailment_intensity_pct": 0.69
+    },
+    {
+      "agent_name": "MONEGROS SOLAR, S.A.",
+      "curtailed_mwh": 30.50625,
+      "up_count": 1,
+      "installed_mw": 46.1,
+      "capacity_mwh_period": 5532.0,
+      "curtailment_intensity_pct": 0.55
+    },
+    {
+      "agent_name": "FACTOR ENERGIA (ACT. GENERACIÓN)",
+      "curtailed_mwh": 137.98125,
+      "up_count": 6,
+      "installed_mw": 248.7,
+      "capacity_mwh_period": 29844.0,
+      "curtailment_intensity_pct": 0.46
+    },
+    {
+      "agent_name": "GREENING SMART ENERGY,  SL",
+      "curtailed_mwh": 8.3,
+      "up_count": 1,
+      "installed_mw": 15.4,
+      "capacity_mwh_period": 1848.0,
+      "curtailment_intensity_pct": 0.45
+    },
+    {
+      "agent_name": "VISALIA ENERGIA SLU",
+      "curtailed_mwh": 34.18125,
+      "up_count": 3,
+      "installed_mw": 69.6,
+      "capacity_mwh_period": 8352.0,
+      "curtailment_intensity_pct": 0.41
+    },
+    {
+      "agent_name": "IBERDROLA ENERGÍA ESPAÑA S..A.",
+      "curtailed_mwh": 4956.91875,
+      "up_count": 15,
+      "installed_mw": 10176.800000000001,
+      "capacity_mwh_period": 1221216.0000000002,
+      "curtailment_intensity_pct": 0.41
+    },
+    {
+      "agent_name": "SOLARIA REPRESENTACION EN MERCADO S.L.",
+      "curtailed_mwh": 521.58125,
+      "up_count": 9,
+      "installed_mw": 1657.4,
+      "capacity_mwh_period": 198888.0,
+      "curtailment_intensity_pct": 0.26
+    },
+    {
+      "agent_name": "MOEVE GAS AND POWER, S.A.U",
+      "curtailed_mwh": 167.60625,
+      "up_count": 8,
+      "installed_mw": 588.2,
+      "capacity_mwh_period": 70584.0,
+      "curtailment_intensity_pct": 0.24
+    },
+    {
+      "agent_name": "SOM ENERGIA SCCL",
+      "curtailed_mwh": 11.73125,
+      "up_count": 1,
+      "installed_mw": 43.9,
+      "capacity_mwh_period": 5268.0,
+      "curtailment_intensity_pct": 0.22
+    },
+    {
+      "agent_name": "ELECTRICIDAD ELEIA, S.L.U.",
+      "curtailed_mwh": 118.95,
+      "up_count": 3,
+      "installed_mw": 512.1,
+      "capacity_mwh_period": 61452.0,
+      "curtailment_intensity_pct": 0.19
+    },
+    {
+      "agent_name": "IBERDROLA GENERACIÓN",
+      "curtailed_mwh": 2096.425,
+      "up_count": 4,
+      "installed_mw": 9713.2,
+      "capacity_mwh_period": 1165584.0,
+      "curtailment_intensity_pct": 0.18
+    },
+    {
+      "agent_name": "ENERGIAS RENOVABLES MEDITERRANEAS",
+      "curtailed_mwh": 70.6375,
+      "up_count": 1,
+      "installed_mw": 394.5,
+      "capacity_mwh_period": 47340.0,
+      "curtailment_intensity_pct": 0.15
+    },
+    {
+      "agent_name": "GAS NATURAL COMERCIALIZADORA",
+      "curtailed_mwh": 664.76875,
+      "up_count": 6,
+      "installed_mw": 3665.2,
+      "capacity_mwh_period": 439824.0,
+      "curtailment_intensity_pct": 0.15
+    },
+    {
+      "agent_name": "GEOATLANTER",
+      "curtailed_mwh": 3.65,
+      "up_count": 1,
+      "installed_mw": 65.3,
+      "capacity_mwh_period": 7836.0,
+      "curtailment_intensity_pct": 0.05
+    },
+    {
+      "agent_name": "ENERGY WORKS CARTAGENA",
+      "curtailed_mwh": 5.05,
+      "up_count": 1,
+      "installed_mw": 97.9,
+      "capacity_mwh_period": 11748.0,
+      "curtailment_intensity_pct": 0.04
+    },
+    {
+      "agent_name": "LONJAS TECNOLOGÍA, S.A.",
+      "curtailed_mwh": 3.825,
+      "up_count": 1,
+      "installed_mw": 95.7,
+      "capacity_mwh_period": 11484.0,
+      "curtailment_intensity_pct": 0.03
+    },
+    {
+      "agent_name": "DUFERCO IBERIA SL",
+      "curtailed_mwh": 0.025,
+      "up_count": 1,
+      "installed_mw": 145.4,
+      "capacity_mwh_period": 17448.0,
+      "curtailment_intensity_pct": 0.0
+    },
+    {
+      "agent_name": "ACENHOL ENERGIA SL",
+      "curtailed_mwh": 0.01875,
+      "up_count": 1,
+      "installed_mw": 6.2,
+      "capacity_mwh_period": 744.0,
+      "curtailment_intensity_pct": 0.0
+    },
+    {
+      "agent_name": "FOENER ENERGÍA, S.L.",
+      "curtailed_mwh": 0.16875,
+      "up_count": 1,
+      "installed_mw": 69.5,
+      "capacity_mwh_period": 8340.0,
+      "curtailment_intensity_pct": 0.0
+    },
+    {
+      "agent_name": "NATURGY CICLOS COMBINADOS, S.L",
+      "curtailed_mwh": 5.1,
+      "up_count": 4,
+      "installed_mw": 7295.4,
+      "capacity_mwh_period": 875448.0,
+      "curtailment_intensity_pct": 0.0
+    }
+  ]
+}

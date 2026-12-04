@@ -1,0 +1,55 @@
+name: Fetch curtailment by agent/plant (I90DIA)
+
+on:
+  schedule:
+    # 06:00 UTC on the 2nd of every month -- a day after the OMIE/I3DIA jobs
+    # so they don't all hit at once.
+    - cron: "0 6 2 * *"
+  workflow_dispatch: {}
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch I90DIA for the month ~4 months ago (safely past the ~90-day settlement lag)
+        env:
+          ESIOS_API_KEY: ${{ secrets.ESIOS_API_KEY }}
+        run: |
+          START=$(python -c "
+          import datetime as dt
+          today = dt.date.today()
+          y, m = today.year, today.month - 4
+          while m <= 0:
+              m += 12
+              y -= 1
+          print(dt.date(y, m, 1))
+          ")
+          END=$(python -c "
+          import datetime as dt, calendar
+          today = dt.date.today()
+          y, m = today.year, today.month - 4
+          while m <= 0:
+              m += 12
+              y -= 1
+          print(dt.date(y, m, calendar.monthrange(y, m)[1]))
+          ")
+          python scripts/fetch_curtailment_by_agent.py --start "$START" --end "$END"
+          python scripts/curtailment_by_plant.py
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/processed/curtailment_by_agent.csv data/processed/curtailment_by_agent.json \
+                  data/processed/curtailment_by_plant.json
+          git diff --cached --quiet || git commit -m "Monthly curtailment-by-agent/plant refresh"
+          git push
