@@ -1,0 +1,172 @@
+# Spain Energy Map
+
+Maps Spain's electricity Programming Units (UPs) to the Market Agent that
+represents each one and its generation technology, with installed MW under
+management per agent. A second phase adds curtailment / technical-restriction
+data published by the TSO (Red Eléctrica).
+
+**Current scope: peninsular Spain.** Canarias, Baleares, Ceuta and Melilla run
+under a separate, non-competitive dispatch regime and don't appear in the UP
+registry used here — deliberately deferred, not an oversight. See
+[Known gaps](#known-gaps).
+
+## Setup
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Create a `.env` file in the project root (never commit this — it's
+git-ignored) with your personal ESIOS API token:
+
+```
+ESIOS_API_KEY=your_real_key_here
+```
+
+Request a token at https://www.esios.ree.es/es/pagina/api. This key is only
+needed for the curtailment pipeline (`fetch_curtailment.py`) — the OMIE and
+ESIOS-export parts of the pipeline need no authentication at all.
+
+## Running the pipeline
+
+```bash
+python scripts/run_pipeline.py
+```
+
+This runs, in order:
+
+1. **`fetch_omie_lists.py`** — downloads OMIE's public, unauthenticated
+   registries (`LISTA_UNIDADES.XLS`, `LISTA_AGENTES.XLS`): every bidding unit
+   with its technology, and every market agent code with its company name.
+   Fully automatable; see `.github/workflows/fetch-omie.yml` (runs monthly).
+2. **`parse_esios_up_export.py`** — parses the most recent file in
+   `data/manual_input/esios_up_export/` into a clean CSV. This file **can't
+   be fetched by script** (see that folder's README) — it must be manually
+   re-exported from ESIOS's website roughly monthly.
+3. **`build_master_dataset.py`** — joins the two into
+   `data/processed/up_master.csv` / `.json`, the dataset the dashboard reads.
+   Also collapses ESIOS's 43 raw technology labels into 8 fixed groups + an
+   "Otros" catch-all (`scripts/technology_groups.py`) for charting.
+
+Separately, **`fetch_curtailment.py`** pulls technical-restriction data from
+ESIOS (needs `ESIOS_API_KEY`):
+
+```bash
+python scripts/fetch_curtailment.py --start 2026-10-01 --end 2026-10-31
+```
+
+## Viewing the dashboard
+
+The dashboard (`map/index.html`) fetches `data/processed/up_master.json` via
+a relative path, so it must be served over HTTP, not opened as a `file://`
+URL (browsers block that fetch for local files):
+
+```bash
+python -m http.server 8000
+# then open http://localhost:8000/map/index.html
+```
+
+It shows a stacked bar chart of installed MW per Market Agent (top 20),
+broken down by technology group, with filters, an agent search box, a table
+view, and a Leaflet map. The map currently renders with no markers — see
+[Known gaps](#known-gaps).
+
+## Data sources & provenance
+
+| Field | Source | Automation |
+|---|---|---|
+| UP code, MW capacity, technology (raw), EIC code, representing agent *code* | ESIOS "Unidades de Programación" export | Manual, ~monthly |
+| Agent code → company name & role | OMIE `LISTA_AGENTES.XLS` | Automated, no auth |
+| (cross-check) UP code → owning agent name & technology | OMIE `LISTA_UNIDADES.XLS` | Automated, no auth (fetched, not yet merged into the master join) |
+| Curtailment by technology (fast, ~3-day lag) | ESIOS archive `I3DIA` (sheet `I3DIA03`) | Automated, needs `ESIOS_API_KEY` |
+| Curtailment by individual UP (authoritative, ~90-day settlement lag) | ESIOS archive `I90DIA` (sheet `I90DIA03`) | Not yet wired up — same mechanism as I3DIA |
+| Plant-level coordinates, capacity, owner, status | Global Energy Monitor "Global Integrated Power Tracker" | Manual, ~monthly (request-form gated — see below) |
+
+UP codes are cross-verified identical between ESIOS and OMIE (both are the
+same underlying OMIE market codes). The join in `build_master_dataset.py`
+matches ESIOS's `agent_code` (its "Sujeto del Mercado" field) against OMIE's
+`LISTA_AGENTES.csv`, at a ~97% match rate — the remainder are stale/edge-case
+codes and are left with no agent name rather than guessed.
+
+## Coordinates: Global Energy Monitor
+
+The dashboard's map plots individual power plants from GEM's **Global
+Integrated Power Tracker** (`data/processed/gem_spain.csv`/`.json`),
+produced by `scripts/parse_gem_power_tracker.py` from a manually-downloaded
+workbook — see `data/manual_input/gem_power_tracker/README.md` for how to
+get it (it's gated behind a request form, like the ESIOS export).
+
+**Cross-matched against the UP/Agent registry** by `scripts/crossmatch_gem_up.py`,
+which attaches real `lat`/`lon` to `up_master.csv` wherever a confident
+match is found. There's no shared ID between the two sources — GEM
+identifies plants by name, ESIOS/OMIE by UP code — so this is fuzzy name
+matching (blocked by technology, scored with `rapidfuzz`, rejected if the
+matched capacities differ by more than ~2.5x even when the name looks
+right) and the hit rate is honestly low outside a few technologies:
+
+| Technology | Matched | Why |
+|---|---|---|
+| Nuclear | 7/7 (100%) | Only 7 reactors, highly distinctive names |
+| Gas / Ciclo Combinado | 14/51 (27%) | Large CCGT plants match well; small cogen/backup units don't |
+| Eólica | 73/464 (16%) | Many small wind UPs use internal codes, not place names |
+| Solar | 99/1,620 (6%) | Same issue, worse — thousands of small solar UPs |
+| Hidráulica | 0/306 (0%) | GEM's hydropower tracker only covers plants ≥45MW; most Spanish hydro UPs are smaller |
+
+Re-run `python scripts/crossmatch_gem_up.py` after either source refreshes
+to regenerate `data/processed/gem_up_crossmatch.csv`; `build_master_dataset.py`
+picks it up automatically if present.
+
+**Licensing:** GEM data is CC BY 4.0 (attribution required on sharing or
+adapting). ~29% of Spain's records (flagged `cc_by_nc_subset: true`, carrying
+a "TZ ID") are instead sourced from TransitionZero's Solar Asset Mapper under
+CC BY-NC 4.0 — **non-commercial use only** for those specific records. Don't
+drop this distinction if the dataset is ever filtered/re-exported.
+
+**Also evaluated, not integrated:** an open, OSM-derived academic dataset of
+wind/solar farm locations ("Harmonised global datasets of wind and solar
+farm locations and power", Dunnett et al. 2020) on Figshare — blocked
+automated access when checked; untried via a normal browser. GEM's own data
+already covers this ground, so there's no pressing need to chase it further.
+
+## Grid infrastructure: OpenStreetMap
+
+The map's layer control also has substations and transmission/distribution
+lines — the same underlying data Open Infrastructure Map (openinframap.org)
+renders, i.e. OSM's `power=*` tags, fetched directly via the public Overpass
+API by `scripts/fetch_osm_grid.py` into `data/processed/osm_substations.json`
+/ `osm_transmission_lines.json` / `osm_distribution_lines.json`. ODbL
+licensed — attribution is in the map's own tile/overlay credits.
+
+- Substations load eagerly (on by default), **filtered client-side to
+  transmission-level 220kV/400kV only** (~881 of 12,630 fetched) — OSM's
+  `voltage` tag is often multi-valued (e.g. `"220000;132000"`), so a
+  substation counts if either is among its voltages. ~69% of OSM's Spain
+  substations have no voltage tag at all and are excluded along with
+  other-voltage ones; that's an OSM completeness gap, not a bug in the
+  filter. The full fetch (all voltages) is still what `fetch_osm_grid.py`
+  writes to `osm_substations.json` — only the map's rendering is narrowed
+  (`SUBSTATION_KV` in `map/index.html`), so widening the filter later needs
+  no re-fetch.
+- Transmission and distribution lines (~25,000 / ~32,600 ways, ~9.5MB each)
+  are **lazy-loaded**: nothing is fetched until the viewer actually checks
+  that layer on. Distribution lines are dense enough to be most legible
+  zoomed into a neighbourhood rather than viewed nationally.
+- OSM completeness varies by contributor — many records have no
+  name/voltage/operator tag, just a location. That's real data, not a bug.
+- **Deliberately not in any scheduled CI job.** The public Overpass instance
+  explicitly asks automated/heavy users to self-host rather than hit the
+  shared endpoint on a schedule. Re-run `scripts/fetch_osm_grid.py` by hand
+  every few months — the grid doesn't change fast enough to need more, and
+  it caches raw responses in `data/raw/osm_grid/` so re-running after a
+  processing tweak doesn't re-hit the API.
+
+## Known gaps
+
+- **Canarias / Baleares / Ceuta / Melilla** are out of scope for the UP/Agent
+  registry (see above) — GEM's plant data does cover them, though, since
+  it's not tied to the peninsular competitive market.
+- **Installed MW vs. OMIE's own figure**: OMIE's `LISTA_UNIDADES.XLS` has no
+  MW column at all; all capacity figures in the chart/table come from the
+  ESIOS export.

@@ -1,0 +1,8 @@
+pandas
+openpyxl
+xlrd
+python-dotenv
+httpx
+python-esios
+rapidfuzz
+unidecode

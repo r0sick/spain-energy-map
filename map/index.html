@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MW instalados por agente de mercado y tecnología para las Unidades de Programación del sistema eléctrico español.">
+<title>Spain Energy Map — UPs, Agentes y Tecnología</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+      integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
+      integrity="sha256-YSWCMtmNZNwqex4CEw1nQhvFub2lmU7vcCKP+XVwwXA=" crossorigin="">
+<style>
+  :root {
+    color-scheme: light;
+    --surface-1:      #fcfcfb;
+    --page-plane:     #f9f9f7;
+    --text-primary:   #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted:     #898781;
+    --gridline:       #e1e0d9;
+    --baseline:       #c3c2b7;
+    --border:         rgba(11,11,11,0.10);
+    --label-on-fill:  #ffffff;
+
+    --series-1: #2a78d6; /* Solar */
+    --series-2: #eb6834; /* Eólica */
+    --series-3: #1baf7a; /* Hidráulica */
+    --series-4: #eda100; /* Gas / Ciclo Combinado */
+    --series-5: #e87ba4; /* Nuclear */
+    --series-6: #008300; /* Carbón y derivados */
+    --series-7: #6250d6; /* Cogeneración / Biomasa / Residuos */
+    --series-8: #e34948; /* Almacenamiento / Híbridas */
+    --series-other: #9b9890; /* Otros (de-emphasis, not a hue slot) */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface-1:      #1a1a19;
+      --page-plane:     #0d0d0d;
+      --text-primary:   #f0efec;
+      --text-secondary: #c3c2b7;
+      --text-muted:     #898781;
+      --gridline:       #2c2c2a;
+      --baseline:       #383835;
+      --border:         rgba(255,255,255,0.10);
+      --label-on-fill:  #ffffff;
+
+      --series-1: #3987e5;
+      --series-2: #d95926;
+      --series-3: #199e70;
+      --series-4: #c98500;
+      --series-5: #d55181;
+      --series-6: #008300;
+      --series-7: #9085e9;
+      --series-8: #e66767;
+      --series-other: #6d6a63;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface-1:      #1a1a19;
+    --page-plane:     #0d0d0d;
+    --text-primary:   #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #898781;
+    --gridline:       #2c2c2a;
+    --baseline:       #383835;
+    --border:         rgba(255,255,255,0.10);
+    --label-on-fill:  #ffffff;
+
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
+    --series-6: #008300;
+    --series-7: #9085e9;
+    --series-8: #e66767;
+    --series-other: #6d6a63;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page-plane);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    padding: 20px 16px 12px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  header h1 { font-size: 1.25rem; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--text-secondary); font-size: 0.9rem; max-width: 60ch; }
+  #theme-toggle {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+
+  main { padding: 0 16px 40px; max-width: 1200px; margin: 0 auto; }
+
+  .stat-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .stat-tile {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    min-width: 150px;
+    flex: 1;
+  }
+  .stat-tile .value { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat-tile .label { color: var(--text-secondary); font-size: 0.8rem; margin-top: 2px; }
+
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  .card h2 { font-size: 1rem; margin: 0 0 12px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+  .chip {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip[aria-pressed="true"] { color: var(--text-primary); border-color: var(--text-primary); }
+  .chip .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  #agent-search {
+    background: var(--page-plane);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.85rem;
+    min-width: 200px;
+  }
+  .toggle-link {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+
+  svg text { fill: var(--text-secondary); font-size: 11px; }
+  .bar-label { fill: var(--text-primary); font-size: 12px; }
+  .bar-seg { stroke: var(--surface-1); stroke-width: 2; }
+  .bar-seg:hover { filter: brightness(1.08); }
+
+  #legend, #gem-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+  #legend .item, #gem-legend .item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-secondary); }
+  #legend .item { cursor: pointer; }
+  #legend .item.dim { opacity: 0.35; }
+  #legend .sw, #gem-legend .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  #tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: var(--text-primary);
+    color: var(--surface-1);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    opacity: 0;
+    transform: translate(-50%, -110%);
+    white-space: nowrap;
+    z-index: 50;
+  }
+
+  #table-view { overflow-x: auto; }
+  table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 0.85rem; }
+  table th, table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--gridline); white-space: nowrap; }
+  table th { color: var(--text-secondary); font-weight: 500; cursor: pointer; user-select: none; }
+  table th.sorted { color: var(--text-primary); }
+  table td.num, table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .empty-state { color: var(--text-secondary); font-size: 0.85rem; padding: 24px 4px; }
+  .load-error { color: var(--text-secondary); font-size: 0.85rem; padding: 12px 0; }
+
+  #legend button.item {
+    border: none; background: none; padding: 0; font-family: inherit;
+  }
+
+  @media (max-width: 480px) {
+    #tech-filters { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding-bottom: 4px; max-width: 100%; }
+    #tech-filters .chip { flex: 0 0 auto; }
+    .controls { flex-direction: column; align-items: stretch; }
+    #agent-search { min-width: 0; width: 100%; }
+    .toggle-link { margin-left: 0; align-self: flex-start; }
+  }
+
+  .banner {
+    background: var(--page-plane);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+  #map { height: 420px; border-radius: 10px; }
+  .reset-view-btn {
+    width: 30px; height: 30px; font-size: 16px; line-height: 30px; text-align: center;
+    background: var(--surface-1); color: var(--text-primary); border: none; cursor: pointer; display: block;
+  }
+  .reset-view-btn:hover { background: var(--page-plane); }
+  .leaflet-bar a {
+    background: var(--surface-1); color: var(--text-primary); border-color: var(--border);
+  }
+  .leaflet-bar a:hover { background: var(--page-plane); }
+  .leaflet-control-layers {
+    background: var(--surface-1); color: var(--text-primary);
+  }
+  .leaflet-control-layers-separator { border-color: var(--border); }
+  #gem-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+  .gem-popup { font-size: 0.85rem; line-height: 1.4; }
+  .gem-popup .title { font-weight: 600; margin-bottom: 2px; }
+  .gem-popup .nc-note { color: #a85a00; font-size: 0.75rem; margin-top: 4px; }
+
+  footer { color: var(--text-muted); font-size: 0.75rem; text-align: center; padding: 20px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Unidades de Programación — Agentes de Mercado y Tecnología</h1>
+    <p>MW instalados bajo gestión por agente de mercado, desglosado por tecnología. Datos de ESIOS (unidades de programación) y OMIE (registro de agentes). Alcance: España peninsular — ver nota en README sobre Canarias/Baleares/Ceuta/Melilla.</p>
+  </div>
+  <button id="theme-toggle" type="button" aria-label="Cambiar tema">🌓 Auto</button>
+</header>
+
+<main>
+  <div class="stat-row" id="stat-row"></div>
+
+  <section class="card">
+    <h2>MW por agente de mercado y tecnología (unidades de Generación)</h2>
+    <div class="controls">
+      <div id="tech-filters"></div>
+      <input id="agent-search" type="search" placeholder="Buscar agente…" aria-label="Buscar agente">
+      <button class="toggle-link" id="table-toggle" type="button">Ver como tabla</button>
+    </div>
+    <div id="chart-view">
+      <svg id="chart" width="100%" height="560" role="img" aria-label="MW por agente de mercado, desglosado por tecnología"></svg>
+      <div id="legend"></div>
+    </div>
+    <div id="table-view" style="display:none;"></div>
+  </section>
+
+  <section class="card">
+    <h2>Mapa de instalaciones (Global Energy Monitor)</h2>
+    <div class="banner">
+      Coordenadas de planta a nivel de proyecto, de <a href="https://globalenergymonitor.org/projects/global-integrated-power-tracker/" target="_blank" rel="noopener">Global Energy Monitor</a>
+      (CC BY 4.0 — <a href="https://www.gem.wiki/Global_Integrated_Power_Tracker" target="_blank" rel="noopener">atribución requerida al compartir/adaptar</a>).
+      ~29% de los registros de España (marcados con <code>cc_by_nc_subset</code>) provienen de TransitionZero bajo CC BY-NC —
+      <strong>uso no comercial únicamente</strong> para esos puntos. Esta capa todavía no está cruzada con el registro de UP/Agente
+      de arriba (nombres de planta vs. códigos de UP) — eso es un paso aparte, pendiente.
+      Subestaciones y líneas eléctricas (panel de capas, arriba a la derecha del mapa): &copy;
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL.
+    </div>
+    <div class="controls">
+      <div id="gem-status-filters"></div>
+    </div>
+    <div id="map"></div>
+    <div id="gem-legend"></div>
+  </section>
+</main>
+
+<div id="tooltip"></div>
+
+<footer>Generado a partir de data/processed/up_master.json — actualizar ejecutando el pipeline en scripts/</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"
+        integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin=""></script>
+<script>
+(function () {
+  "use strict";
+
+  var SERIES_ORDER = [
+    "Solar", "Eólica", "Hidráulica", "Gas / Ciclo Combinado",
+    "Nuclear", "Carbón y derivados", "Cogeneración / Biomasa / Residuos",
+    "Almacenamiento / Híbridas"
+  ];
+  var SERIES_VARS = ["--series-1","--series-2","--series-3","--series-4","--series-5","--series-6","--series-7","--series-8"];
+  var OTHER_LABEL = "Otros";
+  var UNASSIGNED_AGENT = "(sin agente asociado)";
+  var NUMFMT = { maximumFractionDigits: 1, useGrouping: "always" };
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function varNameFor(group) {
+    var idx = SERIES_ORDER.indexOf(group);
+    return idx === -1 ? "--series-other" : SERIES_VARS[idx];
+  }
+  function colorFor(group) {
+    return cssVar(varNameFor(group));
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // ---- Theme toggle (manual override persisted per-viewer; best-effort) ----
+  var themeBtn = document.getElementById("theme-toggle");
+  var osDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+
+  function effectiveIsDark() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t === "dark") return true;
+    if (t === "light") return false;
+    return !!(osDark && osDark.matches);
+  }
+  function applyThemeLabel() {
+    var t = document.documentElement.getAttribute("data-theme");
+    themeBtn.textContent = t === "dark" ? "🌑 Oscuro" : t === "light" ? "☀️ Claro" : "🌓 Auto";
+  }
+  try {
+    var saved = localStorage.getItem("theme");
+    if (saved) document.documentElement.setAttribute("data-theme", saved);
+  } catch (e) {}
+  applyThemeLabel();
+  themeBtn.addEventListener("click", function () {
+    var cur = document.documentElement.getAttribute("data-theme");
+    var next;
+    if (cur === "dark") next = "light";
+    else if (cur === "light") next = null; // -> auto
+    else next = effectiveIsDark() ? "light" : "dark"; // auto -> always flips the look
+    if (next) document.documentElement.setAttribute("data-theme", next);
+    else document.documentElement.removeAttribute("data-theme");
+    try {
+      if (next) localStorage.setItem("theme", next);
+      else localStorage.removeItem("theme");
+    } catch (e) {}
+    applyThemeLabel();
+    render();
+    renderGemMarkers();
+  });
+  if (osDark && osDark.addEventListener) {
+    osDark.addEventListener("change", function () {
+      if (!document.documentElement.getAttribute("data-theme")) {
+        render();
+        renderGemMarkers();
+      }
+    });
+  }
+
+  // ---- Data ----
+  var allRows = [];
+  var activeGroups = new Set(SERIES_ORDER.concat([OTHER_LABEL]));
+  var searchTerm = "";
+  var loadFailed = false;
+  var sortState = { key: "total", dir: -1 };
+
+  fetch("../data/processed/up_master.json")
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status + " al cargar up_master.json");
+      return r.json();
+    })
+    .then(function (rows) {
+      allRows = rows.filter(function (r) { return r.up_type === "Generación"; });
+      buildFilters();
+      renderStats();
+      render();
+    })
+    .catch(function (err) {
+      loadFailed = true;
+      var box = document.createElement("div");
+      box.className = "load-error";
+      box.textContent = "No se pudo cargar data/processed/up_master.json. " +
+        "Ejecuta el pipeline (ver README) y sirve esta carpeta con un servidor HTTP local.";
+      document.getElementById("chart-view").prepend(box);
+      console.error(err);
+    });
+
+  var chipsByGroup = new Map();
+
+  function toggleGroup(group) {
+    if (activeGroups.has(group)) activeGroups.delete(group);
+    else activeGroups.add(group);
+    syncChips();
+    render();
+  }
+
+  function syncChips() {
+    chipsByGroup.forEach(function (chip, group) {
+      chip.setAttribute("aria-pressed", String(activeGroups.has(group)));
+    });
+  }
+
+  function buildFilters() {
+    var el = document.getElementById("tech-filters");
+    SERIES_ORDER.concat([OTHER_LABEL]).forEach(function (group) {
+      var chip = document.createElement("button");
+      chip.className = "chip";
+      chip.type = "button";
+      chip.setAttribute("aria-pressed", "true");
+      chip.innerHTML = '<span class="swatch" style="background:var(' + varNameFor(group) + ')"></span>' + escapeHtml(group);
+      chip.addEventListener("click", function () { toggleGroup(group); });
+      chipsByGroup.set(group, chip);
+      el.appendChild(chip);
+    });
+  }
+
+  document.getElementById("agent-search").addEventListener("input", function (e) {
+    searchTerm = e.target.value.trim().toLowerCase();
+    render();
+  });
+
+  document.getElementById("table-toggle").addEventListener("click", function () {
+    var chartView = document.getElementById("chart-view");
+    var tableView = document.getElementById("table-view");
+    var showingTable = tableView.style.display !== "none";
+    // Flip visibility first, then re-render -- the chart measures its own
+    // width, which is 0 while chart-view is display:none.
+    chartView.style.display = showingTable ? "" : "none";
+    tableView.style.display = showingTable ? "none" : "";
+    this.textContent = showingTable ? "Ver como tabla" : "Ver como gráfico";
+    if (showingTable) render();
+  });
+
+  function renderStats() {
+    var totalMw = allRows.reduce(function (s, r) { return s + (r.mw_max || 0); }, 0);
+    var agents = new Set(allRows.map(function (r) { return r.agent_name || UNASSIGNED_AGENT; }));
+    var tiles = [
+      { value: totalMw.toLocaleString("es-ES", { maximumFractionDigits: 0, useGrouping: "always" }) + " MW", label: "Potencia instalada total" },
+      { value: agents.size, label: "Agentes de mercado" },
+      { value: allRows.length.toLocaleString("es-ES", { useGrouping: "always" }), label: "Unidades de Programación (Generación)" }
+    ];
+    var row = document.getElementById("stat-row");
+    row.innerHTML = "";
+    tiles.forEach(function (t) {
+      var div = document.createElement("div");
+      div.className = "stat-tile";
+      div.innerHTML = '<div class="value">' + t.value + '</div><div class="label">' + t.label + '</div>';
+      row.appendChild(div);
+    });
+  }
+
+  function aggregate() {
+    var byAgent = new Map();
+    allRows.forEach(function (r) {
+      var agent = r.agent_name || UNASSIGNED_AGENT;
+      if (searchTerm && agent.toLowerCase().indexOf(searchTerm) === -1) return;
+      var group = activeGroups.has(r.technology_group) ? r.technology_group : null;
+      if (!group) return;
+      if (!byAgent.has(agent)) byAgent.set(agent, { total: 0, byGroup: new Map() });
+      var entry = byAgent.get(agent);
+      entry.total += r.mw_max || 0;
+      entry.byGroup.set(group, (entry.byGroup.get(group) || 0) + (r.mw_max || 0));
+    });
+    return Array.from(byAgent, function ([agent, v]) { return { agent: agent, total: v.total, byGroup: v.byGroup }; });
+  }
+
+  var tooltip = document.getElementById("tooltip");
+  function showTooltip(evt, html) {
+    tooltip.innerHTML = html;
+    var x = evt.clientX, y = evt.clientY;
+    var margin = 12;
+    requestAnimationFrame(function () {
+      var w = tooltip.offsetWidth;
+      var clampedX = Math.min(Math.max(x, w / 2 + margin), window.innerWidth - w / 2 - margin);
+      tooltip.style.left = clampedX + "px";
+      tooltip.style.top = y + "px";
+    });
+    tooltip.style.opacity = "1";
+  }
+  function hideTooltip() { tooltip.style.opacity = "0"; }
+
+  function render() {
+    if (loadFailed) return;
+    var full = aggregate();
+    // The chart always ranks by total MW, independent of whatever column
+    // the table is currently sorted by.
+    var byTotal = full.slice().sort(function (a, b) { return b.total - a.total; });
+    renderChart(byTotal.slice(0, 20));
+    renderLegend();
+    sortData(full);
+    renderTable(full);
+  }
+
+  function sortData(list) {
+    var key = sortState.key, dir = sortState.dir; // dir: 1 = ascending, -1 = descending
+    list.sort(function (a, b) {
+      var av = key === "agent" ? a.agent : (key === "total" ? a.total : (a.byGroup.get(key) || 0));
+      var bv = key === "agent" ? b.agent : (key === "total" ? b.total : (b.byGroup.get(key) || 0));
+      if (key === "agent") return dir * String(av).localeCompare(String(bv), "es");
+      return dir * (av - bv);
+    });
+  }
+
+  function chartPaddingFor(width) {
+    if (width < 560) return { leftPad: Math.round(width * 0.38), rightPad: 80, rowH: 34, labelFontPx: 10 };
+    return { leftPad: 220, rightPad: 70, rowH: 26, labelFontPx: 12 };
+  }
+
+  function renderChart(data) {
+    var svg = document.getElementById("chart");
+    svg.innerHTML = "";
+    var width = svg.getBoundingClientRect().width || svg.parentElement.clientWidth || 800;
+
+    if (!data.length) {
+      svg.setAttribute("height", 60);
+      svg.setAttribute("viewBox", "0 0 " + width + " 60");
+      var msg = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      msg.setAttribute("x", width / 2);
+      msg.setAttribute("y", 30);
+      msg.setAttribute("text-anchor", "middle");
+      msg.setAttribute("class", "bar-label");
+      msg.textContent = "Ningún agente coincide con los filtros actuales.";
+      svg.appendChild(msg);
+      return;
+    }
+
+    var pad = chartPaddingFor(width);
+    var rowH = pad.rowH, gap = 10, leftPad = pad.leftPad, rightPad = pad.rightPad, topPad = 10;
+    var maxTotal = Math.max.apply(null, data.map(function (d) { return d.total; }).concat([1]));
+    var plotW = Math.max(width - leftPad - rightPad, 20);
+    var height = topPad + data.length * (rowH + gap);
+    svg.setAttribute("height", height);
+    svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+
+    data.forEach(function (d, i) {
+      var y = topPad + i * (rowH + gap);
+      var label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      label.setAttribute("x", leftPad - 10);
+      label.setAttribute("y", y + rowH / 2 + 4);
+      label.setAttribute("text-anchor", "end");
+      label.setAttribute("class", "bar-label");
+      label.setAttribute("style", "font-size:" + pad.labelFontPx + "px");
+      var maxChars = Math.max(Math.floor((leftPad - 14) / (pad.labelFontPx * 0.68)), 6);
+      label.textContent = d.agent.length > maxChars ? d.agent.slice(0, maxChars - 1) + "…" : d.agent;
+      svg.appendChild(label);
+
+      var x = leftPad;
+      SERIES_ORDER.concat([OTHER_LABEL]).forEach(function (group) {
+        var mw = d.byGroup.get(group);
+        if (!mw) return;
+        var w = Math.max((mw / maxTotal) * plotW - 1, 2);
+        var rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", x);
+        rect.setAttribute("y", y);
+        rect.setAttribute("width", w);
+        rect.setAttribute("height", rowH);
+        rect.setAttribute("rx", 4);
+        rect.setAttribute("fill", colorFor(group));
+        rect.setAttribute("class", "bar-seg");
+        rect.addEventListener("mousemove", function (evt) {
+          showTooltip(evt, "<strong>" + escapeHtml(d.agent) + "</strong><br>" + escapeHtml(group) + ": " +
+            mw.toLocaleString("es-ES", NUMFMT) + " MW");
+        });
+        rect.addEventListener("mouseleave", hideTooltip);
+        svg.appendChild(rect);
+        x += w;
+      });
+
+      var total = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      total.setAttribute("x", x + 8);
+      total.setAttribute("y", y + rowH / 2 + 4);
+      total.setAttribute("class", "bar-label");
+      total.setAttribute("style", "font-size:" + pad.labelFontPx + "px");
+      total.textContent = d.total.toLocaleString("es-ES", { maximumFractionDigits: 0, useGrouping: "always" }) + " MW";
+      svg.appendChild(total);
+    });
+  }
+
+  function renderLegend() {
+    var el = document.getElementById("legend");
+    el.innerHTML = "";
+    SERIES_ORDER.concat([OTHER_LABEL]).forEach(function (group) {
+      var item = document.createElement("button");
+      item.type = "button";
+      item.className = "item" + (activeGroups.has(group) ? "" : " dim");
+      item.setAttribute("aria-pressed", String(activeGroups.has(group)));
+      item.innerHTML = '<span class="sw" style="background:var(' + varNameFor(group) + ')"></span>' + escapeHtml(group);
+      item.addEventListener("click", function () { toggleGroup(group); });
+      el.appendChild(item);
+    });
+  }
+
+  function renderTable(data) {
+    var el = document.getElementById("table-view");
+    el.innerHTML = "";
+
+    if (!data.length) {
+      var empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "Ningún agente coincide con los filtros actuales.";
+      el.appendChild(empty);
+      return;
+    }
+
+    var columns = [{ key: "agent", label: "Agente" }, { key: "total", label: "MW total" }]
+      .concat(SERIES_ORDER.concat([OTHER_LABEL]).map(function (g) { return { key: g, label: g }; }));
+
+    var table = document.createElement("table");
+    var thead = document.createElement("thead");
+    var headRow = document.createElement("tr");
+    columns.forEach(function (col) {
+      var th = document.createElement("th");
+      th.textContent = col.label;
+      if (col.key !== "agent") th.className = "num";
+      if (sortState.key === col.key) th.className = (th.className + " sorted").trim();
+      th.addEventListener("click", function () {
+        if (sortState.key === col.key) sortState.dir *= -1;
+        else { sortState.key = col.key; sortState.dir = col.key === "agent" ? 1 : -1; }
+        render();
+      });
+      headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    var tbody = document.createElement("tbody");
+    data.forEach(function (d) {
+      var tr = document.createElement("tr");
+      var tdAgent = document.createElement("td");
+      tdAgent.textContent = d.agent;
+      tr.appendChild(tdAgent);
+      var tdTotal = document.createElement("td");
+      tdTotal.className = "num";
+      tdTotal.textContent = d.total.toLocaleString("es-ES", NUMFMT);
+      tr.appendChild(tdTotal);
+      SERIES_ORDER.concat([OTHER_LABEL]).forEach(function (g) {
+        var v = d.byGroup.get(g);
+        var td = document.createElement("td");
+        td.className = "num";
+        td.textContent = v ? v.toLocaleString("es-ES", NUMFMT) : "–";
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    el.appendChild(table);
+  }
+
+  // Re-render the chart on resize/orientation change so it tracks viewport
+  // width instead of freezing at whatever size it first measured.
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (!loadFailed && document.getElementById("chart-view").style.display !== "none") render();
+    }, 150);
+  });
+
+  // ---- GEM power-plant map, centered on peninsular Spain ----
+  var GEM_TYPE_TO_GROUP = {
+    "utility-scale solar": "Solar",
+    "wind": "Eólica",
+    "hydropower": "Hidráulica",
+    "oil/gas": "Gas / Ciclo Combinado",
+    "nuclear": "Nuclear",
+    "coal": "Carbón y derivados",
+    "bioenergy": "Cogeneración / Biomasa / Residuos"
+  };
+  var STATUS_BUCKETS = [
+    { key: "operating", label: "En operación", statuses: ["operating"], defaultOn: true },
+    { key: "construction", label: "En construcción", statuses: ["construction", "pre-construction"], defaultOn: false },
+    { key: "announced", label: "Anunciado", statuses: ["announced"], defaultOn: false },
+    { key: "shelved", label: "Desestimado / cancelado", statuses: ["shelved", "shelved - inferred 2 y", "cancelled", "cancelled - inferred 4 y"], defaultOn: false },
+    { key: "retired", label: "Retirado / parado", statuses: ["retired", "mothballed"], defaultOn: false }
+  ];
+  var statusToBucket = {};
+  STATUS_BUCKETS.forEach(function (b) { b.statuses.forEach(function (s) { statusToBucket[s] = b.key; }); });
+  var activeBuckets = new Set(STATUS_BUCKETS.filter(function (b) { return b.defaultOn; }).map(function (b) { return b.key; }));
+
+  var INITIAL_CENTER = [40.3, -3.7], INITIAL_ZOOM = 6;
+  // A single shared canvas renderer for every vector layer (GEM/substation
+  // markers AND lines). Two separate L.canvas() instances would each create
+  // their own <canvas> element stacked in the DOM -- and since a click only
+  // ever reaches whichever canvas is topmost at that pixel, the second one
+  // would silently swallow clicks over the *entire* map (not just where a
+  // line is drawn) the moment any line layer was toggled on, making markers
+  // underneath unclickable. One renderer means one canvas, so hit-testing
+  // always finds whichever shape is actually there.
+  var sharedRenderer = L.canvas({ tolerance: 3 });
+  var map = L.map("map", { scrollWheelZoom: true, renderer: sharedRenderer }).setView(INITIAL_CENTER, INITIAL_ZOOM);
+
+  var streetLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  var satelliteLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+    attribution: "&copy; Esri, Maxar, Earthstar Geographics"
+  });
+  var terrainLayer = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; OpenStreetMap contributors, SRTM | style: &copy; OpenTopoMap (CC-BY-SA)',
+    maxZoom: 17
+  });
+  // Overlay credits aren't tied to whichever base tile layer happens to be
+  // active (switching to Satélite would otherwise drop them).
+  map.attributionControl.addAttribution("Plantas: &copy; Global Energy Monitor, CC BY 4.0");
+  map.attributionControl.addAttribution("Red eléctrica: &copy; OpenStreetMap contributors, ODbL");
+
+  var clusterGroup = L.markerClusterGroup({ maxClusterRadius: 40 });
+  map.addLayer(clusterGroup);
+  var gemRows = [];
+
+  var ResetViewControl = L.Control.extend({
+    options: { position: "topleft" },
+    onAdd: function () {
+      var btn = L.DomUtil.create("button", "leaflet-bar reset-view-btn");
+      btn.type = "button";
+      btn.title = "Restablecer vista";
+      btn.setAttribute("aria-label", "Restablecer vista");
+      btn.innerHTML = "⟲";
+      L.DomEvent.disableClickPropagation(btn);
+      btn.addEventListener("click", function () { map.setView(INITIAL_CENTER, INITIAL_ZOOM); });
+      return btn;
+    }
+  });
+  map.addControl(new ResetViewControl());
+
+  fetch("../data/processed/gem_spain.json")
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status + " al cargar gem_spain.json");
+      return r.json();
+    })
+    .then(function (rows) {
+      gemRows = rows.filter(function (r) { return r.lat && r.lon; });
+      buildGemLegend();
+      buildGemStatusFilters();
+      renderGemMarkers();
+    })
+    .catch(function (err) {
+      var box = document.createElement("div");
+      box.className = "load-error";
+      box.textContent = "No se pudo cargar data/processed/gem_spain.json. Ejecuta scripts/parse_gem_power_tracker.py y sirve con un servidor HTTP local.";
+      document.getElementById("map").before(box);
+      console.error(err);
+    });
+
+  function buildGemLegend() {
+    var el = document.getElementById("gem-legend");
+    el.innerHTML = "";
+    Object.keys(GEM_TYPE_TO_GROUP).forEach(function (type) {
+      var item = document.createElement("div");
+      item.className = "item";
+      item.innerHTML = '<span class="sw" style="background:var(' + varNameFor(GEM_TYPE_TO_GROUP[type]) + ')"></span>' + escapeHtml(GEM_TYPE_TO_GROUP[type]);
+      el.appendChild(item);
+    });
+  }
+
+  function buildGemStatusFilters() {
+    var el = document.getElementById("gem-status-filters");
+    STATUS_BUCKETS.forEach(function (bucket) {
+      var chip = document.createElement("button");
+      chip.className = "chip";
+      chip.type = "button";
+      chip.textContent = bucket.label;
+      chip.setAttribute("aria-pressed", String(activeBuckets.has(bucket.key)));
+      chip.addEventListener("click", function () {
+        if (activeBuckets.has(bucket.key)) activeBuckets.delete(bucket.key);
+        else activeBuckets.add(bucket.key);
+        chip.setAttribute("aria-pressed", String(activeBuckets.has(bucket.key)));
+        renderGemMarkers();
+      });
+      el.appendChild(chip);
+    });
+  }
+
+  function renderGemMarkers() {
+    clusterGroup.clearLayers();
+    gemRows.forEach(function (row) {
+      var bucket = statusToBucket[row.status];
+      if (!activeBuckets.has(bucket)) return;
+      var group = GEM_TYPE_TO_GROUP[row.technology_category] || null;
+      var color = group ? colorFor(group) : cssVar("--series-other");
+      var radius = Math.max(4, Math.min(16, Math.sqrt(row.mw || 1) * 1.3));
+      var marker = L.circleMarker([row.lat, row.lon], {
+        radius: radius, color: color, fillColor: color, fillOpacity: 0.7, weight: 1
+      });
+      marker.bindPopup(gemPopupHtml(row));
+      clusterGroup.addLayer(marker);
+    });
+  }
+
+  var LOCATION_ACCURACY_ES = { exact: "exacta", approximate: "aproximada" };
+
+  function gemPopupHtml(row) {
+    var name = row.plant_name + (row.unit_name && row.unit_name !== "--" ? " — " + row.unit_name : "");
+    var statusBucket = STATUS_BUCKETS.filter(function (b) { return b.key === statusToBucket[row.status]; })[0];
+    var html = '<div class="gem-popup">';
+    html += '<div class="title">' + escapeHtml(name) + '</div>';
+    var techLine = row.technology_detail === "unknown" ? "" : row.technology_detail;
+    html += escapeHtml(techLine || row.technology_category || "") + " · " +
+      (row.mw != null ? row.mw.toLocaleString("es-ES") + " MW" : "MW n/d") + "<br>";
+    html += "Estado: " + escapeHtml(statusBucket ? statusBucket.label : row.status) + "<br>";
+    if (row.owners) html += "Propietario: " + escapeHtml(row.owners) + "<br>";
+    if (row.operators) html += "Operador: " + escapeHtml(row.operators) + "<br>";
+    if (row.province) html += escapeHtml(row.province) + "<br>";
+    html += "Ubicación: " + escapeHtml(LOCATION_ACCURACY_ES[row.location_accuracy] || "desconocida");
+    if (row.gem_wiki_url) {
+      html += '<br><a href="' + encodeURI(row.gem_wiki_url) + '" target="_blank" rel="noopener">Ver fuente en GEM.wiki</a>';
+    }
+    if (row.cc_by_nc_subset) {
+      html += '<div class="nc-note">Fuente: TransitionZero (CC BY-NC) — solo uso no comercial</div>';
+    }
+    html += "</div>";
+    return html;
+  }
+
+  // ---- Grid infrastructure: substations (loaded eagerly, modest size) and
+  // transmission/distribution lines (lazy-loaded on first toggle -- each is
+  // ~10MB of geometry, not worth fetching unless the viewer asks for it).
+  var GRID_ATTRIBUTION = "OpenStreetMap contributors, ODbL";
+
+  function formatVoltage(raw) {
+    if (!raw) return null;
+    var kvs = String(raw).split(";").map(function (v) {
+      var n = parseInt(v, 10);
+      return isNaN(n) ? null : Math.round(n / 1000);
+    }).filter(function (v) { return v !== null; });
+    return kvs.length ? kvs.join(" / ") + " kV" : String(raw);
+  }
+
+  // Gray cluster bubbles, distinct from GEM's default colored ones (M1 fix).
+  var substationLayer = L.markerClusterGroup({
+    maxClusterRadius: 30,
+    disableClusteringAtZoom: 14,
+    iconCreateFunction: function (cluster) {
+      return L.divIcon({
+        html: '<div style="background:#898781;color:#fff;border-radius:50%;width:32px;height:32px;' +
+          'display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid #fff;">' +
+          cluster.getChildCount() + "</div>",
+        className: "substation-cluster-icon",
+        iconSize: [36, 36]
+      });
+    }
+  });
+  // Only 220kV/400kV (transmission-level) substations -- OSM's voltage tag
+  // is often multi-valued ("220000;132000"), so a substation counts if any
+  // of these two is among its voltages. ~69% of OSM's Spain substations
+  // have no voltage tag at all and are excluded here along with
+  // other-voltage ones -- that's an OSM data-completeness gap, not a bug
+  // in this filter.
+  var SUBSTATION_KV = [220000, 400000];
+  function hasAnyVoltage(raw, kvList) {
+    if (!raw) return false;
+    var vals = String(raw).split(";").map(function (v) { return parseInt(v, 10); });
+    return kvList.some(function (kv) { return vals.indexOf(kv) !== -1; });
+  }
+
+  fetch("../data/processed/osm_substations.json")
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (rows) {
+      rows = rows.filter(function (row) { return hasAnyVoltage(row.voltage, SUBSTATION_KV); });
+      rows.forEach(function (row) {
+        var marker = L.circleMarker([row.lat, row.lon], {
+          radius: 5, color: "#52514e", fillColor: "#898781", fillOpacity: 0.8, weight: 1
+        });
+        marker.bindPopup(substationPopupHtml(row));
+        substationLayer.addLayer(marker);
+      });
+    })
+    .catch(function (err) {
+      var box = document.createElement("div");
+      box.className = "load-error";
+      box.textContent = "No se pudo cargar osm_substations.json. Ejecuta scripts/fetch_osm_grid.py.";
+      document.getElementById("map").before(box);
+      console.error("No se pudo cargar osm_substations.json", err);
+    });
+  map.addLayer(substationLayer); // on by default -- ~1.5MB, cheap
+
+  function substationPopupHtml(row) {
+    var html = '<div class="gem-popup"><div class="title">' + escapeHtml(row.name || "Subestación sin nombre") + "</div>";
+    var kv = formatVoltage(row.voltage);
+    if (kv) html += "Tensión: " + escapeHtml(kv) + "<br>";
+    if (row.operator) html += "Operador: " + escapeHtml(row.operator) + "<br>";
+    html += '<div class="nc-note" style="color:var(--text-muted)">Fuente: ' + GRID_ATTRIBUTION + "</div></div>";
+    return html;
+  }
+
+  function lineStyle(voltage, thin) {
+    var kv = parseInt(voltage, 10) || 0;
+    var color = kv >= 220000 ? "#e34948" : kv >= 66000 ? "#eda100" : "#898781";
+    return { color: color, weight: thin ? 1 : 2, opacity: 0.75, renderer: sharedRenderer };
+  }
+
+  function linePopupHtml(row) {
+    var html = '<div class="gem-popup">';
+    html += '<div class="title">' + escapeHtml(row.ref || "Línea sin datos") + "</div>";
+    var kv = formatVoltage(row.voltage);
+    if (kv) html += "Tensión: " + escapeHtml(kv) + "<br>";
+    if (row.operator) html += "Operador: " + escapeHtml(row.operator) + "<br>";
+    html += '<div class="nc-note" style="color:var(--text-muted)">Fuente: ' + GRID_ATTRIBUTION + "</div></div>";
+    return html;
+  }
+
+  function makeLazyLineLayer(url, thin) {
+    var group = L.layerGroup();
+    var loaded = false;
+    group.ensureLoaded = function () {
+      if (loaded) return;
+      loaded = true;
+      fetch(url)
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (rows) {
+          rows.forEach(function (row) {
+            var line = L.polyline(row.coords, lineStyle(row.voltage, thin));
+            line.bindPopup(linePopupHtml(row));
+            group.addLayer(line);
+          });
+        })
+        .catch(function (err) {
+          loaded = false;
+          console.error("No se pudo cargar " + url, err);
+        });
+    };
+    return group;
+  }
+
+  // Both are lazy: fetched only the first time their checkbox is switched
+  // on, since each is ~10MB of geometry. Distribution lines (named with a
+  // zoom hint below) are dense enough that they're only really legible
+  // zoomed into a neighbourhood, but we don't fight the layer-control
+  // checkbox over it -- the shared canvas renderer (above) handles the
+  // full set reasonably, it's just busiest at a national zoom.
+  var transmissionLayer = makeLazyLineLayer("../data/processed/osm_transmission_lines.json", false);
+  var distributionLayer = makeLazyLineLayer("../data/processed/osm_distribution_lines.json", true);
+
+  // Collapsed by default on narrow screens -- expanded, it's wide enough to
+  // sit on top of the zoom/reset buttons and make them unclickable.
+  var layersControl = L.control.layers(
+    { "Calle": streetLayer, "Satélite": satelliteLayer, "Terreno": terrainLayer },
+    {
+      "Centrales (GEM)": clusterGroup,
+      "Subestaciones 220/400 kV (OSM)": substationLayer,
+      "Líneas de transporte (OSM)": transmissionLayer,
+      "Distribución (OSM, zoom cercano)": distributionLayer
+    },
+    { collapsed: window.matchMedia("(max-width: 600px)").matches }
+  ).addTo(map);
+
+  map.on("overlayadd", function (e) {
+    if (e.layer === transmissionLayer) transmissionLayer.ensureLoaded();
+    if (e.layer === distributionLayer) distributionLayer.ensureLoaded();
+  });
+})();
+</script>
+</body>
+</html>

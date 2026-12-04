@@ -1,0 +1,31 @@
+# Secrets / local config
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (in case the map frontend needs tooling later)
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Generated output (decide later whether any of this gets committed for GitHub Pages)
+/output/
+
+# Research scratch (throwaway)
+/scratch/
+
+# Raw downloads are regenerable from source; don't commit them
+/data/raw/
+
+# GEM's raw file is a 30+MB global dataset we only need a Spain slice of;
+# re-download from globalenergymonitor.org rather than version it.
+/data/manual_input/gem_power_tracker/*.xlsx
+

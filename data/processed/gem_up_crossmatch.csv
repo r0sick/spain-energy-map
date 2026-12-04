@@ -1,0 +1,194 @@
+up_code,up_name,gem_plant_name,gem_unit_name,lat,lon,location_accuracy,match_score,up_mw,gem_mw
+AGUAV,UP SF AGUASVIVAS,Aguasvivas solar farm,--,41.1471,-0.8656,approximate,100.0,41.3,55.0
+ALARCOS,FV ALARCOS,Alarcos solar farm,1,38.936,-3.9897,approximate,87.5,45.0,50.0
+ALHAM,FALHAM,Alhama solar project,--,37.8335,-1.3843,exact,83.33333333333334,5.8,9.6
+BAYWA1,UP FV ALHENDIN I,Alhendín solar farm,--,37.1774,-3.5937,approximate,88.88888888888889,36.7,56.0
+BLANC,BLANC,Blanca solar project,--,38.2215,-1.3161,exact,90.9090909090909,6.0,6.4
+CANTI44,CANTILLANA44,Cantillana solar project,--,37.5896,-5.8166,exact,90.9090909090909,5.0,10.5
+FAGENOR,AGENORR,Agenor solar farm,--,36.5207,-6.2794,approximate,92.3076923076923,40.0,50.0
+FALCORE,UP FV ALCORES,Alcores solar farm,1,37.436,-5.793,exact,87.5,33.2,40.0
+FALIZAR,ALIZARSUN,Alizarsun solar farm,--,41.182,-0.4397,approximate,100.0,41.5,50.0
+FALJORR,UP FV ALJORRA,La Aljorra solar farm,--,37.7214,-1.1724,approximate,82.35294117647058,27.1,31.1
+FARCICR,ARCICOLLR,Arcicóllar A solar project,--,40.0493,-4.0554,exact,85.71428571428572,14.5,17.3
+FBRDENA,FBRDENAS,Bardenas solar project,--,42.271,-1.666,exact,87.5,5.4,10.1
+FCADIMA,UP FV CADIMA,Cadima solar farm,1,36.986,-2.043,approximate,85.71428571428572,33.1,40.0
+FCALERA,CALERACHOZAS,Calera y Chozas solar project,--,39.932,-4.965,exact,88.88888888888889,13.4,16.2
+FCARTU,UP PSFV-CARTUJA,Cartuja solar farm,--,36.5806,-6.1079,exact,100.0,43.0,46.8
+FCLVRON,UP SOLAR CALAVERON,Calaveron Solar solar farm,1,39.3269,-2.5292,exact,93.75,20.0,21.0
+FCONSTA,PS CONSTANTI 42,Constanti 42 solar farm,--,41.3936,2.0757,approximate,100.0,14.2,14.5
+FCORELA,FCORELA,Corella solar project,--,42.1194,-1.7154,exact,85.71428571428572,7.3,10.8
+FCOTILL,UP FV TORRES COTILLAS,Torre De Cotillas solar farm,1,37.979,-1.322,exact,82.35294117647058,42.2,50.0
+FCVALDE,CASA VALDES,Casa Valdes solar farm,--,40.541,-3.1913,exact,100.0,44.0,44.0
+FFALAMO,UP FUENTE ALAMO,Fuente Álamo I solar project,--,37.685,-1.18,exact,92.3076923076923,7.0,9.2
+FGRIJO3,UP GRIJOTA3,Grijota solar farm,1,42.1023,-4.5713,exact,82.35294117647058,49.0,51.9
+FIBGENB,FV NUÑEZ DE BALBOA,Núñez De Balboa solar farm,1,38.4533,-6.226,exact,93.75,391.0,500.0
+FIBGEPI,FV FRANCISCO PIZARRO,Francisco Pizarro solar farm,1,39.5731,-5.7051,approximate,94.44444444444444,430.0,553.0
+FMIRAMU,UP FV MIRAMUNDO,Miramundo solar farm,1,36.52,-6.131,exact,90.0,45.8,50.0
+FMONTES,UP FV MONTESOL,Montesol solar farm,1,40.711,-0.899,exact,88.88888888888889,40.0,50.0
+FPARCAS,UP FV PARCAS,Parcas solar farm,1,36.934,-2.068,exact,85.71428571428572,33.1,40.0
+FPSOL,FV PUERTA DEL SOL,Puerta del Sol solar farm,--,40.6952,-3.3499,approximate,100.0,44.0,44.0
+FRENEDO,UP SOLAR RENEDO,Renedo (Solaria) solar farm,--,41.0525,-4.6481,approximate,92.3076923076923,25.9,26.0
+FSPARRA,UP FV CALASPARRA,Calasparra solar farm,--,38.2635,-1.6817,exact,100.0,12.0,22.3
+FSRRANA,UP LA SERRANA,La Serranía solar project,--,39.6895,-0.8649,exact,95.23809523809523,5.4,2.5
+FTOMI,EL TOMILLAR,El Tomillar solar farm,--,38.9207,-1.7257,approximate,100.0,13.0,16.0
+FTORDE1,TORDESILLS,Tordesillas 3 solar project,--,41.519,-4.996,exact,86.95652173913044,34.3,15.0
+FTORIJ2,TORIJA2,Torija solar project,--,40.7241,-3.0698,exact,92.3076923076923,4.7,3.0
+FTORIJ4,TORIJA4,Torija solar project,--,40.7241,-3.0698,exact,92.3076923076923,4.7,3.0
+FTORRIJ,TORRIJOS EW,Torrijos solar farm,--,40.0456,-4.2734,approximate,84.21052631578947,42.5,35.6
+FVALDES,VALDESOLAR,Valdesolar solar farm,1,38.7986,-6.2371,approximate,90.9090909090909,206.2,264.0
+FVESCAN,ESCALONILLA NORTE,Escalonilla Norte solar project,--,39.901,-4.348,exact,100.0,4.7,5.0
+FVESCAS,ESCALONILLA SUR,Escalonilla Sur solar project,--,39.892,-4.351,exact,100.0,4.7,5.0
+GALPS24,ICTIO ALCAZAR I,Ictio Alcazar solar farm,1,39.3882,-3.2117,approximate,100.0,44.4,47.1
+GALPS25,ICTIO ALACAZAR II,Ictio Alcazar solar farm,1,39.3882,-3.2117,approximate,90.32258064516128,44.4,47.1
+GALPS26,ICTIO ALCAZAR III,Ictio Alcazar solar farm,3,39.3882,-3.2117,approximate,100.0,44.4,47.1
+GALPS27,ALCAZAR II,Alcazar solar farm,2,39.3882,-3.2117,approximate,100.0,36.0,44.9
+GALPS28,VALDIVIESO,Valdivieso solar farm,--,39.3939,-3.2131,approximate,100.0,41.0,49.9
+GALPS29,RIBAGRANDE,Ribagrande solar farm,--,41.2617,-0.1265,approximate,100.0,38.1,49.8
+GALPS30,SIERREZUELA,Sierrezuela solar farm,--,41.2617,-0.1265,approximate,100.0,38.2,49.8
+GALPS31,ESCARNES,Escarnes solar farm,--,41.2874,-0.324,approximate,100.0,32.8,40.1
+GALPS32,ENVITERO,Envitero solar farm,--,41.2874,-0.324,approximate,100.0,35.0,45.6
+GALPS33,MOCATERO,Mocatero solar farm,--,41.2874,-0.324,approximate,100.0,30.3,40.1
+GALPS34,IGNIS SOLAR I,Ignis Solar 1 solar farm,--,41.2874,-0.324,approximate,100.0,37.9,49.8
+GALPS35,MEDIOMONTE,Mediomonte solar farm,--,41.2874,-0.324,approximate,100.0,37.9,49.8
+GALPS36,EMOCION,Emoción solar farm,--,41.2874,-0.324,approximate,100.0,38.1,49.8
+GALPS38,PALABRA,Palabra solar farm,--,41.2874,-0.324,approximate,100.0,40.2,49.8
+GALPS39,VALDELAGUA,Valdelagua solar farm,--,41.2617,-0.1265,approximate,100.0,40.4,49.8
+GALPS40,EL ROBLEDO,El Robledo solar farm,--,41.2617,-0.1265,approximate,100.0,38.0,49.8
+GALPS42,TALENTO,Talento solar farm,--,41.1891,-0.3858,approximate,100.0,38.2,49.8
+GALPS43,ESPLENDOR,Esplendor solar farm,--,41.1891,-0.3858,approximate,100.0,40.2,49.8
+GALPS65,EXTRESOL 1,Extresol CSP solar farm,1,38.6447,-6.7351,exact,83.33333333333334,50.0,50.0
+GALPS78,ALMARAZ,Almaraz solar farm,1,39.7867,-5.7003,approximate,87.5,38.2,42.6
+GALPT34,GAZULES1,Gazules solar farm,1,36.4637,-5.7252,approximate,82.35294117647058,46.0,46.0
+GALPT35,GAZULES2,Gazules solar farm,1,36.4637,-5.7252,approximate,82.35294117647058,46.0,46.0
+GSLZV02,CACERES 1,Cáceres solar project,--,39.4631,-6.308,exact,87.5,41.9,19.8
+GSLZV03,CACERES 2,Cáceres solar project,--,39.4631,-6.308,exact,87.5,41.9,19.8
+HORN16,HORNACHOS16,Hornachos solar farm,--,38.577,-6.1131,approximate,90.0,16.7,24.0
+PREAL1,PUERTO REAL,Puerto Real solar farm,1,36.5152,-6.2765,approximate,91.66666666666666,110.0,133.6
+SCAMP4,UP SF ELAWAN CAMPANARIO 4,Campanario (Elawan) solar farm,4,38.9094,-1.3366,exact,100.0,41.8,50.0
+SFERA,UP SF FOTOSFERA,Fotosfera solar farm,--,37.1766,-2.9497,approximate,100.0,42.3,42.3
+SGCANO,SF GUADACANO,Guadacano solar farm,--,37.113,-4.4959,exact,85.71428571428572,48.0,62.0
+SHEPV06,PV VIRGEN DEL CARMEN,Virgen del Carmen solar farm,--,37.3766,-6.9684,approximate,91.89189189189189,20.0,26.1
+SHEPV07,LAS QUINIENTAS SPV,Las Quinientas solar farm,--,36.6123,-6.1122,exact,87.5,90.7,110.0
+SHEPV09,PUERTOLLANO,Puertollano solar farm,1,38.6201,-3.974,exact,91.66666666666666,26.5,50.0
+SHEPV18,FUENTE2,Fuentes solar farm,--,39.9442,-2.0069,approximate,85.71428571428572,41.3,50.0
+SHEPV19,FUENTE3,Fuentes solar farm,--,39.9442,-2.0069,approximate,85.71428571428572,41.3,50.0
+SHEPV21,HINOJOSAS,Hinojosa solar farm,--,38.4836,-6.1855,approximate,94.11764705882352,35.0,21.9
+SHEPV31,GAZULES,Gazules solar farm,1,36.4637,-5.7252,approximate,87.5,28.0,46.0
+SKISSO,UP SF KISSORO,Kissoro solar farm,--,37.1766,-2.9497,approximate,100.0,42.3,42.3
+SMASOL1,MANCHASOL I,Manchasol CSP solar farm,1,39.1887,-3.3116,exact,84.61538461538461,49.9,50.0
+SNARA,PSF LAS NARANJILLAS,Las Naranjillas solar farm,1,37.425,-5.793,exact,94.11764705882352,48.7,50.0
+SPLEX,UP SF SUNPLEX,Sunplex solar farm,--,37.1766,-2.9497,approximate,100.0,42.3,42.3
+STHEEN1,HELIOENERGY 1,Helioenergy 1 solar farm,--,37.5677,-5.1493,exact,100.0,50.0,50.0
+STHEEN2,HELIOENERGY 2,Helioenergy 2 solar farm,--,37.5757,-5.1668,exact,100.0,50.0,50.0
+STSOLN1,SOLNOVA 1,Solnova solar farm,1,37.4141,-6.2662,exact,100.0,50.0,50.0
+STSOLN3,SOLNOVA 3,Solnova solar farm,3,37.4189,-6.281,exact,100.0,50.0,50.0
+STSOLN4,SOLNOVA 4,Solnova solar farm,4,37.425,-6.2781,exact,100.0,50.0,50.0
+UPARENA,UP FV ARENOSAS,Arenosas solar farm,--,36.6061,-5.7988,approximate,100.0,43.5,46.6
+UPBRAZO,UP BRAZOINVES I,Brazoinves I solar farm,--,38.6576,-4.2581,exact,100.0,30.0,30.0
+UPCARTU,UPCARTU,Cartuja solar farm,--,36.5806,-6.1079,exact,83.33333333333334,40.0,46.8
+UPGAZ1,UP GAZULES 1,Gazules solar farm,1,36.4637,-5.7252,approximate,100.0,45.8,46.0
+UPGAZ2,UP GAZULES 2,Gazules solar farm,2,36.4637,-5.7252,approximate,100.0,45.8,46.0
+UPGUITA,UP FV LA GUITA,La Guita solar farm,--,36.6061,-5.7988,approximate,100.0,43.5,46.6
+UPLUBIA,UP ALTOS DE LUBIA,Altos de Libia solar farm,--,41.7669,-2.4755,approximate,92.85714285714286,14.6,15.0
+UPMALAB,UP FV MALABRIGO,Malabrigo solar farm,--,36.6901,-6.1264,approximate,100.0,43.5,46.6
+UPMANZ1,MANZANARES I,Manzanares solar farm,1,38.9964,-3.3847,approximate,100.0,31.5,42.0
+UPMANZT,UP MANZTIERRA I,Manztierra 1 solar farm,--,39.0185,-3.3056,exact,100.0,30.0,30.0
+UPRODRI,UP FV DON RODRIGO II,Don Rodrigo solar farm,2,37.2209,-5.8679,exact,100.0,40.8,50.0
+UPTORJ,UP TORRIJOS RJE,Torrijos Norte solar project,--,40.005,-4.246,exact,84.61538461538461,7.1,5.0
+UPTORN,UP TORRIJOS NORTE,Torrijos Norte solar project,--,40.005,-4.246,exact,100.0,4.7,5.0
+UPTORR,UP PS TORRUBIAS,Torrubia solar farm,--,41.4991,-1.0996,exact,94.11764705882352,40.0,50.0
+UPYARTE,UP FV EL YARTE,El Yarte solar farm,--,36.6061,-5.7988,approximate,100.0,43.5,46.6
+AMPEACI,AMP HEDROSO-ACIBEROS,Hedroso-Aciberos wind farm,Ampliación,42.0357,-6.9054,exact,85.1063829787234,32.0,14.0
+DEHE1,DEHESILLA1,Dehesilla wind farm,1,41.914,-4.7801,approximate,85.71428571428572,46.8,47.0
+DEHE2,DEHESILLA2,Dehesilla wind farm,1,41.914,-4.7801,approximate,85.71428571428572,46.8,47.0
+EABILI,EOL ABLITAS,Ablitas wind farm,--,41.9682,-1.5563,exact,100.0,40.0,40.0
+EACIBER,ACIBEROS,Aciberos wind farm,--,42.0353,-6.9052,approximate,100.0,53.6,35.0
+ECOLMEN,PE Colmenar II,El Colmenar wind farm,2,39.9667,-0.2501,exact,86.95652173913044,28.0,28.0
+EDERR,PE DERRAMADOR,Derramador wind farm,--,38.921,-1.7247,approximate,100.0,49.1,50.0
+EEBAN,EOL LA BANDERA,La Bandera wind farm,--,42.074,-1.4726,exact,100.0,32.3,30.0
+EEBLC17,LA ESCALARETA II,La Escalereta wind farm,2,36.9516,-5.0247,approximate,93.33333333333333,23.6,24.0
+EEBLC19,PE BARRAX NORTE-SUR,Barrax Norte-Sur wind farm,--,39.0454,-2.2028,exact,100.0,40.0,40.0
+EEBLC20,PE CHINCHILLA,Chinchilla wind farm,--,38.8029,-1.7347,approximate,88.88888888888889,27.3,27.0
+EECAB,EOL CABANILLAS,Cabanillas wind farm,2,42.0318,-1.5278,approximate,90.9090909090909,34.5,50.0
+EECAP,EOL CAPARROSO,Caparroso wind farm,--,42.3025,-1.634,exact,100.0,30.5,32.0
+EFALA,PE FUENTE ALAMO,Fuente-Álamo wind farm,--,38.921,-1.7247,approximate,100.0,48.6,50.0
+EFRON,PE FRONTONES,Frontones wind farm,--,39.0527,-1.8355,approximate,100.0,48.8,50.0
+EGALLE,GALLEGO,El Gallego wind farm,--,36.0149,-5.5964,approximate,82.35294117647058,27.3,24.0
+ELCOTOR,EL COTO,El Coto wind farm,--,41.3787,-0.7639,approximate,100.0,21.0,20.0
+ELPOLEO,ELPOLEOO,El Poleo wind farm,--,41.7728,-5.0407,approximate,87.5,48.5,49.0
+EMGALLN,PE MAGALLON,Magallón 26 wind farm,--,41.792,-1.419,exact,84.21052631578947,10.0,11.0
+EMIRASI,EOLICA DE MIRASIERRA,Sierra De Mira wind farm,--,39.7283,-1.3816,exact,83.87096774193549,40.9,38.0
+EMONJAS,UP EOLICA LAS MONJAS,Las Monjas wind farm,--,36.4896,-5.9136,exact,83.33333333333334,34.0,26.0
+ENOGUER,PE Noguera,Noguera wind farm,--,37.0228,-2.2625,exact,100.0,28.9,29.0
+EPEAFG,P E AMEIXENDA - FILGUEIRA,Ameixenda-Filgueira wind farm,--,42.5701,-8.2,exact,90.47619047619048,34.8,35.0
+EPRADA,PE LA LOMA,La Loma wind farm,--,40.764,-0.768,exact,100.0,28.6,36.0
+EPRADA4,UP PE LAS ATALAYAS,Las Atalayas wind farm,--,42.3448,-3.6812,approximate,100.0,49.5,50.0
+EROCH,ROCHA,Rocha wind farm,1,41.0814,-1.045,approximate,83.33333333333334,80.0,45.0
+ESERON1,PE Seron I,Serón wind farm,1,37.3436,-2.5081,approximate,100.0,49.5,50.0
+ESERON2,Seron II,Serón wind farm,2,37.3436,-2.5081,approximate,100.0,10.0,10.0
+ESIERAR,SIERRA,Sierro wind farm,--,41.3001,-2.9952,exact,83.33333333333334,22.0,20.0
+ESQUI,ESQUILEO,Esquileo wind farm,1,41.914,-4.7801,approximate,88.88888888888889,46.8,47.0
+ETIJOLA,PE Tijola,Tíjola wind farm,--,37.3461,-2.4333,exact,100.0,36.0,36.0
+EVALCAR,PE Valcaire,Valcaire wind farm,--,36.9985,-3.6816,exact,100.0,16.0,16.0
+EVAR,VILALBA DELS ARCS SLU,Vilalba Dels Arcs wind farm,--,41.613,-0.2501,exact,89.47368421052632,25.0,24.0
+EVIUDO1,PE Viudo I,El Viudo wind farm,1,39.9413,-0.9212,exact,82.35294117647058,40.0,40.0
+EVIUDO2,PE Viudo 2,El Viudo wind farm,2,39.9296,-0.9264,exact,82.35294117647058,26.0,26.0
+GALPS61,MONTEGORDO,Montegordo wind farm,--,37.3288,-7.4085,exact,100.0,48.0,48.0
+GALPS62,CARBAS,Carba wind farm,--,43.4201,-7.6401,exact,90.9090909090909,40.0,20.0
+GALPS63,CALDERA,Cadeira wind farm,--,43.4246,-7.3299,approximate,85.71428571428572,22.5,20.0
+GALPS90,PEMAJALES,Majales wind farm,--,38.7026,-2.3815,exact,100.0,49.5,50.0
+GALPS91,PETORVISCA,Torviscal wind farm,--,38.7441,-2.3442,exact,94.11764705882352,24.0,24.0
+GALPS92,PE BREÑA,Breña wind farm,--,38.6888,-2.3225,exact,100.0,36.0,36.0
+GALPS96,ESCAMBRONS,Els Escambrons wind farm,--,41.2871,0.4276,exact,83.33333333333334,48.0,48.0
+GALPS97,PEBENALAZ,Benalaz wind farm,1,38.9804,-0.6894,approximate,87.5,37.5,38.0
+GALPS99,PELOSILLA,Losilla wind farm,--,38.9667,-1.0833,exact,100.0,24.0,24.0
+GALPT02,BENALAZ II,Benalaz wind farm,2,38.9804,-0.6894,approximate,100.0,16.5,14.0
+GALPT18,GALLEGO,El Gallego wind farm,--,36.0149,-5.5964,approximate,82.35294117647058,38.7,24.0
+GALPT26,ALDEHUELAS,Aldehuelas wind farm,--,41.9973,-2.4401,exact,100.0,47.2,47.0
+GALPT27,URANO,Urano wind farm,--,42.0801,-2.3501,approximate,100.0,30.4,30.0
+GALPT29,JUNO,Juno wind farm,--,41.8401,-2.2501,exact,100.0,49.5,50.0
+IBHEACI,HEDROSO-ACIBEROS,Hedroso-Aciberos wind farm,1,42.0357,-6.9054,exact,94.11764705882352,31.4,31.0
+IBPADOR,PADORNELO,Padornelo wind farm,1,42.0586,-6.8411,exact,90.0,31.4,31.0
+LUBIAN,LUBIAN,Lubián wind farm,--,42.0357,-6.9054,exact,100.0,50.0,50.0
+PEJUBER,PE JUBERA,Jubera wind farm,1,42.3645,-2.2816,exact,85.71428571428572,63.8,37.0
+PEONEDA,PE NEDA,Neda wind farm,--,43.3466,-7.4449,exact,100.0,34.6,35.0
+PESASD1,PE SASDONIGAS 1,Sasdónigas wind farm,1,43.4297,-7.3639,approximate,100.0,18.0,18.0
+PESASD2,PE SASDONIGAS 2,Sasdónigas wind farm,2,43.4297,-7.3639,approximate,100.0,9.9,10.0
+PETABLA,PE TABLARES,Tablares wind farm,--,41.656,-1.369,exact,100.0,11.9,12.0
+SHEPV32,CASA VIEJA,Casa Vieja wind farm,--,42.0292,-4.4668,exact,100.0,47.3,48.0
+TICO,TICO,Tico wind farm,--,41.1657,-1.0054,exact,100.0,175.0,180.0
+UPANDEL,UP PE ANDELLA,Andella wind farm,--,41.8664,-2.8997,approximate,100.0,48.2,50.0
+UPCERN,UP  CERNEGULA,Cernégula wind farm,--,42.7074,-3.6129,exact,100.0,45.0,47.2
+UPDULCI,PE LA DEHESICA,La Dehesica wind farm,--,39.1574,-2.209,exact,100.0,28.5,29.0
+UPGINES,UP VENTA DEL GINESTAR,Venta Del Ginestar wind farm,--,41.856,-1.413,exact,100.0,48.0,48.0
+UPMUGA2,UP LA MUGA II,La Muga wind farm,2,41.868,-1.347,exact,100.0,49.4,49.0
+UPMUGA3,UP LA MUGA III,La Muga wind farm,3,41.819,-1.421,exact,100.0,30.4,30.0
+UPMUGAI,UP LA MUGA I,La Muga wind farm,1,41.8701,-1.362,exact,100.0,15.0,15.0
+UPNAVIC,PE LA NAVICA,La Navica wind farm,--,39.149,-2.1883,exact,100.0,30.0,30.0
+UPQUIJO,PE MUNERA I,Munera wind farm,1,39.0837,-2.4267,exact,100.0,39.6,40.0
+UPRADON,PE CERROS DE RADONA,Cerros De Radona wind farm,--,41.2684,-2.4247,exact,100.0,40.0,40.0
+UPSOLI,UP PE SOLIEDRA,Soliedra wind farm,--,41.4442,-2.3462,approximate,100.0,21.0,21.0
+UPVIRG2,UP VIRGEN DE RODANAS II,Virgen De Rodanas wind farm,2,41.714,-1.417,exact,100.0,49.5,50.0
+UPVIRGE,UP VIRGEN DE RODANAS I,Virgen De Rodanas wind farm,1,41.736,-1.383,exact,100.0,49.5,50.0
+UPVLEBR,PE LA FATARELLA,Fatarella wind farm,--,41.1752,0.4996,exact,85.71428571428572,49.9,48.0
+ACE3,C. C. ACECA 3,Aceca 3 power station,1,39.9442,-3.8558,exact,87.5,386.0,386.0
+ACE4,C. C. ACECA 4,Aceca 4 power station,1,39.9427,-3.8548,exact,87.5,372.6,373.0
+AMBIETA,AMOREBIETA,Amorebieta power station,1,43.2347,-2.7497,exact,90.9090909090909,786.4,786.0
+CAMGI10,C.C. CAMPO GIBRALTAR 1,Campo de Gibraltar power station,1,36.1834,-5.3933,exact,91.89189189189189,392.6,392.6
+CAMGI20,C.C. CAMPO GIBRALTAR 2,Campo de Gibraltar power station,2,36.1834,-5.3933,exact,91.89189189189189,387.9,387.9
+COL4,C.T. CRISTOBAL COLON 4,Cristobal Colón power station,4,37.2156,-6.943,exact,100.0,390.9,391.0
+MALA1,CCC MALAGA 1,Málaga power station,1,36.7495,-4.5631,exact,88.88888888888889,415.5,416.0
+PBCN1,C.C PUERTO DE BARCELONA GRUPO 1,Puerto De Barcelona power station,1,41.3366,2.1594,exact,87.5,434.8,434.8
+PBCN2,C.C. PUERTO DE BARCELONA GRUPO 2,Puerto De Barcelona power station,2,41.3366,2.1594,exact,87.5,431.4,431.4
+PVENT1,PLANA DEL VENT1,Plana del Vent power station,1,40.9596,0.8692,exact,90.32258064516128,420.1,420.1
+PVENT2,PLANA DEL VENT2,Plana del Vent power station,1,40.9596,0.8692,exact,90.32258064516128,414.0,420.1
+SRI4,CC SOTO RIBERA 4,Soto de Ribera power station,4,43.311717,-5.874,exact,89.65517241379311,426.0,426.0
+SRI5,C.C. SOTO DE RIBERA 5,Soto de Ribera power station,5,43.311717,-5.874,exact,100.0,428.1,428.0
+STC4,C.T. SANTURCE 4,Santurce power station,4,43.34,-3.0539,exact,100.0,396.4,396.0
+ALZ1,C.N. ALMARAZ 1,Almaraz nuclear power plant,1,39.807,-5.6986,exact,100.0,1011.3,1049.0
+ALZ2,C.N. ALMARAZ 2,Almaraz nuclear power plant,2,39.807,-5.6986,exact,100.0,1005.8,1044.0
+ASC1,C.N. ASCO 1,Ascó nuclear power plant,1,41.1993,0.5694,exact,100.0,995.8,1033.0
+ASC2,C.N. ASCO 2,Ascó nuclear power plant,2,41.1993,0.5694,exact,100.0,991.7,1027.0
+COF1,C.N. COFRENTES,Cofrentes nuclear power plant,--,39.2134,-1.0509,exact,100.0,1063.9,1102.0
+TRL1,C.N. TRILLO,Trillo nuclear power plant,1,40.7016,-2.6227,exact,85.71428571428572,1003.4,1066.0
+VAN2,C.N. VANDELLOS II,Vandellos nuclear power plant,2,40.9511,0.8662,exact,100.0,1045.3,1087.0
