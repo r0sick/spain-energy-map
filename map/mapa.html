@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mapa interactivo de centrales eléctricas, subestaciones y líneas de transporte/distribución de España peninsular.">
+<title>Mapa de instalaciones — Spain Energy Map</title>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+      integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
+      integrity="sha256-YSWCMtmNZNwqex4CEw1nQhvFub2lmU7vcCKP+XVwwXA=" crossorigin="">
+<style>
+  body.map-page { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  body.map-page header { padding-bottom: 8px; }
+  body.map-page main {
+    flex: 1; min-height: 0; max-width: none; margin: 0; padding: 0 16px 16px;
+    display: flex; flex-direction: column;
+  }
+
+  details.sources { margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary); }
+  details.sources summary { cursor: pointer; color: var(--text-secondary); }
+  details.sources summary:hover { color: var(--text-primary); }
+  details.sources .body { padding: 8px 0 0 2px; max-width: 80ch; }
+  details.sources code { background: var(--page-plane); padding: 1px 4px; border-radius: 4px; }
+
+  #map-wrap { position: relative; flex: 1; min-height: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  #map { height: 100%; width: 100%; }
+
+  .floating-panel {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+  }
+  /* .floating-panel adds position:absolute for plain siblings of #map.
+     A real Leaflet control must NOT get position:absolute -- that pulls
+     it out of Leaflet's normal relative/static control-stacking flow and
+     makes it land on top of whatever else is in that corner (found the
+     hard way: it was rendering directly on top of the zoom buttons). */
+  #legend-panel { position: absolute; z-index: 650; }
+  .leaflet-control.status-control { width: max-content; max-width: min(80vw, 480px); }
+  .leaflet-control.status-control .controls { margin: 0; }
+  #legend-panel { bottom: 12px; left: 12px; max-width: 260px; }
+  #legend-panel h3 { margin: 0 0 6px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text-muted); }
+  #legend-panel .group { margin-bottom: 8px; }
+  #legend-panel .group:last-child { margin-bottom: 0; }
+
+  .bubble-scale { display: flex; align-items: flex-end; gap: 10px; margin-top: 4px; }
+  .bubble-scale .b { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .bubble-scale .circle { border-radius: 50%; background: var(--text-muted); opacity: 0.55; }
+  .bubble-scale .cap { font-size: 0.72rem; color: var(--text-muted); }
+
+  .grid-key { display: flex; flex-direction: column; gap: 4px; }
+  .grid-key .row { display: flex; align-items: center; gap: 6px; }
+  .grid-key .line-sw { width: 16px; height: 0; border-top-width: 3px; border-top-style: solid; }
+  .grid-key .dot-sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+  #loading-toast {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    z-index: 700;
+    background: var(--text-primary); color: var(--surface-1);
+    padding: 7px 14px; border-radius: 999px; font-size: 0.8rem;
+    display: none; align-items: center; gap: 8px;
+  }
+  #loading-toast.visible { display: inline-flex; }
+  #loading-toast .spinner {
+    width: 11px; height: 11px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.35); border-top-color: currentColor;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .banner { /* for the error boxes positioned over the map */
+    position: relative; z-index: 660;
+  }
+  #map .load-error { background: var(--surface-1); margin: 8px; padding: 8px 12px; border-radius: 8px; }
+
+  .reset-view-btn {
+    width: 30px; height: 30px; font-size: 16px; line-height: 30px; text-align: center;
+    background: var(--surface-1); color: var(--text-primary); border: none; cursor: pointer; display: block;
+  }
+  .reset-view-btn:hover { background: var(--page-plane); }
+  .leaflet-bar a { background: var(--surface-1); color: var(--text-primary); border-color: var(--border); }
+  .leaflet-bar a:hover { background: var(--page-plane); }
+  .leaflet-control-layers { background: var(--surface-1); color: var(--text-primary); }
+  .leaflet-control-layers-separator { border-color: var(--border); }
+  .leaflet-control-layers label { color: var(--text-primary); }
+  .leaflet-control-scale-line {
+    background: var(--surface-1); color: var(--text-primary); border-color: var(--text-secondary);
+  }
+  .gem-popup { font-size: 0.85rem; line-height: 1.4; }
+  .gem-popup .title { font-weight: 600; margin-bottom: 2px; }
+  .gem-popup .nc-note { color: #a85a00; font-size: 0.75rem; margin-top: 4px; }
+
+  @media (max-width: 640px) {
+    #status-panel { right: 12px; max-width: none; }
+    #legend-panel { display: none; } /* keep the map itself usable on small screens; legend is secondary */
+  }
+</style>
+</head>
+<body class="map-page">
+
+<header>
+  <div>
+    <h1>Mapa de instalaciones y red eléctrica</h1>
+    <p class="header-stats" id="header-stats">Cargando cifras…</p>
+  </div>
+  <div class="header-actions">
+    <nav class="page-nav" aria-label="Navegación">
+      <a href="index.html">Resumen</a>
+      <a href="mapa.html" aria-current="page">Mapa</a>
+    </nav>
+    <button id="theme-toggle" type="button" aria-label="Cambiar tema">🌓 Auto</button>
+  </div>
+</header>
+
+<main>
+  <details class="sources">
+    <summary>ℹ️ Fuentes y licencias de este mapa</summary>
+    <div class="body">
+      Coordenadas de planta a nivel de proyecto, de <a href="https://globalenergymonitor.org/projects/global-integrated-power-tracker/" target="_blank" rel="noopener">Global Energy Monitor</a>
+      (CC BY 4.0 — <a href="https://www.gem.wiki/Global_Integrated_Power_Tracker" target="_blank" rel="noopener">atribución requerida al compartir/adaptar</a>).
+      ~29% de los registros de España (marcados con <code>cc_by_nc_subset</code>) provienen de TransitionZero bajo CC BY-NC —
+      <strong>uso no comercial únicamente</strong> para esos puntos. Esta capa todavía no está cruzada con el registro de UP/Agente
+      del <a href="index.html">resumen</a> (nombres de planta vs. códigos de UP) — eso es un paso aparte, pendiente.
+      Subestaciones y líneas eléctricas: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL.
+      Mapa base "Claro": &copy; Esri, HERE, Garmin, OpenStreetMap contributors.
+    </div>
+  </details>
+
+  <div id="map-wrap">
+    <div id="loading-toast"><span class="spinner"></span><span id="loading-toast-text"></span></div>
+
+    <div id="legend-panel" class="floating-panel">
+      <div class="group">
+        <h3>Tecnología</h3>
+        <div id="gem-legend"></div>
+      </div>
+      <div class="group">
+        <h3>Tamaño = potencia (MW)</h3>
+        <div class="bubble-scale" id="bubble-scale"></div>
+      </div>
+      <div class="group">
+        <h3>Red eléctrica (OSM)</h3>
+        <div class="grid-key">
+          <div class="row"><span class="dot-sw" style="background:#898781"></span> Subestación 220/400 kV</div>
+          <div class="row"><span class="line-sw" style="border-color:#e34948"></span> Línea ≥ 220 kV</div>
+          <div class="row"><span class="line-sw" style="border-color:#eda100"></span> Línea 66–132 kV</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="map"></div>
+  </div>
+</main>
+
+<script src="theme.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"
+        integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin=""></script>
+<script>
+(function () {
+  "use strict";
+
+  var SERIES_ORDER = [
+    "Solar", "Eólica", "Hidráulica", "Gas / Ciclo Combinado",
+    "Nuclear", "Carbón y derivados", "Cogeneración / Biomasa / Residuos",
+    "Almacenamiento / Híbridas"
+  ];
+  var SERIES_VARS = ["--series-1","--series-2","--series-3","--series-4","--series-5","--series-6","--series-7","--series-8"];
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function varNameFor(group) {
+    var idx = SERIES_ORDER.indexOf(group);
+    return idx === -1 ? "--series-other" : SERIES_VARS[idx];
+  }
+  function colorFor(group) {
+    return cssVar(varNameFor(group));
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  document.documentElement.addEventListener("themechange", function () { renderGemMarkers(); });
+
+  // ---- Headline stats (same source as the summary page, for consistency) ----
+  fetch("../data/processed/up_master.json")
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (rows) {
+      var gen = rows.filter(function (r) { return r.up_type === "Generación"; });
+      var totalMw = gen.reduce(function (s, r) { return s + (r.mw_max || 0); }, 0);
+      var agents = new Set(gen.map(function (r) { return r.agent_name; }).filter(Boolean));
+      document.getElementById("header-stats").innerHTML =
+        "<strong>" + totalMw.toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " MW</strong> gestionados &middot; " +
+        "<strong>" + agents.size.toLocaleString("es-ES") + "</strong> agentes de mercado &middot; " +
+        "<strong>" + gen.length.toLocaleString("es-ES") + "</strong> Unidades de Programación";
+    })
+    .catch(function () {
+      document.getElementById("header-stats").textContent = "";
+    });
+
+  // ---- GEM power-plant map, centered on peninsular Spain ----
+  var GEM_TYPE_TO_GROUP = {
+    "utility-scale solar": "Solar",
+    "wind": "Eólica",
+    "hydropower": "Hidráulica",
+    "oil/gas": "Gas / Ciclo Combinado",
+    "nuclear": "Nuclear",
+    "coal": "Carbón y derivados",
+    "bioenergy": "Cogeneración / Biomasa / Residuos"
+  };
+  var STATUS_BUCKETS = [
+    { key: "operating", label: "En operación", statuses: ["operating"], defaultOn: true },
+    { key: "construction", label: "En construcción", statuses: ["construction", "pre-construction"], defaultOn: false },
+    { key: "announced", label: "Anunciado", statuses: ["announced"], defaultOn: false },
+    { key: "shelved", label: "Desestimado / cancelado", statuses: ["shelved", "shelved - inferred 2 y", "cancelled", "cancelled - inferred 4 y"], defaultOn: false },
+    { key: "retired", label: "Retirado / parado", statuses: ["retired", "mothballed"], defaultOn: false }
+  ];
+  var statusToBucket = {};
+  STATUS_BUCKETS.forEach(function (b) { b.statuses.forEach(function (s) { statusToBucket[s] = b.key; }); });
+  var activeBuckets = new Set(STATUS_BUCKETS.filter(function (b) { return b.defaultOn; }).map(function (b) { return b.key; }));
+
+  var INITIAL_CENTER = [40.3, -3.7], INITIAL_ZOOM = 6;
+  // A single shared canvas renderer for every vector layer (GEM/substation
+  // markers AND lines). Two separate L.canvas() instances would each create
+  // their own <canvas> element stacked in the DOM -- and since a click only
+  // ever reaches whichever canvas is topmost at that pixel, the second one
+  // would silently swallow clicks over the *entire* map (not just where a
+  // line is drawn) the moment any line layer was toggled on, making markers
+  // underneath unclickable. One renderer means one canvas, so hit-testing
+  // always finds whichever shape is actually there.
+  var sharedRenderer = L.canvas({ tolerance: 3 });
+  var map = L.map("map", { scrollWheelZoom: true, renderer: sharedRenderer, zoomControl: true })
+    .setView(INITIAL_CENTER, INITIAL_ZOOM);
+
+  // "Claro" (Esri light-gray canvas) is the default: a desaturated,
+  // low-label basemap so the colored plant/grid data is what draws the
+  // eye, not street furniture. OSM's standard "Calle" style stays one
+  // click away for anyone who wants street-level place-name context.
+  // (CARTO's free basemap tiles now require an account/API key -- this
+  // Esri service is the same free, unauthenticated ArcGIS Online tier
+  // already used for the Satélite layer below.)
+  var lightLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+    attribution: "&copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors", maxZoom: 16
+  }).addTo(map);
+  var streetLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors"
+  });
+  var satelliteLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+    attribution: "&copy; Esri, Maxar, Earthstar Geographics"
+  });
+  var terrainLayer = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors, SRTM | style: &copy; OpenTopoMap (CC-BY-SA)",
+    maxZoom: 17
+  });
+  // Overlay credits aren't tied to whichever base tile layer happens to be
+  // active (switching base layers would otherwise drop them).
+  map.attributionControl.addAttribution("Plantas: &copy; Global Energy Monitor, CC BY 4.0");
+  map.attributionControl.addAttribution("Red eléctrica: &copy; OpenStreetMap contributors, ODbL");
+
+  L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
+
+  var clusterGroup = L.markerClusterGroup({ maxClusterRadius: 40 });
+  map.addLayer(clusterGroup);
+  var gemRows = [];
+
+  var ResetViewControl = L.Control.extend({
+    options: { position: "topleft" },
+    onAdd: function () {
+      var btn = L.DomUtil.create("button", "leaflet-bar reset-view-btn");
+      btn.type = "button";
+      btn.title = "Restablecer vista";
+      btn.setAttribute("aria-label", "Restablecer vista");
+      btn.innerHTML = "⟲";
+      L.DomEvent.disableClickPropagation(btn);
+      btn.addEventListener("click", function () { map.setView(INITIAL_CENTER, INITIAL_ZOOM); });
+      return btn;
+    }
+  });
+  map.addControl(new ResetViewControl());
+
+  // A real Leaflet control (not a plain absolutely-positioned div) so it
+  // takes part in Leaflet's own topleft corner-stacking and sits cleanly
+  // below the zoom/reset buttons instead of overlapping them.
+  var StatusFilterControl = L.Control.extend({
+    options: { position: "topleft" },
+    onAdd: function () {
+      var box = L.DomUtil.create("div", "leaflet-control floating-panel status-control");
+      box.innerHTML = '<div class="controls" id="gem-status-filters"></div>';
+      L.DomEvent.disableClickPropagation(box);
+      return box;
+    }
+  });
+  map.addControl(new StatusFilterControl());
+
+  // ---- Bubble-size legend: explains that marker radius encodes MW, with
+  // the same sqrt scaling used for the real markers (renderGemMarkers below).
+  (function buildBubbleScale() {
+    var el = document.getElementById("bubble-scale");
+    [10, 100, 500].forEach(function (mw) {
+      var radius = Math.max(4, Math.min(16, Math.sqrt(mw) * 1.3));
+      var b = document.createElement("div");
+      b.className = "b";
+      b.innerHTML = '<div class="circle" style="width:' + (radius * 2) + 'px;height:' + (radius * 2) + 'px"></div>' +
+        '<div class="cap">' + mw + ' MW</div>';
+      el.appendChild(b);
+    });
+  })();
+
+  fetch("../data/processed/gem_spain.json")
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status + " al cargar gem_spain.json");
+      return r.json();
+    })
+    .then(function (rows) {
+      gemRows = rows.filter(function (r) { return r.lat && r.lon; });
+      buildGemLegend();
+      buildGemStatusFilters();
+      renderGemMarkers();
+    })
+    .catch(function (err) {
+      var box = document.createElement("div");
+      box.className = "load-error";
+      box.textContent = "No se pudo cargar gem_spain.json. Ejecuta scripts/parse_gem_power_tracker.py y sirve con un servidor HTTP local.";
+      document.getElementById("map-wrap").prepend(box);
+      console.error(err);
+    });
+
+  function buildGemLegend() {
+    var el = document.getElementById("gem-legend");
+    el.innerHTML = "";
+    Object.keys(GEM_TYPE_TO_GROUP).forEach(function (type) {
+      var item = document.createElement("div");
+      item.className = "item";
+      item.innerHTML = '<span class="sw" style="background:var(' + varNameFor(GEM_TYPE_TO_GROUP[type]) + ')"></span>' + escapeHtml(GEM_TYPE_TO_GROUP[type]);
+      el.appendChild(item);
+    });
+  }
+
+  function buildGemStatusFilters() {
+    var el = document.getElementById("gem-status-filters");
+    STATUS_BUCKETS.forEach(function (bucket) {
+      var chip = document.createElement("button");
+      chip.className = "chip";
+      chip.type = "button";
+      chip.textContent = bucket.label;
+      chip.setAttribute("aria-pressed", String(activeBuckets.has(bucket.key)));
+      chip.addEventListener("click", function () {
+        if (activeBuckets.has(bucket.key)) activeBuckets.delete(bucket.key);
+        else activeBuckets.add(bucket.key);
+        chip.setAttribute("aria-pressed", String(activeBuckets.has(bucket.key)));
+        renderGemMarkers();
+      });
+      el.appendChild(chip);
+    });
+  }
+
+  function renderGemMarkers() {
+    clusterGroup.clearLayers();
+    gemRows.forEach(function (row) {
+      var bucket = statusToBucket[row.status];
+      if (!activeBuckets.has(bucket)) return;
+      var group = GEM_TYPE_TO_GROUP[row.technology_category] || null;
+      var color = group ? colorFor(group) : cssVar("--series-other");
+      var radius = Math.max(4, Math.min(16, Math.sqrt(row.mw || 1) * 1.3));
+      var marker = L.circleMarker([row.lat, row.lon], {
+        radius: radius, color: color, fillColor: color, fillOpacity: 0.7, weight: 1
+      });
+      marker.bindPopup(gemPopupHtml(row));
+      clusterGroup.addLayer(marker);
+    });
+  }
+
+  var LOCATION_ACCURACY_ES = { exact: "exacta", approximate: "aproximada" };
+
+  function gemPopupHtml(row) {
+    var name = row.plant_name + (row.unit_name && row.unit_name !== "--" ? " — " + row.unit_name : "");
+    var statusBucket = STATUS_BUCKETS.filter(function (b) { return b.key === statusToBucket[row.status]; })[0];
+    var html = '<div class="gem-popup">';
+    html += '<div class="title">' + escapeHtml(name) + '</div>';
+    var techLine = row.technology_detail === "unknown" ? "" : row.technology_detail;
+    html += escapeHtml(techLine || row.technology_category || "") + " · " +
+      (row.mw != null ? row.mw.toLocaleString("es-ES") + " MW" : "MW n/d") + "<br>";
+    html += "Estado: " + escapeHtml(statusBucket ? statusBucket.label : row.status) + "<br>";
+    if (row.owners) html += "Propietario: " + escapeHtml(row.owners) + "<br>";
+    if (row.operators) html += "Operador: " + escapeHtml(row.operators) + "<br>";
+    if (row.province) html += escapeHtml(row.province) + "<br>";
+    html += "Ubicación: " + escapeHtml(LOCATION_ACCURACY_ES[row.location_accuracy] || "desconocida");
+    if (row.gem_wiki_url) {
+      html += '<br><a href="' + encodeURI(row.gem_wiki_url) + '" target="_blank" rel="noopener">Ver fuente en GEM.wiki</a>';
+    }
+    if (row.cc_by_nc_subset) {
+      html += '<div class="nc-note">Fuente: TransitionZero (CC BY-NC) — solo uso no comercial</div>';
+    }
+    html += "</div>";
+    return html;
+  }
+
+  // ---- Grid infrastructure: substations (loaded eagerly, modest size) and
+  // transmission/distribution lines (lazy-loaded on first toggle -- each is
+  // ~10MB of geometry, not worth fetching unless the viewer asks for it).
+  var GRID_ATTRIBUTION = "OpenStreetMap contributors, ODbL";
+
+  function formatVoltage(raw) {
+    if (!raw) return null;
+    var kvs = String(raw).split(";").map(function (v) {
+      var n = parseInt(v, 10);
+      return isNaN(n) ? null : Math.round(n / 1000);
+    }).filter(function (v) { return v !== null; });
+    return kvs.length ? kvs.join(" / ") + " kV" : String(raw);
+  }
+
+  // Gray cluster bubbles, distinct from GEM's colored ones.
+  var substationLayer = L.markerClusterGroup({
+    maxClusterRadius: 30,
+    disableClusteringAtZoom: 14,
+    iconCreateFunction: function (cluster) {
+      return L.divIcon({
+        html: '<div style="background:#898781;color:#fff;border-radius:50%;width:32px;height:32px;' +
+          'display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid #fff;">' +
+          cluster.getChildCount() + "</div>",
+        className: "substation-cluster-icon",
+        iconSize: [36, 36]
+      });
+    }
+  });
+  // Only 220kV/400kV (transmission-level) substations -- OSM's voltage tag
+  // is often multi-valued ("220000;132000"), so a substation counts if any
+  // of these two is among its voltages. ~69% of OSM's Spain substations
+  // have no voltage tag at all and are excluded here along with
+  // other-voltage ones -- that's an OSM data-completeness gap, not a bug
+  // in this filter.
+  var SUBSTATION_KV = [220000, 400000];
+  function hasAnyVoltage(raw, kvList) {
+    if (!raw) return false;
+    var vals = String(raw).split(";").map(function (v) { return parseInt(v, 10); });
+    return kvList.some(function (kv) { return vals.indexOf(kv) !== -1; });
+  }
+
+  fetch("../data/processed/osm_substations.json")
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (rows) {
+      rows = rows.filter(function (row) { return hasAnyVoltage(row.voltage, SUBSTATION_KV); });
+      rows.forEach(function (row) {
+        var marker = L.circleMarker([row.lat, row.lon], {
+          radius: 5, color: "#52514e", fillColor: "#898781", fillOpacity: 0.8, weight: 1
+        });
+        marker.bindPopup(substationPopupHtml(row));
+        substationLayer.addLayer(marker);
+      });
+    })
+    .catch(function (err) {
+      var box = document.createElement("div");
+      box.className = "load-error";
+      box.textContent = "No se pudo cargar osm_substations.json. Ejecuta scripts/fetch_osm_grid.py.";
+      document.getElementById("map-wrap").prepend(box);
+      console.error("No se pudo cargar osm_substations.json", err);
+    });
+  map.addLayer(substationLayer); // on by default -- ~1.5MB, cheap
+
+  function substationPopupHtml(row) {
+    var html = '<div class="gem-popup"><div class="title">' + escapeHtml(row.name || "Subestación sin nombre") + "</div>";
+    var kv = formatVoltage(row.voltage);
+    if (kv) html += "Tensión: " + escapeHtml(kv) + "<br>";
+    if (row.operator) html += "Operador: " + escapeHtml(row.operator) + "<br>";
+    html += '<div class="nc-note" style="color:var(--text-muted)">Fuente: ' + GRID_ATTRIBUTION + "</div></div>";
+    return html;
+  }
+
+  function lineStyle(voltage, thin) {
+    var kv = parseInt(voltage, 10) || 0;
+    var color = kv >= 220000 ? "#e34948" : kv >= 66000 ? "#eda100" : "#898781";
+    return { color: color, weight: thin ? 1 : 2, opacity: 0.75, renderer: sharedRenderer };
+  }
+
+  function linePopupHtml(row) {
+    var html = '<div class="gem-popup">';
+    html += '<div class="title">' + escapeHtml(row.ref || "Línea sin datos") + "</div>";
+    var kv = formatVoltage(row.voltage);
+    if (kv) html += "Tensión: " + escapeHtml(kv) + "<br>";
+    if (row.operator) html += "Operador: " + escapeHtml(row.operator) + "<br>";
+    html += '<div class="nc-note" style="color:var(--text-muted)">Fuente: ' + GRID_ATTRIBUTION + "</div></div>";
+    return html;
+  }
+
+  var toast = document.getElementById("loading-toast");
+  var toastText = document.getElementById("loading-toast-text");
+  function showToast(text) { toastText.textContent = text; toast.classList.add("visible"); }
+  function hideToast() { toast.classList.remove("visible"); }
+
+  function makeLazyLineLayer(url, thin, label) {
+    var group = L.layerGroup();
+    var loaded = false;
+    group.ensureLoaded = function () {
+      if (loaded) return;
+      loaded = true;
+      showToast("Cargando " + label + "…");
+      fetch(url)
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (rows) {
+          rows.forEach(function (row) {
+            var line = L.polyline(row.coords, lineStyle(row.voltage, thin));
+            line.bindPopup(linePopupHtml(row));
+            group.addLayer(line);
+          });
+          hideToast();
+        })
+        .catch(function (err) {
+          loaded = false;
+          hideToast();
+          console.error("No se pudo cargar " + url, err);
+        });
+    };
+    return group;
+  }
+
+  // Both are lazy: fetched only the first time their checkbox is switched
+  // on, since each is ~10MB of geometry. Distribution lines are dense
+  // enough that they're only really legible zoomed into a neighbourhood,
+  // but we don't fight the layer-control checkbox over it -- the shared
+  // canvas renderer (above) handles the full set reasonably, it's just
+  // busiest at a national zoom.
+  var transmissionLayer = makeLazyLineLayer("../data/processed/osm_transmission_lines.json", false, "líneas de transporte");
+  var distributionLayer = makeLazyLineLayer("../data/processed/osm_distribution_lines.json", true, "líneas de distribución");
+
+  // Collapsed by default on narrow screens -- expanded, it's wide enough to
+  // sit on top of the zoom/reset buttons and make them unclickable.
+  var layersControl = L.control.layers(
+    { "Claro": lightLayer, "Calle": streetLayer, "Satélite": satelliteLayer, "Terreno": terrainLayer },
+    {
+      "Centrales (GEM)": clusterGroup,
+      "Subestaciones 220/400 kV (OSM)": substationLayer,
+      "Líneas de transporte (OSM)": transmissionLayer,
+      "Distribución (OSM, zoom cercano)": distributionLayer
+    },
+    { collapsed: window.matchMedia("(max-width: 600px)").matches }
+  ).addTo(map);
+
+  map.on("overlayadd", function (e) {
+    if (e.layer === transmissionLayer) transmissionLayer.ensureLoaded();
+    if (e.layer === distributionLayer) distributionLayer.ensureLoaded();
+  });
+})();
+</script>
+</body>
+</html>

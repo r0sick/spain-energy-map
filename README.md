@@ -59,19 +59,25 @@ python scripts/fetch_curtailment.py --start 2026-10-01 --end 2026-10-31
 
 ## Viewing the dashboard
 
-The dashboard (`map/index.html`) fetches `data/processed/up_master.json` via
-a relative path, so it must be served over HTTP, not opened as a `file://`
-URL (browsers block that fetch for local files):
+The site is two pages under `map/`, sharing `shared.css` (design tokens,
+common components) and `theme.js` (light/dark/auto toggle). Both fetch
+`data/processed/*.json` via relative paths, so they must be served over
+HTTP, not opened as `file://` URLs (browsers block that fetch for local
+files):
 
 ```bash
 python -m http.server 8000
 # then open http://localhost:8000/map/index.html
 ```
 
-It shows a stacked bar chart of installed MW per Market Agent (top 20),
-broken down by technology group, with filters, an agent search box, a table
-view, and a Leaflet map. The map currently renders with no markers — see
-[Known gaps](#known-gaps).
+- **`map/index.html`** ("Resumen") — a stacked bar chart of installed MW per
+  Market Agent (top 20), broken down by technology group, with filters, an
+  agent search box, and a table view.
+- **`map/mapa.html`** ("Mapa") — the full-page interactive Leaflet map:
+  GEM power plants, 220/400kV substations, and transmission/distribution
+  lines, with satellite/terrain/light basemaps, a bubble-size and
+  technology legend, and a status-filter control. See
+  [Grid infrastructure](#grid-infrastructure-openstreetmap) below.
 
 ## Data sources & provenance
 
