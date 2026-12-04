@@ -96,7 +96,10 @@ python -m http.server 8000
 - **`map/mapa.html`** ("Mapa") — the full-page interactive Leaflet map:
   GEM power plants, 220/400kV substations, and transmission/distribution
   lines, with satellite/terrain/light basemaps, a bubble-size and
-  technology legend, and a status-filter control. See
+  technology legend, and a status-filter control. Plants cluster at the
+  national view (readable at ~3,900 operating plants) but dissolve into
+  individually-clickable dots from zoom 10 onward — same pattern
+  substations already use (zoom 14, since there are far more of them). See
   [Grid infrastructure](#grid-infrastructure-openstreetmap) below. Curtailed,
   GEM-matched plants also get a red ring (radius = intensity) and an extra
   line in their popup.
@@ -140,7 +143,31 @@ right) and the hit rate is honestly low outside a few technologies:
 | Gas / Ciclo Combinado | 14/51 (27%) | Large CCGT plants match well; small cogen/backup units don't |
 | Eólica | 73/464 (16%) | Many small wind UPs use internal codes, not place names |
 | Solar | 99/1,620 (6%) | Same issue, worse — thousands of small solar UPs |
-| Hidráulica | 0/306 (0%) | GEM's hydropower tracker only covers plants ≥45MW; most Spanish hydro UPs are smaller |
+| Hidráulica | 0/306 (0%) | Granularity mismatch, not a coverage gap — see below |
+
+**Hidráulica's 0% is not "GEM doesn't have small plants."** GEM actually lists
+120 operating hydro plants in Spain, including 33 under 45MW (down to 23MW) —
+so GEM's coverage isn't capped at 45MW the way an earlier version of this
+README claimed. The real problem, found by actually breaking down OMIE's 306
+hydro UPs by naming convention:
+
+| OMIE UP type | Count | Total MW | Matchable in principle? |
+|---|---|---|---|
+| `UGH.*` (river-basin aggregate) | 19 | 14,506 | No — one UP bids a whole river basin's worth of dams as a single market unit; no single GEM plant has a comparable capacity, so the `capacity_plausible()` guard correctly rejects every candidate |
+| `C.H.*` (named single plant/complex) | 7 | 2,918 | Partially — e.g. `C.H. LA MUELA GENERACION` (1,511.7MW) is one UP, but GEM lists it as two phases, "Cortes La Muela I" (635MW) + "II" (882MW); a 1:1 matcher can't see that 635+882≈1,512 |
+| Internally-coded (`PGOM`, `HYMALPA`, `18WHSYEGU-1234-2`, …) | 280 | 2,914 | No — same problem as the small-solar/wind tail: the UP "name" isn't a real place name at all, so there's nothing for fuzzy matching to work with |
+
+**Does it need more data?** Only for the third bucket (280 UPs, 92% of
+hydro UPs by count but just ~17% of hydro MW) — and even then, more data
+would only help if it were an official UP-code↔physical-asset registry,
+which doesn't appear to be publicly published (that's the gap this whole
+cross-match is working around from the outside; REA/MITECO's RAIPEE
+registry, evaluated separately, links to REE's own GIS data by name+
+province, the same fuzzy problem one level removed). The other two buckets
+(17,424 MW combined — most of hydro's installed capacity) are an
+**algorithm** gap, not a data gap: the matcher is strictly 1:1, and would
+need to support summing multiple GEM plants/phases against one aggregate
+UP to have a chance here.
 
 Re-run `python scripts/crossmatch_gem_up.py` after either source refreshes
 to regenerate `data/processed/gem_up_crossmatch.csv`; `build_master_dataset.py`

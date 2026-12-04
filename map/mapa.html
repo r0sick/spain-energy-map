@@ -277,7 +277,11 @@
 
   L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
 
-  var clusterGroup = L.markerClusterGroup({ maxClusterRadius: 40 });
+  // Clustered at the national view (readable), but every plant shows
+  // individually and is separately clickable as soon as you zoom into a
+  // region -- same pattern substationLayer already uses, just at a lower
+  // zoom threshold since there are far fewer plants than substations.
+  var clusterGroup = L.markerClusterGroup({ maxClusterRadius: 40, disableClusteringAtZoom: 10 });
   map.addLayer(clusterGroup);
   // Curtailment rings live in their own plain (non-clustering) layer, kept
   // in sync with clusterGroup's own on/off state below. Adding them to
