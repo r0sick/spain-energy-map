@@ -17,6 +17,17 @@
     #tech-filters .chip { flex: 0 0 auto; }
   }
 
+  .rank-label { color: var(--text-secondary); font-size: 0.85rem; }
+  .select-control {
+    background: var(--page-plane);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.85rem;
+  }
+  .chart-caption { margin: -4px 0 10px; color: var(--text-secondary); font-size: 0.85rem; }
+
   .map-cta {
     display: flex;
     align-items: center;
@@ -80,6 +91,18 @@
       <input id="agent-search" type="search" placeholder="Buscar agente…" aria-label="Buscar agente">
       <button class="toggle-link" id="table-toggle" type="button">Ver como tabla</button>
     </div>
+    <div class="controls">
+      <label class="rank-label" for="rank-key">Ranking por</label>
+      <select id="rank-key" class="select-control"></select>
+      <label class="rank-label" for="rank-count">Mostrar</label>
+      <select id="rank-count" class="select-control">
+        <option value="5">Top 5</option>
+        <option value="10">Top 10</option>
+        <option value="20" selected>Top 20</option>
+        <option value="0">Todos</option>
+      </select>
+    </div>
+    <p id="chart-caption" class="chart-caption"></p>
     <div id="chart-view">
       <svg id="chart" width="100%" height="560" role="img" aria-label="MW por agente de mercado, desglosado por tecnología"></svg>
       <div id="legend"></div>
@@ -152,6 +175,43 @@
       document.getElementById("chart-view").prepend(box);
       console.error(err);
     });
+
+  // ---- Story mode: rank the chart by total MW or by a single technology,
+  // and cap how many agents are shown -- e.g. "top 5 agents in Eólica"
+  // instead of always showing the top 20 by total.
+  var rankState = { key: "total", count: 20 };
+  var ALL_GROUPS = SERIES_ORDER.concat([OTHER_LABEL]);
+
+  (function buildRankKeySelect() {
+    var sel = document.getElementById("rank-key");
+    var totalOpt = document.createElement("option");
+    totalOpt.value = "total";
+    totalOpt.textContent = "Total MW";
+    sel.appendChild(totalOpt);
+    ALL_GROUPS.forEach(function (group) {
+      var opt = document.createElement("option");
+      opt.value = group;
+      opt.textContent = group;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener("change", function () {
+      rankState.key = sel.value;
+      render();
+    });
+  })();
+  document.getElementById("rank-count").addEventListener("change", function (e) {
+    rankState.count = parseInt(e.target.value, 10);
+    render();
+  });
+
+  function renderChartCaption(shown, total) {
+    var el = document.getElementById("chart-caption");
+    var what = rankState.key === "total" ? "potencia total" : "potencia en " + rankState.key;
+    var scope = rankState.count > 0 && shown < total
+      ? "Top " + shown + " de " + total + " agentes"
+      : "Los " + total + " agentes";
+    el.textContent = scope + " por " + what + ".";
+  }
 
   var chipsByGroup = new Map();
 
@@ -250,10 +310,24 @@
   function render() {
     if (loadFailed) return;
     var full = aggregate();
-    // The chart always ranks by total MW, independent of whatever column
-    // the table is currently sorted by.
-    var byTotal = full.slice().sort(function (a, b) { return b.total - a.total; });
-    renderChart(byTotal.slice(0, 20));
+    // The chart's ranking (rankState: total MW or a single technology, and
+    // how many agents to show) is independent of whatever column the table
+    // is currently sorted by.
+    var byRank = full.slice();
+    if (rankState.key !== "total") {
+      // Ranking by one technology only makes sense for agents that actually
+      // have MW in it -- otherwise "top 5 in Eólica" would pad itself out
+      // with agents that have zero wind capacity.
+      byRank = byRank.filter(function (d) { return (d.byGroup.get(rankState.key) || 0) > 0; });
+    }
+    byRank.sort(function (a, b) {
+      var av = rankState.key === "total" ? a.total : (a.byGroup.get(rankState.key) || 0);
+      var bv = rankState.key === "total" ? b.total : (b.byGroup.get(rankState.key) || 0);
+      return bv - av;
+    });
+    var sliceN = rankState.count > 0 ? rankState.count : byRank.length;
+    renderChart(byRank.slice(0, sliceN));
+    renderChartCaption(Math.min(sliceN, byRank.length), byRank.length);
     renderLegend();
     sortData(full);
     renderTable(full);
@@ -334,12 +408,17 @@
         x += w;
       });
 
+      // When ranking by a single technology, show that technology's MW here
+      // instead of the agent's grand total -- otherwise a company with a
+      // smaller total but more wind would visibly outrank a bigger company
+      // while the on-bar number still read as if sorted by total MW.
+      var shownValue = rankState.key === "total" ? d.total : (d.byGroup.get(rankState.key) || 0);
       var total = document.createElementNS("http://www.w3.org/2000/svg", "text");
       total.setAttribute("x", x + 8);
       total.setAttribute("y", y + rowH / 2 + 4);
       total.setAttribute("class", "bar-label");
       total.setAttribute("style", "font-size:" + pad.labelFontPx + "px");
-      total.textContent = d.total.toLocaleString("es-ES", { maximumFractionDigits: 0, useGrouping: "always" }) + " MW";
+      total.textContent = shownValue.toLocaleString("es-ES", { maximumFractionDigits: 0, useGrouping: "always" }) + " MW";
       svg.appendChild(total);
     });
   }
