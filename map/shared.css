@@ -14,14 +14,14 @@
   --border:         rgba(11,11,11,0.10);
   --label-on-fill:  #ffffff;
 
-  --series-1: #2a78d6; /* Solar */
-  --series-2: #eb6834; /* Eólica */
-  --series-3: #1baf7a; /* Hidráulica */
-  --series-4: #eda100; /* Gas / Ciclo Combinado */
-  --series-5: #e87ba4; /* Nuclear */
-  --series-6: #008300; /* Carbón y derivados */
-  --series-7: #6250d6; /* Cogeneración / Biomasa / Residuos */
-  --series-8: #e34948; /* Almacenamiento / Híbridas */
+  --series-1: #e8820c; /* Solar -- orange */
+  --series-2: #5bb8e8; /* Eólica -- light blue */
+  --series-3: #1a3f8f; /* Hidráulica -- dark blue */
+  --series-4: #9c1f1f; /* Gas / Ciclo Combinado -- dark red */
+  --series-5: #1e8f3e; /* Nuclear -- green */
+  --series-6: #1a1a1a; /* Carbón y derivados -- black */
+  --series-7: #8a6d3b; /* Cogeneración / Biomasa / Residuos -- brown */
+  --series-8: #7b4fa6; /* Almacenamiento / Híbridas -- purple */
   --series-other: #9b9890; /* Otros (de-emphasis, not a hue slot) */
 }
 @media (prefers-color-scheme: dark) {
@@ -37,14 +37,14 @@
     --border:         rgba(255,255,255,0.10);
     --label-on-fill:  #ffffff;
 
-    --series-1: #3987e5;
-    --series-2: #d95926;
-    --series-3: #199e70;
-    --series-4: #c98500;
-    --series-5: #d55181;
-    --series-6: #008300;
-    --series-7: #9085e9;
-    --series-8: #e66767;
+    --series-1: #ffa733; /* Solar -- orange */
+    --series-2: #74c6f5; /* Eólica -- light blue */
+    --series-3: #3a66c9; /* Hidráulica -- dark blue (lightened for dark UI) */
+    --series-4: #c94444; /* Gas / Ciclo Combinado -- dark red (lightened for dark UI) */
+    --series-5: #34b25a; /* Nuclear -- green */
+    --series-6: #8a8a86; /* Carbón y derivados -- black (lightened so it reads against the dark panel) */
+    --series-7: #b08968; /* Cogeneración / Biomasa / Residuos -- brown */
+    --series-8: #a685d1; /* Almacenamiento / Híbridas -- purple */
     --series-other: #6d6a63;
   }
 }
@@ -60,14 +60,14 @@
   --border:         rgba(255,255,255,0.10);
   --label-on-fill:  #ffffff;
 
-  --series-1: #3987e5;
-  --series-2: #d95926;
-  --series-3: #199e70;
-  --series-4: #c98500;
-  --series-5: #d55181;
-  --series-6: #008300;
-  --series-7: #9085e9;
-  --series-8: #e66767;
+  --series-1: #ffa733; /* Solar -- orange */
+  --series-2: #74c6f5; /* Eólica -- light blue */
+  --series-3: #3a66c9; /* Hidráulica -- dark blue (lightened for dark UI) */
+  --series-4: #c94444; /* Gas / Ciclo Combinado -- dark red (lightened for dark UI) */
+  --series-5: #34b25a; /* Nuclear -- green */
+  --series-6: #8a8a86; /* Carbón y derivados -- black (lightened so it reads against the dark panel) */
+  --series-7: #b08968; /* Cogeneración / Biomasa / Residuos -- brown */
+  --series-8: #a685d1; /* Almacenamiento / Híbridas -- purple */
   --series-other: #6d6a63;
 }
 
@@ -191,11 +191,13 @@ main { padding: 0 16px 40px; max-width: 1200px; margin: 0 auto; }
 }
 
 #legend, #gem-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
-#legend .item, #gem-legend .item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-secondary); }
-#legend .item { cursor: pointer; }
-#legend .item.dim { opacity: 0.35; }
-#legend .sw, #gem-legend .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
-#legend button.item { border: none; background: none; padding: 0; font-family: inherit; }
+#legend .item, #gem-legend .item, #plant-legend .item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-secondary); }
+#legend .item, #plant-legend .item { cursor: pointer; }
+#legend .item.dim, #plant-legend .item.dim { opacity: 0.35; }
+#plant-legend .item.active { color: var(--text-primary); font-weight: 600; }
+#legend .sw, #gem-legend .sw, #plant-legend .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+#legend button.item, #plant-legend button.item { border: none; background: none; padding: 0; font-family: inherit; }
+#plant-legend { display: flex; flex-direction: column; gap: 6px; }
 
 #tooltip {
   position: fixed;

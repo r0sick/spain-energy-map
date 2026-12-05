@@ -333,6 +333,14 @@
       console.error(err);
     });
 
+  var activePlantFilter = null; // null = show all; else a technology_group name, isolated
+
+  function togglePlantFilter(group) {
+    activePlantFilter = (activePlantFilter === group) ? null : group;
+    buildPlantLegend();
+    renderPlantMarkers();
+  }
+
   function buildPlantLegend() {
     var el = document.getElementById("plant-legend");
     el.innerHTML = "";
@@ -340,9 +348,15 @@
     plantRows.forEach(function (r) { groups[r.technology_group] = true; });
     SERIES_ORDER.concat(["Otros"]).forEach(function (group) {
       if (!groups[group]) return;
-      var item = document.createElement("div");
-      item.className = "item";
+      var item = document.createElement("button");
+      item.type = "button";
+      var isActive = activePlantFilter === group;
+      var isDim = activePlantFilter !== null && !isActive;
+      item.className = "item" + (isActive ? " active" : "") + (isDim ? " dim" : "");
+      item.setAttribute("aria-pressed", String(isActive));
+      item.title = isActive ? "Clic para mostrar todas las tecnologías" : "Clic para mostrar solo " + group;
       item.innerHTML = '<span class="sw" style="background:var(' + varNameFor(group) + ')"></span>' + escapeHtml(group);
+      item.addEventListener("click", function () { togglePlantFilter(group); });
       el.appendChild(item);
     });
   }
@@ -350,7 +364,10 @@
   function renderPlantMarkers() {
     clusterGroup.clearLayers();
     curtailmentRingLayer.clearLayers();
-    plantRows.forEach(function (row) {
+    var rows = activePlantFilter === null
+      ? plantRows
+      : plantRows.filter(function (r) { return r.technology_group === activePlantFilter; });
+    rows.forEach(function (row) {
       var color = colorFor(row.technology_group);
       var radius = Math.max(4, Math.min(16, Math.sqrt(row.mw || 1) * 1.3));
       var marker = L.circleMarker([row.lat, row.lon], {
