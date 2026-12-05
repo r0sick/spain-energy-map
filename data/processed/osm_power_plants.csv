@@ -1,0 +1,1650 @@
+osm_id,osm_type,name,name_clean,technology_group,source_raw,method,mw,operator,lat,lon
+4525578,relation,Central nuclear d'Ascó,d'Ascó,Nuclear,nuclear,fission,1988.0,,41.20114,0.56927
+125338442,way,Central nuclear de Almaraz,Almaraz,Nuclear,nuclear,fission,1957.0,Centrales Nucleares Almaraz-Trillo,39.80763,-5.69608
+114554087,way,Central Tèrmica de Cicle Combinat Sant Adrià de Besòs,Central Tèrmica de Cicle Combinat Sant Adrià de Besòs,Gas / Ciclo Combinado,gas,combustion,1671.0,Endesa Generación S.A.,41.41898,2.22883
+34430919,way,Central Térmica de Castellón,Castellón,Gas / Ciclo Combinado,gas,combustion,1621.0,Iberdrola,39.95741,-0.00073
+144487936,way,Central Térmica de Arcos,Arcos,Gas / Ciclo Combinado,gas,combustion,1585.0,Iberdrola,36.67188,-5.8155
+265048879,way,Central hidroelèctrica La Muela-Cortes,Central hidroelèctrica La Muela-Cortes,Hidráulica,hydro,water-pumped-storage,1512.0,Ibedrola,39.24385,-0.93197
+144915430,way,Central de ciclo combinado de Cartagena,Central de ciclo combinado de Cartagena,Gas / Ciclo Combinado,gas,combustion,1249.0,Naturgy,37.57269,-0.93883
+8554482717,node,Central Hidroeléctrica de Aldeadávila,Aldeadávila,Hidráulica,hydro,water-pumped-storage,1242.9,Iberdrola,41.20892,-6.68592
+77658507,way,Central térmica de Sagunto,Sagunto,Gas / Ciclo Combinado,gas,combustion,1233.0,Naturgy,39.64246,-0.23329
+144915423,way,Engie Energía Cartagena,Engie Energía Cartagena,Gas / Ciclo Combinado,gas,combustion,1200.0,Engie,37.57017,-0.94523
+201615510,way,Central Térmica de Ciclo Combinado de Palos de la Frontera,Ciclo Combinado de Palos de la Frontera,Gas / Ciclo Combinado,gas,combustion,1167.0,Naturgy,37.18434,-6.8841
+126986991,way,Central Nuclear de Cofrentes,Cofrentes,Nuclear,nuclear,fission,1092.0,Iberdrola,39.21462,-1.05471
+12029607,relation,Central nuclear de Vandellòs II,Vandellòs II,Nuclear,nuclear,fission,1087.0,,40.95289,0.86641
+66481386,way,Central Nuclear de Trillo,Trillo,Nuclear,nuclear,fission,1003.0,Centrales Nucleares Almaraz-Trillo,40.70054,-2.62466
+52638391,way,Central hidroeléctrica Jose María de Oriol,Jose María de Oriol,Hidráulica,hydro,,957.0,Ibedrola,39.7293,-6.88535
+190113600,way,Central Térmica de Aboño,Aboño,Carbón y derivados,coal,combustion,904.0,EDP,43.5514,-5.72344
+620358635,way,Central tèrmica del Port de Barcelona,Central tèrmica del Port de Barcelona,Gas / Ciclo Combinado,gas,combustion,866.0,,41.33686,2.15928
+8554465611,node,Central Hidroeléctrica de Villarino,Villarino,Hidráulica,hydro,,857.0,Iberdrola,41.25483,-6.48891
+36186763,way,Central de Ciclo Combinado Endesa - As Pontes,Central de Ciclo Combinado Endesa - As Pontes,Gas / Ciclo Combinado,gas,combustion,856.0,Endesa,43.44499,-7.86411
+676395382,way,Central térmica Castejón 1 y Castejón 3,Castejón 1 y Castejón 3,Gas / Ciclo Combinado,gas,combustion,843.0,TotalEnergies España,42.1776,-1.69335
+265660236,way,Central tèrmica de Cicle Combinat Plana del Vent,Central tèrmica de Cicle Combinat Plana del Vent,Gas / Ciclo Combinado,gas,combustion,834.0,Alpiq,40.95954,0.86937
+143868551,way,Central Térmica de Ciclo Combinado de la Bahía de Algeciras,Ciclo Combinado de la Bahía de Algeciras,Gas / Ciclo Combinado,gas,combustion,821.0,E.ON,36.18457,-5.38855
+294664332,way,Central Térmica de Escombreras,Escombreras,Gas / Ciclo Combinado,gas,combustion,815.0,Iberdrola,37.5643,-0.95294
+127787664,way,Central Termoeléctrica del Ebro Escatrón-Los Fayos,Central Termoeléctrica del Ebro Escatrón-Los Fayos,Gas / Ciclo Combinado,gas,combustion,804.0,Repsol,41.29774,-0.33832
+143868549,way,Central Térmica de Ciclo Combinado de San Roque,Ciclo Combinado de San Roque,Gas / Ciclo Combinado,gas,combustion,792.0,,36.19496,-5.41297
+127787663,way,CCGT Castelnou Energía,GT Castelnou Energía,Gas / Ciclo Combinado,gas,combustion,790.0,GDF Suez Energía España,41.21679,-0.29271
+132573777,way,Bizkaia Energia,Bizkaia Energia,Gas / Ciclo Combinado,gas,combustion,786.0,Bizkaia Energia,43.23479,-2.75021
+664556750,way,Central Térmica Bahía de Bizkaia Electricidad,Bahía de Bizkaia Electricidad,Gas / Ciclo Combinado,gas,combustion,785.0,,43.35919,-3.09248
+844353055,way,Central térmica de Arrúbal,Arrúbal,Gas / Ciclo Combinado,gas,combustion,785.0,,42.41919,-2.24999
+143868550,way,Central Térmica de Ciclo Combinado del Campo de Gibraltar,Ciclo Combinado del Campo de Gibraltar,Gas / Ciclo Combinado,gas,combustion,781.0,Nueva Generadora del Sur,36.18354,-5.39271
+170671536,way,Central Térmica de Aceca,Aceca,Gas / Ciclo Combinado,gas,combustion,759.0,Iberdrola,39.94461,-3.85574
+37722028,way,Central Térmica Barranco de Tirajana,Barranco de Tirajana,Otros,diesel,,697.0,Endesa,27.80429,-15.43802
+14894339,relation,Central Eléctrica de Granadilla,Central Eléctrica de Granadilla,Otros,oil,combustion,697.0,Endesa,28.08492,-16.49377
+20066128,relation,Complejo fotovoltaico Cifuentes-Trillo,Complejo fotovoltaico Cifuentes-Trillo,Solar,solar,photovoltaic,626.0,Solaria,40.68907,-2.79222
+142295252,way,Estació elèctrica de Son Reus,Estació elèctrica de Son Reus,Gas / Ciclo Combinado,gas,combustion,601.5,ENDESA,39.64828,2.68059
+17164357,relation,Planta Fotovoltaica Francisco Pizarro,Francisco Pizarro,Solar,solar,photovoltaic,590.0,Iberdrola,39.56807,-5.67988
+100010016,way,Central Tèrmica d'es Murterar,Central Tèrmica d'es Murterar,Otros,coal;diesel;gas,combustion,575.0,Endesa,39.81001,3.09101
+143868547,way,Central Térmica de Los Barrios,Los Barrios,Carbón y derivados,coal,combustion,570.0,Viesgo,36.18082,-5.42034
+361882096,way,Central Hidroeléctrica de Cedillo,Cedillo,Hidráulica,hydro,,500.0,Ibedrola,39.66385,-7.54013
+10541226,relation,Planta Fotovoltaica Mula,Mula,Solar,solar,photovoltaic,494.0,Northleaf,37.96747,-1.40602
+343513084,way,Central Tèrmica de Cas Tresorer,Central Tèrmica de Cas Tresorer,Gas / Ciclo Combinado,gas,combustion,480.0,,39.56633,2.68858
+700727867,way,Central Hidroelèctrica Estany Gento-Sallente,Central Hidroelèctrica Estany Gento-Sallente,Hidráulica,hydro,water-pumped-storage,439.8,Enel Green Power,42.50751,0.99201
+844358478,way,Tarragona Power,Tarragona Power,Gas / Ciclo Combinado,gas,combustion,417.0,,41.10988,1.18095
+37722035,way,Central térmica de Jinámar,Jinámar,Otros,oil,,416.0,,28.04189,-15.41045
+844356056,way,Central Térmica de Ciclo Combinado de Málaga,Ciclo Combinado de Málaga,Gas / Ciclo Combinado,gas,combustion,416.0,Naturgy,36.7483,-4.56308
+272118257,way,Santurtziko zentral termikoa,Santurtziko zentral termikoa,Gas / Ciclo Combinado,gas,combustion,396.0,Iberdrola,43.33905,-3.05419
+161234302,way,Central Térmica de Sabón,Sabón,Gas / Ciclo Combinado,gas,combustion,391.0,Naturgy,43.32917,-8.50074
+201618399,way,Central Térmica de Ciclo Combinado Cristóbal Colón,Ciclo Combinado Cristóbal Colón,Gas / Ciclo Combinado,gas,combustion,391.0,Endesa,37.21626,-6.94357
+788718935,way,Planta Solar Núñez de Balboa,Núñez de Balboa,Solar,solar,photovoltaic,391.0,Iberdrola,38.43769,-6.2253
+919602026,way,Central hidroeléctrica de Mequinenza,Mequinenza,Hidráulica,hydro,water-storage,384.0,Enel Green Power,41.36908,0.27424
+676395380,way,Central térmica Castejón 2,Castejón 2,Gas / Ciclo Combinado,gas,combustion,379.0,Iberdrola,42.17155,-1.6779
+19636917,relation,Planta Solar FV Tagus,FV Tagus,Solar,solar,photovoltaic,378.85,Iberdrola,39.64405,-6.97676
+206241732,way,Central Hidroeléctrica de Tajo de la Encantada,Tajo de la Encantada,Hidráulica,hydro,water-pumped-storage,376.9,Enel Green Power España,36.90832,-4.76314
+1412717841,way,PSFV Cedillo II,PSFV Cedillo II,Solar,solar,photovoltaic,374.9,Iberdrola,39.61376,-7.47197
+920579976,way,Central hidroeléctrica de Aguayo,Aguayo,Hidráulica,hydro,water-pumped-storage,360.0,Repsol,43.09533,-4.00035
+19790636,relation,Planta fotovoltaica Velilla,Velilla,Solar,solar,photovoltaic,349.91,,42.71953,-4.85276
+16215858,relation,Parque Eólico Gecama,Gecama,Eólica,wind,,330.0,,39.56859,-2.20381
+191095879,way,Central Hidroelectrica Ricobayo,Ricobayo,Hidráulica,hydro,water-storage,328.6,Iberdrola,41.52685,-5.9865
+1168813848,way,Planta Solar Oriol,Oriol,Solar,solar,photovoltaic,328.0,Iberdrola,39.84543,-6.72272
+20273050,relation,Planta fotovoltaica de Ciudad Rodrigo,Ciudad Rodrigo,Solar,solar,photovoltaic,316.0,Iberdrola,40.62279,-6.51748
+15810209,relation,Talayuela Solar,Talayuela Solar,Solar,solar,photovoltaic,300.0,Statkraft,39.91127,-5.41757
+17664334,relation,Talasol,Talasol,Solar,solar,photovoltaic,300.0,Ellomay,39.62504,-6.31367
+20271433,relation,Parque fotovoltaico Campo de Arañuelo,Parque fotovoltaico Campo de Arañuelo,Solar,solar,photovoltaic,300.0,Naturgy,39.5343,-5.69405
+266078144,way,Central hidroelèctrica Cortes II,Central hidroelèctrica Cortes II,Hidráulica,hydro,water-storage,290.5,Ibedrola,39.26341,-0.91899
+87235725,way,Central Eléctrica de Caletillas,Central Eléctrica de Caletillas,Otros,diesel,,288.0,Endesa,28.38137,-16.35821
+169867123,way,Escatron Peaker Combined Cycle Power Plant,Escatron Peaker Combined Cycle Power Plant,Gas / Ciclo Combinado,gas,combustion,275.0,,41.28061,-0.21782
+919024861,way,,,Otros,oil,combustion,270.0,Endesa,39.89651,4.25943
+169478553,way,Central Térmica,,Otros,gas;oil,combustion,269.6,Gesa-Endesa de Ibiza,38.91895,1.43074
+20269205,relation,Central Hidroeléctrica de Saucelle II,Saucelle II,Hidráulica,hydro,water-storage,269.0,Iberdrola,41.04083,-6.80268
+180077317,way,Central Térmica de Jinámar,Jinámar,Otros,diesel,,266.0,Endesa,28.04228,-15.41186
+188604813,way,Central Hidroeléctrica de Santo Estevo,Santo Estevo,Hidráulica,hydro,,265.0,,42.41428,-7.65331
+13810306,relation,Valdesolar,Valdesolar,Solar,solar,photovoltaic,264.0,Repsol,39.29577,-5.22693
+268061755,way,Central hidroelèctrica de Riba-roja,Central hidroelèctrica de Riba-roja,Hidráulica,hydro,,261.3,Enel Green Power,41.24336,0.43244
+20269206,relation,Central Hidroeléctrica de Saucelle I,Saucelle I,Hidráulica,hydro,water-storage,251.0,Iberdrola,41.04606,-6.8047
+94449902,way,Presa de Valdecañas,Presa de Valdecañas,Hidráulica,hydro,water-pumped-storage,249.0,Ibedrola,39.77768,-5.61242
+190124538,way,Central Hidroeléctrica de Belesar I,Belesar I,Hidráulica,hydro,water-storage,227.0,,42.62698,-7.71351
+145465997,way,Central Térmica de Puertollano (cerrada),Puertollano (cerrada),Carbón y derivados,coal,combustion,221.0,E.ON España,38.64889,-4.12323
+732143468,way,Central hidroelèctrica de Moralets,Central hidroelèctrica de Moralets,Hidráulica,hydro,,219.1,Enel Green Power,42.57669,0.74838
+105620875,way,Central Hidroeléctrica de Soutelo,Soutelo,Hidráulica,hydro,,214.0,Iberdrola,42.15434,-7.18877
+190795150,way,Central Eléctrica Punta Grande,Central Eléctrica Punta Grande,Otros,oil,,214.0,Endesa,28.97902,-13.51703
+201624577,way,Central Hidroeléctrica de Guillena,Guillena,Hidráulica,hydro,water-pumped-storage,208.0,Enel Green Power,37.64922,-6.10722
+10378204,relation,Parque Eólico de Maranchón,Maranchón,Eólica,wind,,208.0,Iberdrola,41.0449,-2.2123
+190593923,way,Central hidroeléctrica de Azután,Azután,Hidráulica,hydro,water-storage,200.0,Ibedrola,39.77857,-5.08839
+593541971,way,Centro Thermosolar Solaben,Centro Thermosolar Solaben,Solar,solar,thermal,200.0,,39.21439,-5.3887
+1421919385,way,Planta Fotovoltaica Alpha,Alpha,Solar,solar,photovoltaic,200.0,Solaria,42.63304,-3.42791
+221130401,way,Central dos Peares,Central dos Peares,Hidráulica,hydro,water-storage,199.0,Naturgy,42.46435,-7.72417
+190715120,way,Central térmica de Las Salinas,Las Salinas,Otros,diesel,combustion,185.08,"Unión Eléctrica de Canarias Generación, S.A.U.",28.50408,-13.84497
+13370339,relation,Planta Solar Fotovoltaica La Isla,La Isla,Solar,solar,photovoltaic,183.0,,37.25061,-5.86106
+1246916015,way,Planta Solar Bienvenida,Bienvenida,Solar,solar,photovoltaic,180.14,Talanx,38.28317,-6.15888
+14209929,relation,Parque Eólico Tico,Tico,Eólica,wind,,180.0,Enel,41.1761,-1.0137
+922318168,way,Central Hidroeléctrica da Frieira,da Frieira,Hidráulica,hydro,water-storage,177.9,,42.15456,-8.19263
+13370340,relation,Planta Solar Fotovoltaica Don Rodrigo,Don Rodrigo,Solar,solar,photovoltaic,175.0,BayWa Renewable Energy,37.22655,-5.86634
+20383309,relation,Planta Solar Fotovoltaica Aurea,Aurea,Solar,solar,photovoltaic,171.0,Aurea Solar,39.07001,-6.63098
+20383333,relation,Planta Solar Fotovoltaica Gaetana,Gaetana,Solar,solar,photovoltaic,171.0,Gaetana Solar,39.05506,-6.6456
+17145095,relation,Planta Solar Olmedilla Hive,Olmedilla Hive,Solar,solar,photovoltaic,169.0,Hive Energy,39.61105,-2.07719
+593544452,way,Central Solar Termoeléctrica Casablanca,Central Solar Termoeléctrica Casablanca,Solar,solar,thermal,160.0,,39.23317,-5.30985
+20317217,relation,PSFV Balbona,PSFV Balbona,Solar,solar,photovoltaic,159.0,Enel,38.51109,-1.40807
+20311640,relation,PSF Sabinar I,PSF Sabinar I,Solar,solar,photovoltaic,155.0,Nofar,39.58946,-2.07644
+632144814,way,Central hidroelèctrica de Tavascan Inferior i Superior,Central hidroelèctrica de Tavascan Inferior i Superior,Hidráulica,hydro,,150.9,Enel Green Power,42.65019,1.2576
+593483220,way,Centrales Termosolares Extresol 1 & 2 & 3,Centrales Termosolares Extresol 1 & 2 & 3,Solar,solar,thermal,150.0,,38.63979,-6.743
+1102815515,way,"PSFV Ictio Alcázar I,II e III","PSFV Ictio Alcázar I,II e III",Solar,solar,photovoltaic,150.0,Galp Energia,39.34704,-3.30318
+1528918091,way,Planta Fotovoltaica Caparacena,Caparacena,Solar,solar,photovoltaic,150.0,Plenitude,37.10691,-3.82481
+20290964,relation,PSF Emin,PSF Emin,Solar,solar,photovoltaic,150.0,Enel,38.20121,-6.34837
+20314844,relation,"PSFV Escuderos II, III, IV","PSFV Escuderos II, III, IV",Solar,solar,photovoltaic,150.0,Elawan,39.99543,-2.67653
+20383344,relation,FSPV Gala,FSPV Gala,Solar,solar,photovoltaic,150.0,,39.10388,-6.57967
+1449716060,way,Planta Solar Fotovoltaica Garnacha Solar,Garnacha Solar,Solar,solar,photovoltaic,149.0,ERG,41.46091,-5.35911
+143483683,way,Central Hidroeléctrica de Castrelo de Miño,Castrelo de Miño,Hidráulica,hydro,water-storage,135.6,,42.29193,-8.11527
+921888639,way,Central hidroeléctrica de Torrejón,Torrejón,Hidráulica,hydro,,132.0,Ibedrola,39.83554,-5.98937
+20271434,relation,Planta Fotovoltaica Ictio Orión,Ictio Orión,Solar,solar,photovoltaic,132.0,Ictio Orión,39.58839,-5.71953
+288010633,way,Central Hidroeléctrica de Cornatelo,Cornatelo,Hidráulica,hydro,,130.7,Enel Green Power España,42.47083,-6.81359
+13810305,relation,Planta fotovoltaica Valdecaballeros Ingenostrum,Valdecaballeros Ingenostrum,Solar,solar,photovoltaic,126.9,Enel Green Power España,39.26627,-5.43916
+13810307,relation,Planta fotovoltaica Valdecaballeros Euder,Valdecaballeros Euder,Solar,solar,photovoltaic,126.6,Enel Green Power,39.24921,-5.28796
+19585344,relation,Planta Fotovoltaica La Revuelta,La Revuelta,Solar,solar,photovoltaic,126.0,Enel,39.07332,-3.28941
+20442828,relation,Terrer Solar,Terrer Solar,Solar,solar,photovoltaic,125.0,"Jorge Energy I, S.L.",41.382,-1.77474
+179716771,way,Centrale Salto de Cofrentes,Centrale Salto de Cofrentes,Hidráulica,hydro,,122.0,Ibedrola,39.24687,-1.09383
+17488312,relation,Planta Solar Fotovoltaica La Luz,La Luz,Solar,solar,photovoltaic,121.0,Alter Enersun,37.33676,-6.91007
+921401381,way,Central hidroelèctrica Villalcampo II,Central hidroelèctrica Villalcampo II,Hidráulica,hydro,,119.0,Iberdrola,41.49886,-6.08574
+20290963,relation,PFV CENTURION,PFV CENTURION,Solar,solar,photovoltaic,116.5,Enel,38.19561,-6.39848
+20382658,relation,PSFV Carmonita Norte,PSFV Carmonita Norte,Solar,solar,photovoltaic,115.0,FRV,39.13255,-6.2951
+1478619060,way,Gabriel y Galán,Gabriel y Galán,Hidráulica,hydro,water-pumped-storage,111.0,Iberdrola,40.21964,-6.13358
+16286102,relation,Planta Solar Fotovoltaica Guillena,Guillena,Solar,solar,photovoltaic,110.4,,37.56557,-6.06459
+17989448,relation,Planta Solar Fotovoltaica Puerto Real,Puerto Real,Solar,solar,photovoltaic,110.0,,36.54705,-6.09774
+55751249,way,Central térmica Los Guinchos,Los Guinchos,Otros,diesel,combustion,108.5,Endesa,28.66469,-17.76783
+732397592,way,Central Hidroelèctrica de Canelles,Central Hidroelèctrica de Canelles,Hidráulica,hydro,,107.4,Enel Green Power,41.97717,0.61231
+20382687,relation,PSFV Carmonita Sur,PSFV Carmonita Sur,Solar,solar,photovoltaic,105.0,FEV,38.9842,-6.45051
+18697353,relation,Parque Eólico Buniel,Buniel,Eólica,wind,,104.0,,42.29351,-3.79092
+12353387,relation,Parque Eólico Páramo de Poza,Páramo de Poza,Eólica,wind,,101.0,Statkraft,42.66979,-3.56407
+188750992,way,Planta solar Manchasol 1 e 2,Manchasol 1 e 2,Solar,solar,thermal,100.0,,39.18359,-3.31473
+188750993,way,Planta Solar Aries Solar Termoeléctrica (ASTE),Aries Solar Termoeléctrica (ASTE),Solar,solar,thermal,100.0,,39.17141,-3.26601
+1194026852,way,Parque Eólico El Monte,El Monte,Eólica,wind,wind_turbine,100.0,Eiffage Energía,39.98592,-2.53081
+1489991159,way,PSFV Rocinante,PSFV Rocinante,Solar,solar,photovoltaic,100.0,Enel Green Power España,38.66128,-4.15349
+15896978,relation,Planta FV Puertollano II,Planta FV Puertollano II,Solar,solar,photovoltaic,100.0,,38.6706,-3.98268
+20234522,relation,Parque Eólico Pinta y Guindalera,Pinta y Guindalera,Eólica,wind,wind_turbine,100.0,,41.86522,-4.87202
+20312115,relation,Planta Solar Fotovoltaica Minglanilla I,Minglanilla I,Solar,solar,photovoltaic,100.0,Enel,39.4889,-1.59354
+20318570,relation,Planta Solar Fotovoltaica Minglanilla II,Minglanilla II,Solar,solar,photovoltaic,100.0,Enel,39.497,-1.67438
+7211029,relation,Central d'Arties,Central d'Arties,Hidráulica,hydro,,99.3,Enel Green Power,42.70028,0.87639
+921401380,way,Central hidroelèctrica Villalcampo I,Central hidroelèctrica Villalcampo I,Hidráulica,hydro,,99.0,Iberdrola,41.49121,-6.08605
+1494320576,way,Parque Eólico El Escudo,El Escudo,Eólica,wind,wind_turbine,96.6,,43.07604,-3.93408
+20260838,relation,Parque Eólico Iglesias,Iglesias,Eólica,wind,wind_turbine,94.0,Boreas Wind S.L.,42.27792,-4.01868
+628259977,way,Central hidroelèctrica de Montamara,Central hidroelèctrica de Montamara,Hidráulica,hydro,water-pumped-storage,92.4,Enel Green Power,42.65362,1.25674
+9510594210,node,Central hidroelèctrica de Susqueda,Central hidroelèctrica de Susqueda,Hidráulica,hydro,,88.6,Enel Green Power,41.98488,2.571
+228452430,way,CH Eriste,Eriste,Hidráulica,hydro,water-storage,87.6,,42.58873,0.49102
+20311824,relation,Parque Eólico Campillo de Altobuey II,Campillo de Altobuey II,Eólica,wind,wind_turbine,87.5,,39.62449,-1.685
+187712129,way,Central Hidroeléctrica de Velle,Velle,Hidráulica,hydro,run-of-the-river,86.5,Naturgy,42.35746,-7.84979
+13810302,relation,Planta Solar Fotovoltaica La Vega I & II,La Vega I & II,Solar,solar,photovoltaic,86.5,Enel Green Power,37.00976,-4.97726
+223289995,way,La Remolina,La Remolina,Hidráulica,hydro,water-storage,85.0,Central Electrica la Remolina,42.93184,-5.08673
+10714283,relation,"Planta Fotovoltaica Totana 84,7MW","Totana 84,7MW",Solar,solar,photovoltaic,84.7,Enel Green Power España,37.75703,-1.43026
+616894082,way,Central hidroeléctrica de Castrejón,Castrejón,Hidráulica,hydro,water-storage,84.0,,39.85251,-4.47421
+712507670,way,Silvón,Silvón,Hidráulica,hydro,,84.0,"Electra de Viesgo II, S.A.U.",43.38724,-6.82476
+1435158540,way,Central Hidroeléctrica de Castro I,Castro I,Hidráulica,hydro,water-storage,84.0,Iberdrola,41.57559,-6.18915
+17228462,relation,Parque Eólico Capiruza I I+ II,Capiruza I I+ II,Eólica,wind,wind_turbine,84.0,,38.78656,-1.99896
+1262732776,way,Central Diesel de Ceuta,Central Diesel de Ceuta,Otros,diesel,combustion,83.0,,35.8928,-5.3234
+960122077,way,Central hidroelèctrica de Ondinas,Central hidroelèctrica de Ondinas,Hidráulica,hydro,,82.5,Enel Green Power,42.84265,-6.46922
+303014973,way,Central Hidroeléctrica de Ip,Ip,Hidráulica,hydro,run-of-the-river,82.44,Endesa,42.74346,-0.51646
+977379401,way,Cogeneración II Refinería La Rábida,Cogeneración II Refinería La Rábida,Gas / Ciclo Combinado,gas,combustion,82.4,,37.18146,-6.8935
+1225996939,way,,,Otros,oil,combustion,80.0,,43.34614,-8.45565
+20238197,relation,Parque Fotovoltaico Pegaso Solar,Parque Fotovoltaico Pegaso Solar,Solar,solar,photovoltaic,79.99,,41.78521,-4.87502
+1119193105,way,El Bonal,El Bonal,Solar,solar,photovoltaic,79.2,Renovalia Energy,38.63563,-3.95902
+89754799,way,Presa de Salime,Presa de Salime,Hidráulica,hydro,,78.6,Enel Green Power España,43.23649,-6.84694
+154963795,way,Central Hidroeléctrica Quintana,Quintana,Hidráulica,hydro,run-of-the-river,78.0,Iberdrola,42.78574,-3.2615
+783323118,way,Central Hidroeléctrica de Iznájar,Iznájar,Hidráulica,hydro,water-storage,76.7,Enel Green Power España,37.27513,-4.38699
+142300722,way,Planta incineradora de Son Reus,Planta incineradora de Son Reus,Cogeneración / Biomasa / Residuos,waste,combustion,75.0,TIRME,39.64432,2.6813
+73278748,way,Central Hidroeléctrica de Prada,Prada,Hidráulica,hydro,,70.7,Enel Green Power España,42.32955,-7.03797
+427395735,way,Central hidroeléctrica Millares II,Millares II,Hidráulica,hydro,,70.6,Ibedrola,39.22293,-0.7178
+221165193,way,Central Hidroeléctrica de Albarellos,Albarellos,Hidráulica,hydro,water-storage,67.6,Naturgy,42.39801,-8.15666
+370803225,way,Central de Mediano III,Central de Mediano III,Hidráulica,hydro,,67.0,ENHER,42.31296,0.21341
+712507671,way,Doiras,Doiras,Hidráulica,hydro,,66.0,"Electra de Viesgo II, S.A.U.",43.3892,-6.8228
+14119003,relation,Parque Eólico Las Pardas,Las Pardas,Eólica,wind,,64.5,Enel Green Power,42.66557,-3.75557
+20712761,relation,Planta Solar Guadacano,Guadacano,Solar,solar,photovoltaic,62.0,,37.11411,-4.48897
+377863934,way,Central Hidroeléctrica Biescas II,Biescas II,Hidráulica,hydro,,61.4,Red Eléctrica de España,42.62868,-0.31526
+53176328,way,Presa de Bárcena,Presa de Bárcena,Hidráulica,hydro,,61.2,Enel Green Power,42.57766,-6.56077
+20302809,relation,Planta Solar Señora de la Oliva,Señora de la Oliva,Solar,solar,photovoltaic,59.99,,36.34379,-5.86032
+197795929,way,Central hidroelèctrica de Camarasa,Central hidroelèctrica de Camarasa,Hidráulica,hydro,,58.7,Enel Green Power,41.90685,0.88987
+179736166,way,Central hidroeléctrica de La Barca,La Barca,Hidráulica,hydro,,56.0,,43.32099,-6.30397
+278810475,way,Central hidroelèctrica de Sau,Central hidroelèctrica de Sau,Hidráulica,hydro,,55.6,Enel Green Power,41.96737,2.41455
+223062173,way,Central hidroelèctrica de Puerto Peña,Central hidroelèctrica de Puerto Peña,Hidráulica,hydro,,55.2,Enel Green Power,39.14419,-5.18363
+20421887,relation,Planta Solar Jade,Jade,Solar,solar,photovoltaic,55.01,,37.27451,-5.70519
+19352331,relation,Parque Eólico El Barroso,El Barroso,Eólica,wind,wind_turbine,55.0,,36.73351,-6.20899
+169631659,way,Central do Eume,Central do Eume,Hidráulica,hydro,,54.4,Enel Green Power España,43.4055,-8.04487
+13058034,relation,Parque Eólico Ablitas,Ablitas,Eólica,wind,,53.58,Grupo Enhol,41.95944,-1.55407
+173566957,way,Centrau de Benós; Centrau de Varradós; Centrau de Joeu,Centrau de Benós; Centrau de Varradós; Centrau de Joeu,Hidráulica,hydro,water-storage,53.13,,42.73752,0.73536
+20316834,relation,Planta Solar Villanueva del Rey,Villanueva del Rey,Solar,solar,photovoltaic,53.02,,37.58027,-5.19349
+671937066,way,CH Lanuza,Lanuza,Hidráulica,hydro,water-storage,52.7,,42.72879,-0.30647
+13932721,relation,Parque Eólico Las Tres Villas,Las Tres Villas,Eólica,wind,wind_turbine,52.5,,37.16666,-2.71623
+13277402,relation,Central Hidroelèctrica Llavorsí,Central Hidroelèctrica Llavorsí,Hidráulica,hydro,,52.4,Enel Green Power España,42.49621,1.21321
+20417032,relation,Planta Solar Demeter,Demeter,Solar,solar,photovoltaic,52.01,,37.18444,-5.68229
+1292220029,way,Parc fotovoltaic de Son Salomó,Parc fotovoltaic de Son Salomó,Solar,solar,photovoltaic,52.0,Enerparc,40.02751,3.82444
+12950862,relation,Parque Eólico Cabanillas II,Cabanillas II,Eólica,wind,,51.98,ENHOL - Acciona,42.05959,-1.5369
+14122632,relation,El Perul,El Perul,Eólica,wind,,51.77,ACS,42.58267,-3.85612
+14205349,relation,Parque Eólico La Lora I,La Lora I,Eólica,wind,,51.77,ACS,42.75118,-4.05704
+14205350,relation,Parque Eólico La Lora II,La Lora II,Eólica,wind,,51.77,ACS,42.75988,-4.03462
+17414213,relation,Parque Eólico Mondoñedo (A Toxiza),Mondoñedo (A Toxiza),Eólica,wind,wind_turbine,51.77,,43.45522,-7.40541
+15519525,relation,Parque Eolico Motilla del Palancar,Motilla del Palancar,Eólica,wind,wind_turbine,51.0,,39.53599,-1.93719
+1487830849,way,Planta Solar La Noria,La Noria,Solar,solar,photovoltaic,50.7,,37.52655,-6.06692
+12365023,way,Central térmica de la Pereda,la Pereda,Carbón y derivados,coal,combustion,50.0,Hunosa,43.27253,-5.80924
+97931171,way,Central Termosolar Andasol 2,Central Termosolar Andasol 2,Solar,solar,thermal,50.0,Central Termosolar Uno,37.2169,-3.05666
+97931172,way,Central Termosolar Andasol 1,Central Termosolar Andasol 1,Solar,solar,thermal,50.0,Central Termosolar Uno,37.22869,-3.06859
+98596504,way,Central Termosolar Solnova 1,Central Termosolar Solnova 1,Solar,solar,thermal,50.0,,37.41262,-6.26751
+144487933,way,Planta Termosolar Palma del Río II,Planta Termosolar Palma del Río II,Solar,solar,thermal,50.0,,37.64139,-5.25741
+144487935,way,Planta Termosolar Palma del Río I,Planta Termosolar Palma del Río I,Solar,solar,thermal,50.0,,37.64765,-5.26216
+144778691,way,Parque solar Alvarado I,Alvarado I,Solar,solar,thermal,50.0,,38.82644,-6.8231
+145466002,way,Central de biomasa Biollano,Central de biomasa Biollano,Cogeneración / Biomasa / Residuos,biomass,combustion,50.0,Ence,38.65485,-3.98683
+145467828,way,Planta Termosolar de Puertollano,Planta Termosolar de Puertollano,Solar,solar,thermal,50.0,,38.64578,-3.97364
+176165653,way,Central térmica Guía de Isora,Guía de Isora,Gas / Ciclo Combinado,gas,combustion,50.0,ENDESA,28.22276,-16.80408
+182261553,way,Planta Termosolar Valoriza Lebrija I,Planta Termosolar Valoriza Lebrija I,Solar,solar,thermal,50.0,Valoriza Energía,37.00961,-6.04921
+182681482,way,Central Termosolar Andasol 3,Central Termosolar Andasol 3,Solar,solar,thermal,50.0,Marquesado Solar SL,37.22884,-3.05129
+205504452,way,Planta Termosolar La Africana,Planta Termosolar La Africana,Solar,solar,thermal,50.0,,37.75185,-5.05856
+222766447,way,Planta Termosolar Solacor II,Planta Termosolar Solacor II,Solar,solar,thermal,50.0,,37.95377,-4.48122
+222766449,way,Planta Termosolar Solacor I,Planta Termosolar Solacor I,Solar,solar,thermal,50.0,,37.95923,-4.50223
+222867763,way,Parque solar La Dehesa,La Dehesa,Solar,solar,thermal,50.0,,38.95856,-6.46522
+222886623,way,Planta Termosolar Morón,Planta Termosolar Morón,Solar,solar,thermal,50.0,Cubico,37.12031,-5.565
+223063988,way,CH Cíjara Margen Izquierda,Cíjara Margen Izquierda,Hidráulica,hydro,water-storage,50.0,Endesa,39.37221,-5.01584
+240563167,way,Zubietako erraustegia,Zubietako erraustegia,Cogeneración / Biomasa / Residuos,waste,combustion,50.0,,43.25692,-2.04059
+496491172,way,Central Hidroeléctrica de Proaza,Proaza,Hidráulica,hydro,,50.0,,43.24875,-6.01742
+546454273,way,Termosolar Olivenza 1,Termosolar Olivenza 1,Solar,solar,thermal,50.0,Ibereólica,38.75443,-7.14437
+593538116,way,Solaben Dos,Solaben Dos,Solar,solar,thermal,50.0,,39.23152,-5.39262
+614182975,way,Planta fotovoltaica del Carpio de Tajo,Carpio de Tajo,Solar,solar,photovoltaic,50.0,Naturgy,39.85159,-4.50784
+821836791,way,Termosol 2 - Concentrated Solar Power,Termosol 2 - Concentrated Solar Power,Solar,solar,thermal,50.0,Nextera,39.18028,-5.59895
+821882691,way,Termosol 1 - Concentrated Solar Power,Termosol 1 - Concentrated Solar Power,Solar,solar,thermal,50.0,Nextera,39.19406,-5.57774
+899483364,way,Biogas,Biogas,Gas / Ciclo Combinado,gas,combustion,50.0,Grupo Sanchiz,39.22918,-1.19237
+913576933,way,Central Termosolar Solnova 4,Central Termosolar Solnova 4,Solar,solar,thermal,50.0,,37.42284,-6.27841
+913576935,way,Central Termosolar Solnova 3,Central Termosolar Solnova 3,Solar,solar,thermal,50.0,,37.41573,-6.28094
+976641584,way,Ence Biomasa III,Ence Biomasa III,Cogeneración / Biomasa / Residuos,biomass,combustion,50.0,,37.30632,-6.8593
+988602681,way,Santiz 1,Santiz 1,Solar,solar,,50.0,,41.20134,-5.8446
+1003975862,way,Las Corchas,Las Corchas,Solar,solar,photovoltaic,50.0,EGPE (Endesa),37.4503,-5.80153
+1003975863,way,Planta Solar Elvisa,Elvisa,Solar,solar,photovoltaic,50.0,,37.25438,-5.77088
+1032009181,way,Planta Fotovoltaica Las Naranjillas,Las Naranjillas,Solar,solar,photovoltaic,50.0,,37.42432,-5.79445
+1034827795,way,Parque Solar Abei PSFV Palma del Río,Abei PSFV Palma del Río,Solar,solar,photovoltaic,50.0,,37.63265,-5.27232
+1083048423,way,Puerta del sol,Puerta del sol,Solar,solar,photovoltaic,50.0,RWE,40.71459,-3.33646
+1100866918,way,Palabra Solar,Palabra Solar,Solar,solar,photovoltaic,50.0,"PALABRA SOLAR, S.L.",41.22895,-0.23401
+1100866919,way,IGNIS Solar,IGNIS Solar,Solar,solar,photovoltaic,50.0,"IGNIS SOLAR UNO, S.L.",41.2283,-0.2517
+1100870134,way,Desafío Solar,Desafío Solar,Solar,solar,photovoltaic,50.0,Desafío Solar S.L.,41.29202,-0.25154
+1100870148,way,Peaker Solar,Peaker Solar,Solar,solar,photovoltaic,50.0,Peaker Solar S.L.,41.28892,-0.24408
+1100880831,way,El Robledo,El Robledo,Solar,solar,photovoltaic,50.0,"EL ROBLEDO EOLICA, SL",41.26736,-0.17177
+1158427333,way,PSFV Sol Alvarado,PSFV Sol Alvarado,Solar,solar,photovoltaic,50.0,,38.7767,-6.82092
+1158491693,way,PSFV Alvarado,PSFV Alvarado,Solar,solar,photovoltaic,50.0,,38.77795,-6.81136
+1168957423,way,Planta Termosolar de Majadas,Planta Termosolar de Majadas,Solar,solar,thermal,50.0,,39.96843,-5.7433
+1172731337,way,Planta Fotovoltaica La Fernandina,La Fernandina,Solar,solar,photovoltaic,50.0,,38.88408,-6.34204
+1173021267,way,Planta Fotovoltaica El Doblon,El Doblon,Solar,solar,photovoltaic,50.0,Enel,38.75225,-6.49828
+1182968543,way,PSFV Castor Solar,PSFV Castor Solar,Solar,solar,photovoltaic,50.0,Solaria,40.00376,-4.21108
+1205284737,way,PSFV Bonete II,PSFV Bonete II,Solar,solar,photovoltaic,50.0,ENI,38.85564,-1.30341
+1268114516,way,Planta Solar Fotovoltaica FV WATT Development Pinos Puente III,FV WATT Development Pinos Puente III,Solar,solar,photovoltaic,50.0,,37.20605,-3.89254
+1300633554,way,Planta Fotovoltaica de Revilla-Vallejera,Revilla-Vallejera,Solar,solar,photovoltaic,50.0,Iberdrola,42.14833,-4.17053
+1305105931,way,Planta Solar Arcos I,Arcos I,Solar,solar,photovoltaic,50.0,,36.65929,-5.87056
+1340173146,way,PFV Calatrava II,PFV Calatrava II,Solar,solar,photovoltaic,50.0,Verbund,39.04957,-3.38094
+1348744684,way,PSF Elawan Torrijos I 220kv,PSF Elawan Torrijos I 220kv,Solar,solar,photovoltaic,50.0,Elawan,40.01553,-4.26208
+1366655631,way,CH Cíjara Margen Derecha,Cíjara Margen Derecha,Hidráulica,hydro,,50.0,Endesa,39.37259,-5.01752
+1450277698,way,Planta Solar Fotovoltaica Sirius Solar,Sirius Solar,Solar,solar,photovoltaic,50.0,Solaris,41.5389,-5.81178
+1456048656,way,PV Villanueva II,PV Villanueva II,Solar,solar,photovoltaic,50.0,Elawan,39.97294,-2.64116
+1456048657,way,PV Villanueva I,PV Villanueva I,Solar,solar,photovoltaic,50.0,ELAWAN,39.96388,-2.6427
+1457084753,way,Planta Termosolar Valle 1,Planta Termosolar Valle 1,Solar,solar,thermal,50.0,Vallesol,36.66145,-5.83277
+1457084754,way,Planta Termosolar Valle 2,Planta Termosolar Valle 2,Solar,solar,thermal,50.0,Vallesol,36.66119,-5.84741
+1491349229,way,Central Incineradora de Residuos Urbanos de SOGAMA,Central Incineradora de Residuos Urbanos de SOGAMA,Cogeneración / Biomasa / Residuos,waste,combustion,50.0,,43.17054,-8.44036
+1493949516,way,Planta Solar Don Rodrigo V,Don Rodrigo V,Solar,solar,photovoltaic,50.0,,37.37894,-5.65495
+1494044924,way,PSFV CS Badajoz 7,PSFV CS Badajoz 7,Solar,solar,photovoltaic,50.0,Plenitude,38.80417,-6.62839
+1494044925,way,PSFV CS Badajoz II,PSFV CS Badajoz II,Solar,solar,photovoltaic,50.0,Plenitude,38.80258,-6.62204
+1494097830,way,PSFV CS Badajoz 6,PSFV CS Badajoz 6,Solar,solar,photovoltaic,50.0,,38.784,-6.62958
+1494097831,way,PSFV CS Badajoz V,PSFV CS Badajoz V,Solar,solar,photovoltaic,50.0,,38.78827,-6.62822
+1496988915,way,Planta Solar Agatha,Agatha,Solar,solar,photovoltaic,50.0,,37.26782,-5.7062
+1496995270,way,Planta Solar Ses,Ses,Solar,solar,photovoltaic,50.0,,37.26787,-5.72352
+1497034383,way,Planta Solar Ges,Ges,Solar,solar,photovoltaic,50.0,,37.2772,-5.72163
+1497056909,way,Planta Solar Artemisa,Artemisa,Solar,solar,photovoltaic,50.0,,37.26129,-5.72618
+12922717,relation,Parque Eólico San Cristobal de Aguilón,San Cristobal de Aguilón,Eólica,wind,,50.0,,41.30862,-1.00503
+12934728,relation,Parque Eólico Hiperión II,Hiperión II,Eólica,wind,,50.0,E.ON Climate Renewables,41.867,-2.1917
+12991938,relation,Parque Eólico Picador,Picador,Eólica,wind,,50.0,Molinos del Moncayo S.L,41.70827,-1.46884
+13064829,relation,Parque Eólico Morón de Almazán,Morón de Almazán,Eólica,wind,,50.0,,41.39971,-2.42819
+13068086,relation,Parque Eólico Layna,Layna,Eólica,wind,,50.0,Iberdrola Renowables,41.10257,-2.26749
+13086971,relation,Parque Eólico Malagón II,Malagón II,Eólica,wind,,50.0,Naturgy,39.28568,-4.05742
+13413989,relation,Planta de Energía Solar Helioenergy,Planta de Energía Solar Helioenergy,Solar,solar,thermal,50.0,,37.57384,-5.1527
+13810301,relation,Planta Solar Fotovoltaica Los Naranjos,Los Naranjos,Solar,solar,photovoltaic,50.0,Enel Green Power,37.42431,-5.77346
+13899878,relation,Parque Eólico Ferreira 2,Ferreira 2,Eólica,wind,wind_turbine,50.0,,37.25992,-2.99299
+13899879,relation,Parque Eólico Dólar 3,Dólar 3,Eólica,wind,wind_turbine,50.0,,37.25235,-2.97392
+13899880,relation,Parque Eólico Huéneja 3,Huéneja 3,Eólica,wind,wind_turbine,50.0,,37.23845,-2.9424
+13899882,relation,Parque Eólico Dólar 1,Dólar 1,Eólica,wind,wind_turbine,50.0,,37.21611,-2.98822
+13929872,relation,Parque Eólico El Carrascal I,El Carrascal I,Eólica,wind,wind_turbine,50.0,,37.4316,-2.55179
+13929875,relation,Parque Eólico La Cerradilla I,La Cerradilla I,Eólica,wind,wind_turbine,50.0,,37.40477,-2.57344
+13929876,relation,Parque Eólico Serón I,Serón I,Eólica,wind,wind_turbine,50.0,,37.3884,-2.55944
+13934163,relation,Parque Eólico Majal Alto,Majal Alto,Eólica,wind,wind_turbine,50.0,,37.54754,-7.24353
+13935883,relation,Parque Eólico Altamira,Altamira,Eólica,wind,wind_turbine,50.0,,37.02466,-4.99878
+13954225,relation,Parque Eólico de Cofrentes,Cofrentes,Eólica,wind,wind_turbine,50.0,,39.24431,-1.13708
+13995596,relation,Parque Eólico Alto de la Degollada,Alto de la Degollada,Eólica,wind,,50.0,Gamesa,42.23515,-4.14634
+13996362,relation,Parque Eólico Marmellar,Marmellar,Eólica,wind,,50.0,Watkins Holdings,42.41343,-3.79003
+13996371,relation,Parque Eólico Cogollos II,Cogollos II,Eólica,wind,,50.0,Enel Green Power España,42.17603,-3.66551
+14122631,relation,Urbel del Castillo II,Urbel del Castillo II,Eólica,wind,,50.0,Biovent Energía Eólica SA,42.57923,-3.79671
+14654097,relation,Esplendor Solar,Esplendor Solar,Solar,solar,photovoltaic,50.0,ESPLENDOR SOLAR S.L.,41.19682,-0.34492
+14654098,relation,Huerta Solar,Huerta Solar,Solar,solar,photovoltaic,50.0,HAZAÑA SOLAR S.L.,41.21229,-0.3361
+14654099,relation,Talento Solar,Talento Solar,Solar,solar,photovoltaic,50.0,Talento Solar S.L.,41.20603,-0.34503
+14654457,relation,Emoción Solar,Emoción Solar,Solar,solar,photovoltaic,50.0,"EMOCIÓN SOLAR, S.L.",41.23875,-0.28557
+14654459,relation,Escatrón Solar,Escatrón Solar,Solar,solar,photovoltaic,50.0,"ESCATRÓN SOLAR DOS, S.L.",41.24165,-0.27059
+14654636,relation,Ribagrande,Ribagrande,Solar,solar,photovoltaic,50.0,"RIBAGRANDE ENERGIA, SL",41.25946,-0.16188
+14654637,relation,Valdelagua,Valdelagua,Solar,solar,photovoltaic,50.0,"VALDELAGUA WIND POWER, SL",41.24941,-0.15471
+14654638,relation,Logro Solar,Logro Solar,Solar,solar,photovoltaic,50.0,"LOGRO SOLAR, S.L.",41.23822,-0.16834
+14710476,relation,Parque Eólico Badaia,Badaia,Eólica,wind,,50.0,Iberdrola Renewables,42.85657,-2.86084
+15578787,relation,Parque eólico de Buseco,Buseco,Eólica,wind,wind_turbine,50.0,,43.4185,-6.62412
+15746432,relation,Planta Solar Fotovoltaica La Cabrita,La Cabrita,Solar,solar,photovoltaic,50.0,,37.04177,-2.32235
+15833936,relation,Parque Eólico Teso Santo,Teso Santo,Eólica,wind,,50.0,,41.21022,-5.87214
+15850809,relation,Parque eólico La Tella y Cerrillares,La Tella y Cerrillares,Eólica,wind,,50.0,,38.60885,-1.34018
+15877368,relation,Parque Eólico Cabeza Morena Dueñas,Cabeza Morena Dueñas,Eólica,wind,,50.0,,38.97636,-2.64487
+15879736,relation,Parque Eólico Derramador,Derramador,Eólica,wind,,50.0,,38.81733,-1.35854
+15937064,relation,Parque Eólico Lubián,Lubián,Eólica,wind,,50.0,,42.06389,-6.91608
+16537809,relation,Central Termosolar Orellana la Vieja,Central Termosolar Orellana la Vieja,Solar,solar,thermal,50.0,Acciona Energía,39.02182,-5.53386
+20312035,relation,Parque Eólico Iniesta,Iniesta,Eólica,wind,wind_turbine,50.0,Elawan,39.56926,-1.72771
+17170745,relation,Parque Eólico La Gamoneda,La Gamoneda,Eólica,wind,,50.0,Acciona Energía,42.00177,-6.8606
+17174397,relation,Parque Eólico de Chantada,Chantada,Eólica,wind,,50.0,Galicia Vento SL/Elecnor,42.63366,-7.89842
+17174553,relation,Parque Eólico Masgalán-Campo do Coco,Masgalán-Campo do Coco,Eólica,wind,,50.0,,42.59105,-8.27691
+17190702,relation,"Parque Eólico Somozas (MONTE VILLALBESA, MARBAN Y DA SERRA)","Somozas (MONTE VILLALBESA, MARBAN Y DA SERRA)",Eólica,wind,,50.0,"ENERGÍAS AMBIENTALES SOMOZAS, S.A.",43.53444,-7.8984
+17409483,relation,Parque Eólico Quintana,Quintana,Eólica,wind,,50.0,,42.74324,-6.16049
+17439175,relation,Parque Eólico Peña del Gato,Peña del Gato,Eólica,wind,,50.0,"Energías Especiales del Alto Ulla, S.A.",42.66188,-6.21706
+17458295,relation,Parque Eólico Merengue II,Merengue II,Eólica,wind,,50.0,,39.95254,-6.22005
+17524026,relation,Parque Eólico Monte Redondo,Monte Redondo,Eólica,wind,,50.0,,43.11768,-9.08043
+17526704,relation,Parque Eólico de Ameixeiras e do Testeiro,Ameixeiras e do Testeiro,Eólica,wind,,50.0,,42.54939,-8.20258
+17722097,relation,Fuentes Alcarria,Fuentes Alcarria,Solar,solar,photovoltaic,50.0,Iberdrola,40.89167,-2.75759
+18073751,relation,Planta solar Almaraz I + II,Almaraz I + II,Solar,solar,photovoltaic,50.0,Iberdrola,39.82315,-5.63678
+18516200,relation,Parque Eólico El Campillo (BRIAL),El Campillo (BRIAL),Eólica,wind,,50.0,,41.57281,-1.00498
+19447435,relation,Planta Solar FV Belinchón Rotonda 1,FV Belinchón Rotonda 1,Solar,solar,photovoltaic,50.0,,40.07063,-3.07933
+19572252,relation,Valdezorita,Valdezorita,Solar,solar,photovoltaic,50.0,ABO Energy España S.A.U.,40.33105,-2.91997
+19593745,relation,Parque Eólico Las Mareas 1,Las Mareas 1,Eólica,wind,,50.0,"Green Capital Development 68, SLU",41.31093,0.23038
+19593746,relation,Parque Eólico Las Mareas 2,Las Mareas 2,Eólica,wind,,50.0,"Green Capital Development 69, SLU",41.31515,0.26521
+19936776,relation,Parque Solar Fotovoltaico Olivares Tallin Investment,Olivares Tallin Investment,Solar,solar,photovoltaic,50.0,Tallin Investment,37.83098,-3.80404
+19936779,relation,Planta Solar Fotovoltaica Miramundo,Miramundo,Solar,solar,photovoltaic,50.0,,36.51997,-6.13115
+19980737,relation,Parque Eólico Cascante II,Cascante II,Eólica,wind,,50.0,Eólica Cascante S.L.U.,41.98432,-1.72381
+20229850,relation,Planta Solar Fotovoltaica Draco Solar,Draco Solar,Solar,solar,photovoltaic,50.0,Solaria,41.43405,-5.34437
+20229986,relation,Planta Fotovoltaica Delphinus Solar,Delphinus Solar,Solar,solar,photovoltaic,50.0,,41.45577,-5.41432
+20234682,relation,Parque Eólico Cuesta Mañera,Cuesta Mañera,Eólica,wind,wind_turbine,50.0,Naturgy,41.93978,-4.76159
+20255444,relation,Planta solar fotovoltaica Apamate Solar,Apamate Solar,Solar,solar,photovoltaic,50.0,Apamate Solar,42.12383,-4.66217
+20260605,relation,Planta Fotovoltaica Tordesillas II,Tordesillas II,Solar,solar,photovoltaic,50.0,Solaria,41.52615,-4.99067
+20260658,relation,Parque Eólico Andella,Andella,Eólica,wind,wind_turbine,50.0,ABO Wind,41.63612,-5.11904
+20260683,relation,Parque Eólico Valverde,Valverde,Eólica,wind,wind_turbine,50.0,Naturgy,41.82374,-5.07712
+20265546,relation,Planta Solar Fotovoltaica Villarino 50 MW,Villarino 50 MW,Solar,solar,photovoltaic,50.0,Iberdrola,41.19751,-6.40951
+20271554,relation,Planta Solar Hibrida Campo Arañuelo III,Hibrida Campo Arañuelo III,Solar,solar,photovoltaic,50.0,Naturgy,39.78429,-5.71037
+20271555,relation,Belvis I+II+III,Belvis I+II+III,Solar,solar,photovoltaic,50.0,Grupo Aldesa,39.78997,-5.67938
+20271831,relation,PFV Belivis III,PFV Belivis III,Solar,solar,photovoltaic,50.0,,39.78662,-5.65258
+20272449,relation,Planta Fotovoltaica Almaraz 1,Almaraz 1,Solar,solar,photovoltaic,50.0,Iberdrola,39.82309,-5.64844
+20311469,relation,Parque Eólico Cuesta Colorada,Cuesta Colorada,Eólica,wind,wind_turbine,50.0,,39.45852,-2.22073
+20312024,relation,PSF Covatillas 5,PSF Covatillas 5,Solar,solar,photovoltaic,50.0,Sonnedix,39.54843,-1.6323
+20312025,relation,PSF Covatillas 1,PSF Covatillas 1,Solar,solar,photovoltaic,50.0,Sonnedix,39.52939,-1.63789
+20317260,relation,PSFV Cerrillares I,PSFV Cerrillares I,Solar,solar,photovoltaic,50.0,ENI Plenitude,38.62132,-1.33627
+20319128,relation,Parque Eólico Los Pedreros,Los Pedreros,Eólica,wind,,50.0,Gecal,38.71352,-1.39144
+20319640,relation,Parque Eólico La Herrada,La Herrada,Eólica,wind,,50.0,,38.74251,-1.36433
+20319654,relation,Parque Eólico Fuente Álamo,Fuente Álamo,Eólica,wind,,50.0,Elawan,38.76922,-1.39357
+20321619,relation,PSFV Almansol I,PSFV Almansol I,Solar,solar,photovoltaic,50.0,ERG,38.88886,-1.26845
+20321622,relation,PSFV ELAWAN CAMPANARIO V,PSFV ELAWAN CAMPANARIO V,Solar,solar,photovoltaic,50.0,elawan,38.90546,-1.32728
+20321623,relation,PSFV ELAWAN CAMPANARIO III,PSFV ELAWAN CAMPANARIO III,Solar,solar,photovoltaic,50.0,Elawan,38.91736,-1.32809
+20321634,relation,PSFV ELAWAN CAMPANARIO II,PSFV ELAWAN CAMPANARIO II,Solar,solar,photovoltaic,50.0,Elawan,38.92655,-1.31151
+20322337,relation,Planta Solar El Berrocal Solar PV,El Berrocal Solar PV,Solar,solar,photovoltaic,50.0,,37.5297,-6.17852
+20322397,relation,PSFV ELAWAN CAMPANARIO I,PSFV ELAWAN CAMPANARIO I,Solar,solar,photovoltaic,50.0,Elawan,38.89565,-1.32129
+20346806,relation,PSFV Elawan FV III,PSFV Elawan FV III,Solar,solar,photovoltaic,50.0,Elawan,38.70846,-4.21957
+20369038,relation,Planta Solar El Rancho,El Rancho,Solar,solar,photovoltaic,50.0,,36.68993,-6.02341
+20388547,relation,Parque solar Alvarado II,Alvarado II,Solar,solar,,50.0,,38.81742,-6.83685
+20388548,relation,Planta Solar Fotovoltaica Los Limonetes,Los Limonetes,Solar,solar,photovoltaic,50.0,,38.80725,-6.83581
+20388976,relation,Planta Solar Don Rodrigo II,Don Rodrigo II,Solar,solar,photovoltaic,50.0,,37.24278,-5.77024
+20389367,relation,PSFV El Encinar I,PSFV El Encinar I,Solar,solar,photovoltaic,50.0,Naturgy,38.80583,-6.65063
+20389473,relation,PSFV Los Naipes II,PSFV Los Naipes II,Solar,solar,photovoltaic,50.0,,38.81523,-6.68112
+20389474,relation,PSFV Los Naipes I,PSFV Los Naipes I,Solar,solar,photovoltaic,50.0,Naturgy,38.81893,-6.67521
+20389497,relation,PSFV CS Badajoz 1,PSFV CS Badajoz 1,Solar,solar,photovoltaic,50.0,,38.7788,-6.62588
+20389524,relation,PSFV CS BADAJOZ 4,PSFV CS BADAJOZ 4,Solar,solar,photovoltaic,50.0,,38.79138,-6.61799
+20390647,relation,PSFV CS Badajoz III,PSFV CS Badajoz III,Solar,solar,photovoltaic,50.0,,38.79662,-6.63002
+20402261,relation,Planta Solar Prisca,Prisca,Solar,solar,photovoltaic,50.0,,36.66055,-5.97197
+20416807,relation,Planta Solar Anubis,Anubis,Solar,solar,photovoltaic,50.0,,37.17304,-5.6813
+20712711,relation,Planta Solar Archo II,Archo II,Solar,solar,photovoltaic,50.0,,37.12821,-4.52017
+20730224,relation,Planta Solar La Pared 4,La Pared 4,Solar,solar,photovoltaic,50.0,,37.12087,-2.28684
+20730225,relation,Planta Solar La Pared 3,La Pared 3,Solar,solar,photovoltaic,50.0,,37.12359,-2.29754
+21667865,relation,Planta Solar Fotovoltaica El Yarte,El Yarte,Solar,solar,photovoltaic,50.0,,36.64407,-5.80809
+1003982140,way,Planta Solar HSF Arcadia Carmona I,HSF Arcadia Carmona I,Solar,solar,photovoltaic,49.99,,37.55989,-5.586
+1052939799,way,Planta Solar FV Romeral,FV Romeral,Solar,solar,photovoltaic,49.99,Iberdrola,39.59195,-2.10237
+1092131899,way,Planta Solar Alarcos,Alarcos,Solar,solar,photovoltaic,49.99,,38.90096,-3.98872
+1432060225,way,Planta Solar Tagus III,Tagus III,Solar,solar,photovoltaic,49.99,,39.64576,-7.01019
+1432060226,way,Planta Solar Tagus IV,Tagus IV,Solar,solar,photovoltaic,49.99,,39.6474,-6.99826
+1488087664,way,Planta Solar HSF Arcadia Carmona III,HSF Arcadia Carmona III,Solar,solar,photovoltaic,49.99,,37.5685,-5.56754
+17696164,relation,Antilia Solar,Antilia Solar,Solar,solar,photovoltaic,49.99,Antilia Energias Renovables,38.62203,-4.01028
+17720114,relation,Planta Solar FV Barcience,FV Barcience,Solar,solar,photovoltaic,49.99,Iberdrola,39.93275,-4.10179
+17722081,relation,Planta Solar Tagus I,Tagus I,Solar,solar,photovoltaic,49.99,Iberdrola,39.65695,-7.00519
+18529142,relation,Planta Solar FV Solaria-Hinojosas I,FV Solaria-Hinojosas I,Solar,solar,photovoltaic,49.99,Solaria,38.64438,-4.17501
+18682088,relation,Planta Solar Escuderos I,Escuderos I,Solar,solar,photovoltaic,49.99,Elawan,39.98493,-2.66774
+19223135,relation,Planta Solar Elawan Belinchón I,Elawan Belinchón I,Solar,solar,photovoltaic,49.99,,40.06352,-3.09656
+19226812,relation,Planta Solar Elawan Belinchón II,Elawan Belinchón II,Solar,solar,photovoltaic,49.99,,40.04902,-3.09095
+19227105,relation,Planta Solar Elawan Belinchón III,Elawan Belinchón III,Solar,solar,photovoltaic,49.99,,40.03667,-3.07961
+19229260,relation,Planta Solar OPDE Belinchón 2,OPDE Belinchón 2,Solar,solar,photovoltaic,49.99,,40.1172,-3.05226
+19230751,relation,Planta Solar FV Belinchón-Rotonda 2,FV Belinchón-Rotonda 2,Solar,solar,photovoltaic,49.99,,40.06817,-3.06143
+19236086,relation,Planta Solar FV Betierra 3,FV Betierra 3,Solar,solar,photovoltaic,49.99,,40.07875,-3.02809
+19246473,relation,Planta Fotovoltaica Belidos,Belidos,Solar,solar,photovoltaic,49.99,,40.10086,-3.02828
+19422435,relation,Planta Fotovoltaica Belitres,Belitres,Solar,solar,photovoltaic,49.99,,40.11054,-3.03883
+19447449,relation,Planta solar FV Belinchón Rotonda 3,FV Belinchón Rotonda 3,Solar,solar,photovoltaic,49.99,,40.07094,-3.07379
+19636918,relation,Planta Solar Tagus II,Tagus II,Solar,solar,photovoltaic,49.99,,39.65405,-7.00705
+20316218,relation,Planta Solar HSF Arcadia Carmona II,HSF Arcadia Carmona II,Solar,solar,photovoltaic,49.99,,37.56017,-5.56893
+20369671,relation,Planta Solar Gazules I,Gazules I,Solar,solar,photovoltaic,49.99,,36.52641,-5.7829
+20402087,relation,Planta Solar Jerez Monte Alto,Jerez Monte Alto,Solar,solar,photovoltaic,49.99,,36.76152,-6.16734
+17134428,relation,Planta Solar Alarcos,Alarcos,Solar,solar,photovoltaic,49.98,,38.89203,-4.03826
+1358444504,way,Planta Fotovoltaica Turbón,Turbón,Solar,solar,photovoltaic,49.98,,39.91603,-2.42441
+1358464296,way,Planta Fotovoltaica Aspe,Aspe,Solar,solar,photovoltaic,49.98,,39.92977,-2.44751
+15858357,relation,Planta Fotovoltaica Ardila,Ardila,Solar,solar,photovoltaic,49.98,Endesa,38.1821,-6.63137
+15877319,relation,Parque Eólico Casa del Aire I,Casa del Aire I,Eólica,wind,,49.98,,38.98669,-2.58605
+15877361,relation,Parque Eólico Casa del Aire II,Casa del Aire II,Eólica,wind,,49.98,,38.99114,-2.5706
+17219343,relation,Planta Solar FV Olmedilla,FV Olmedilla,Solar,solar,photovoltaic,49.98,Iberdrola,39.60577,-2.04385
+17713371,relation,Planta Solar Fotovoltaica Andévalo,Andévalo,Solar,solar,photovoltaic,49.98,,37.57002,-7.20805
+18676809,relation,Planta Fotovoltaica Aitana,Aitana,Solar,solar,photovoltaic,49.98,"GR AITANA RENOVABLES, S.L.U.",39.93055,-2.43604
+18676810,relation,Planta Fotovoltaica Bañuela,Bañuela,Solar,solar,photovoltaic,49.98,,39.92125,-2.44631
+19602888,relation,Planta Solar Fotovoltaica Almansa,Almansa,Solar,solar,photovoltaic,49.98,,38.8302,-1.04883
+19789427,relation,Planta Solar Ursa Maior,Ursa Maior,Solar,solar,photovoltaic,49.98,,42.51291,-5.72218
+19803409,relation,Planta Solar Pizarroso I,Pizarroso I,Solar,solar,photovoltaic,49.98,,39.80275,-6.34601
+19790635,relation,Planta Solar Virgen de Areños III,Virgen de Areños III,Solar,solar,photovoltaic,49.97,,42.62889,-4.85429
+785251551,way,Planta Fotovoltaica Los Belos,Los Belos,Solar,solar,photovoltaic,49.96,OPDE,41.49209,-1.09208
+1414989746,way,Planta Solar Fundici Hive,Fundici Hive,Solar,solar,photovoltaic,49.95,,37.56996,-6.02029
+13065860,relation,Parque Eólico Caramonte,Caramonte,Eólica,wind,,49.94,Eólica de Medinaceli,41.11983,-2.43001
+15020804,relation,Planta Solar Fotovoltaica Solaria-Añover I,Solaria-Añover I,Solar,solar,photovoltaic,49.94,Planta FV 106 S.L. (B-88241310),39.95017,-3.83873
+976641585,way,Central de Cogeneración Cener II,Central de Cogeneración Cener II,Gas / Ciclo Combinado,gas,combustion,49.93,,37.30508,-6.86273
+17655161,relation,Planta Solar Majada Alta,Majada Alta,Solar,solar,photovoltaic,49.93,Iberdrola,39.63192,-7.45359
+20410072,relation,Planta Solar Niebla I,Niebla I,Solar,solar,photovoltaic,49.92,,37.32988,-6.77724
+222874172,way,Termosolar Astexol 2,Termosolar Astexol 2,Solar,solar,thermal,49.9,,38.8108,-7.05956
+457731939,way,Planta Termosolar Soluz Guzmán,Planta Termosolar Soluz Guzmán,Solar,solar,thermal,49.9,Termosolar Guzmán SL,37.65133,-5.26904
+1051819415,way,Planta Fotovoltaica Sunplex,Sunplex,Solar,solar,photovoltaic,49.9,,37.21031,-2.94611
+1151228438,way,Planta Solar Azuer I,Azuer I,Solar,solar,photovoltaic,49.9,,38.99024,-3.48057
+1237255560,way,Planta Solar Cartuja,Cartuja,Solar,solar,photovoltaic,49.9,,36.57739,-6.10499
+1271682913,way,Planta Solar Folovolcaica Cáceres 2020,Folovolcaica Cáceres 2020,Solar,solar,photovoltaic,49.9,Alter Enersun Cáceres Tres,39.52688,-6.44435
+1273954221,way,Planta Solar Fotovoltaica La Luz I,La Luz I,Solar,solar,photovoltaic,49.9,Alter Enersun,37.32734,-6.89192
+1288188053,way,Planta Solar San Antonio,San Antonio,Solar,solar,photovoltaic,49.9,Iberdrola,39.61195,-7.45097
+17462897,relation,Planta Solar Foltovoltaica Los Llanos I,Foltovoltaica Los Llanos I,Solar,solar,photovoltaic,49.9,DWS,38.32809,-6.38779
+19185700,relation,Planta Solar Fotovoltaica Kissoro,Kissoro,Solar,solar,photovoltaic,49.9,,37.1956,-2.93618
+19185701,relation,Planta Solar Fotovoltaica Fotosfera,Fotosfera,Solar,solar,photovoltaic,49.9,,37.20113,-2.963
+20302592,relation,PSF Riosequino,PSF Riosequino,Solar,solar,photovoltaic,49.9,Navarro Generación,42.70617,-5.59672
+20370369,relation,PSFV Calatrava I,PSFV Calatrava I,Solar,solar,photovoltaic,49.9,,39.04152,-3.31653
+1289140039,way,PLANTA SOLAR FOTOVOLTAICA GALISTEO,GALISTEO,Solar,solar,photovoltaic,49.88,,40.05906,-6.27869
+370302911,way,Enerstar Villena Planta Termosolar,Enerstar Villena Planta Termosolar,Solar,solar,thermal,49.8,Enerstar,38.72846,-0.92244
+19607691,relation,Híjar 3 Clavería 2,Híjar 3 Clavería 2,Solar,solar,photovoltaic,49.8,"Alpha 4 Conexion Solar, SL",41.13919,-0.42146
+1110119250,way,Planta Solar Bargas,Bargas,Solar,solar,photovoltaic,49.74,,39.92414,-4.08818
+12991928,relation,Parque Eólico Coscojar II,Coscojar II,Eólica,wind,,49.7,"Eólicas El Coscojar, SL",41.7096,-1.25145
+17531373,relation,Parque Eólico Sil Ampliación,Sil Ampliación,Eólica,wind,,49.7,Iberdrola,42.38185,-7.68025
+19228235,relation,Planta Fotovoltaica Beliuno,Beliuno,Solar,solar,photovoltaic,49.7,,40.09534,-3.03968
+15854929,relation,Planta Solar Beturia,Beturia,Solar,solar,photovoltaic,49.67,,38.19167,-6.60132
+15880126,relation,Parque Eólico Carcelén,Carcelén,Eólica,wind,,49.6,,39.09302,-1.29869
+964968934,way,Parc Eòlic Torre Miró II,Parc Eòlic Torre Miró II,Eólica,wind,wind_turbine,49.5,Acciona Energía,40.66985,-0.09021
+964968935,way,Parc Eòlic Torre Miró I,Parc Eòlic Torre Miró I,Eólica,wind,,49.5,Acciona Energía,40.6767,-0.11935
+6329234,relation,Parque Eólico Tardienta I,Tardienta I,Eólica,wind,,49.5,Iberdrola,41.92593,-0.60272
+12910492,relation,Parque Eólico Vedadillo,Vedadillo,Eólica,wind,,49.5,Acciona Energía,42.39883,-1.8355
+12931339,relation,Parque Eólico Las Majas VII C,Las Majas VII C,Eólica,wind,,49.5,"Fuerzas Energéticas del Sur de Europa XII, SL - Forestalia",41.24739,-1.02921
+12931579,relation,Parque Eólico Belchite,Belchite,Eólica,wind,,49.5,EDP RENOVABLES ESPAÑA S.L.U - EDP,41.30617,-0.69782
+12932830,relation,Parque Eólico Romerales 2,Romerales 2,Eólica,wind,,49.5,"Alectoris Energía Sostenible 3, SL - Forestalia",41.5655,-0.81981
+12934673,relation,Parque Eólico La Luna,La Luna,Eólica,wind,,49.5,"Danta de Energías, S.A.",41.84028,-2.11767
+12934727,relation,Parque Eólico Juno,Juno,Eólica,wind,,49.5,"Danta de Energías, S.A.",41.84137,-2.21843
+12979611,relation,Parque Eólico Folch I,Folch I,Eólica,wind,,49.5,Acciona Energía,40.47754,-0.20005
+12979612,relation,Parque Eólico Arriello,Arriello,Eólica,wind,,49.5,Acciona Energía,40.46107,-0.21688
+12980021,relation,Parque Eólico Torre Miró I,Torre Miró I,Eólica,wind,,49.5,Acciona Energía,40.67667,-0.11717
+12980022,relation,Parque Eólico Torre Miró II,Torre Miró II,Eólica,wind,,49.5,Acciona Energía,40.66985,-0.09021
+12990126,relation,Parque Eólico Las Majas VII D,Las Majas VII D,Eólica,wind,,49.5,,41.21202,-0.91072
+12990259,relation,Parque Eólico La Carracha,La Carracha,Eólica,wind,,49.5,"Parque Eólico La Carracha, S.L.",41.5623,-1.10313
+12990260,relation,Parque Eólico Plana de Jarreta,Plana de Jarreta,Eólica,wind,,49.5,"Parque Eólico La Jarreta, S.L.",41.55593,-1.12921
+12991933,relation,Parque Eólico El Llano,El Llano,Eólica,wind,,49.5,Molinos del Ebro S.A.,41.72754,-1.35926
+12991934,relation,Parque Eólico Virgen de Rodanas II,Virgen de Rodanas II,Eólica,wind,,49.5,"Desarrollos Eólicos del Sur de Europa, SL - Forestalia",41.71499,-1.41574
+12991935,relation,Parque Eólico Virgen de Rodanas I,Virgen de Rodanas I,Eólica,wind,,49.5,"Desarrollos Eólicos del Sur de Europa, SL - Forestalia",41.73245,-1.39188
+12997532,relation,Parque Eólico Las Majas VII B,Las Majas VII B,Eólica,wind,,49.5,"Fuerzas Energéticas del Sur de Europa XI, SL - Forestalia",41.22498,-1.05041
+12997765,relation,Parque Eólico Las Majas VI B,Las Majas VI B,Eólica,wind,,49.5,"Desarrollo Eólico Las Majas XIX, SL - Forestalia",41.28094,-0.89225
+12997766,relation,Parque Eólico Las Majas VI C,Las Majas VI C,Eólica,wind,,49.5,"Desarrollo Eólico Las Majas XIX, SL - Forestalia",41.27606,-0.88108
+12997784,relation,Parque Eólico Romerales 1,Romerales 1,Eólica,wind,,49.5,"Alectoris Energía Sostenible 1, SL - Forestalia",41.54441,-0.73135
+12997959,relation,Parque Eólico El Bayo,El Bayo,Eólica,wind,,49.5,Molinos del Ebro S.A.,41.78364,-1.27271
+12998884,relation,Parque Eólico Monlora III,Monlora III,Eólica,wind,,49.5,"Fuerzas Energéticas del Sur de Europa X, SL - Forestalia",42.05018,-0.98391
+12998885,relation,Parque Eólico Monlora II,Monlora II,Eólica,wind,,49.5,"Fuerzas Energéticas del Sur de Europa IX, SL - Forestalia",42.07208,-0.95315
+12998886,relation,Parque Eólico Monlora I,Monlora I,Eólica,wind,,49.5,"Generaciones Renovables del Gállego, SL - Forestalia",42.08012,-1.00357
+13071654,relation,Parque Eólico Gatún,Gatún,Eólica,wind,,49.5,"Desarrollo de energías Renovables de la Rioja, S. A.",42.15619,-2.0321
+13071749,relation,Parque Eólico Escurrillo,Escurrillo,Eólica,wind,,49.5,Eólicas de La Rioja,42.25672,-2.20046
+13071750,relation,Parque Eólico Cabimonteros,Cabimonteros,Eólica,wind,,49.5,Eólicas de La Rioja,42.25363,-2.25419
+13474737,relation,Parque Eólico Refoyas,Refoyas,Eólica,wind,,49.5,Acciona Energy,40.67137,-0.27682
+19453080,relation,Parque Eólico Las Lomillas,Las Lomillas,Eólica,wind,wind_turbine,49.5,,39.47137,-2.1766
+14657219,relation,Calamocha I,Calamocha I,Solar,solar,photovoltaic,49.5,FUERZAS ENERGETICAS DEL SUR DE EUROPA S.L.,40.89809,-1.27505
+14679281,relation,Escucha I,Escucha I,Solar,solar,photovoltaic,49.5,MODELOS ENERGETICOS SOSTENIBLES S.L.,40.71234,-0.84747
+14682377,relation,Planta FV Valdecarro,Planta FV Valdecarro,Solar,solar,photovoltaic,49.5,"Parque Eólico Valdecarro, S.L.",39.18232,-3.32912
+15879828,relation,Parque Eólico Hoya Gonzalo,Hoya Gonzalo,Eólica,wind,,49.5,,38.96794,-1.56485
+16919344,relation,Parque Eólico Maza,Maza,Eólica,wind,wind_turbine,49.5,,39.63911,-1.7427
+17444036,relation,Parque Eólico Lodoso,Lodoso,Eólica,wind,,49.5,ACS,42.43322,-3.86004
+17572732,relation,Parque Eólico Pestriz,Pestriz,Eólica,wind,,49.5,Eólica Pestriz,41.96233,-1.46734
+17722098,relation,Valbuena,Valbuena,Solar,solar,photovoltaic,49.5,Iberdrola,40.88292,-2.77452
+18516246,relation,Parque Eólico Soluciones Tencológicas de Energías Verdes (STEV),Soluciones Tencológicas de Energías Verdes (STEV),Eólica,wind,,49.5,,41.52853,-0.73107
+18516374,relation,Parque Eólico Canteras I,Canteras I,Eólica,wind,,49.5,,41.39004,-0.86686
+18522465,relation,Planta Fotovoltaica San Miguel D,San Miguel D,Solar,solar,photovoltaic,49.5,,41.4153,-0.58706
+18523328,relation,Planta Fotovoltaica San Miguel B,San Miguel B,Solar,solar,photovoltaic,49.5,,41.4153,-0.61431
+18523684,relation,Planta Fotovoltaica San Miguel A,San Miguel A,Solar,solar,photovoltaic,49.5,,41.43274,-0.59233
+18526843,relation,Planta Fotovoltaica Calatayud I,Calatayud I,Solar,solar,photovoltaic,49.5,,41.52298,-1.24684
+18697458,relation,Parque Eólico Valdemoro,Valdemoro,Eólica,wind,,49.5,Iberdrola,42.40442,-3.85508
+19230571,relation,Planta Solar FV Salinas I,FV Salinas I,Solar,solar,photovoltaic,49.5,,40.04612,-2.99518
+19343235,relation,Salinas III,Salinas III,Solar,solar,photovoltaic,49.5,,40.04483,-2.91685
+20307699,relation,Parque Eólico Cerro del Palo,Cerro del Palo,Eólica,wind,,49.5,Iberdrola,39.46547,-2.23846
+20307841,relation,Parque Eólico Muela I,Muela I,Eólica,wind,,49.5,Iberdrola,39.46374,-2.25418
+20312729,relation,Parque Eólico Molar del Molinar,Molar del Molinar,Eólica,wind,wind_turbine,49.5,Iberdrola,38.68947,-2.09219
+20315365,relation,Parque Eólico Majales,Majales,Eólica,wind,,49.5,Acciona Energía,38.70935,-2.37526
+20319600,relation,Parque Eólico Malefatón,Malefatón,Eólica,wind,,49.5,Acciona Energía,39.01873,-1.42665
+20369851,relation,PSFV Perea,PSFV Perea,Solar,solar,photovoltaic,49.5,,39.29071,-3.29662
+20573645,relation,Cañada Alta,Cañada Alta,Solar,solar,photovoltaic,49.5,MEX SOL,38.00014,-1.33081
+17170750,relation,Parque Eolico de Padornelo 1,Padornelo 1,Eólica,wind,,49.45,Grupo Ibereólica Renovables,42.05597,-6.84229
+1460472527,way,Las Majas VII D Hibridación,Las Majas VII D Hibridación,Solar,solar,photovoltaic,49.4,"Fuerzas Energéticas del Sur de Europa V, SL",41.17704,-0.92487
+12848292,relation,Parque Eólico Monforte I,Monforte I,Eólica,wind,,49.4,"Fuerzas Energéticas del Sur de Europa VII,SL",41.07745,-1.00933
+12991778,relation,Parque Eólico El Cabezo,El Cabezo,Eólica,wind,,49.4,"EO-ZON Generación Eólica, S.L.",41.56004,-1.03233
+12997534,relation,Parque Eólico Las Majas VII A,Las Majas VII A,Eólica,wind,,49.4,"Desarrollo Eólico Las Majas VII, SL - Forestalia",41.19632,-1.04614
+12998353,relation,Parque Eólico La Muga II,La Muga II,Eólica,wind,,49.4,"Desarrollos Agronómicos Industriales 5, SL - Forestalia",41.87408,-1.35677
+18521584,relation,Parque Eólico Segura II,Segura II,Eólica,wind,,49.4,,41.03255,-1.04089
+13995591,relation,Parque Eólico Carrasquillo,Carrasquillo,Eólica,wind,,49.3,Iberdrola Renowables,42.19522,-4.21275
+17459222,relation,Planta fotovoltaica Agripa Solar,Agripa Solar,Solar,solar,photovoltaic,49.07,Endesa,38.8319,-6.57381
+871669742,way,Planta Solar Fotovoltaica Algibicos 49MW,Algibicos 49MW,Solar,solar,photovoltaic,49.0,EKZ Renewables,37.84679,-1.11759
+1006950905,way,PE La Nava,PE La Nava,Solar,solar,photovoltaic,49.0,Naturgy Renovables,38.67648,-4.19082
+1100839747,way,Tambores I,Tambores I,Solar,solar,photovoltaic,49.0,"ENERGIAS RENOVABLES DE IXION, SL.",41.27004,-0.52813
+1100839748,way,Escucha II,Escucha II,Solar,solar,photovoltaic,49.0,"FUERZAS ENERGÉTICAS DEL SUR DE EUROPA XIX, SL",41.26856,-0.53969
+1100839749,way,Calamocha II,Calamocha II,Solar,solar,photovoltaic,49.0,"FUERZAS ENERGÉTICAS DEL SUR DE EUROPA IV, SL",41.25963,-0.53814
+1100839750,way,Peñaflor II,Peñaflor II,Solar,solar,photovoltaic,49.0,ARAGONESA DE GESTION DE ENERGIAS ALTERNATIVAS SL,41.25817,-0.52679
+1100839751,way,Hijar I,Hijar I,Solar,solar,photovoltaic,49.0,IMPLANTACION DE FUENTES ENERGETICAS DE ORIGEN RENOVABLE S.L.,41.25907,-0.51725
+8391405,relation,Parque Eólico Sil (Sil e A Meda),Sil (Sil e A Meda),Eólica,wind,,49.0,Iberdrola,42.35238,-7.63435
+14654452,relation,Mediomonte Solar,Mediomonte Solar,Solar,solar,photovoltaic,49.0,"MEDIOMONTE SOLAR, S.L.",41.22538,-0.26301
+15622623,relation,Parque Eólico Serra de Meira,Serra de Meira,Eólica,wind,,49.0,,43.20909,-7.24096
+15844914,relation,Parque eólico El Poleo,El Poleo,Eólica,wind,,49.0,WPD,41.79062,-5.04583
+17354922,relation,Parque Eólico de la Bobia-San Isidro,la Bobia-San Isidro,Eólica,wind,,49.0,Acciona Energía,43.35432,-6.91336
+17443798,relation,Parque Eólico Los Zapateros,Los Zapateros,Eólica,wind,,49.0,Cyl Energía Eólica SL,42.23856,-4.06085
+17443799,relation,Parque Eólico El Gallo,El Gallo,Eólica,wind,,49.0,Cyl Energía Eólica SL,42.23883,-4.02375
+17531232,relation,Parque Eólica Tea,Parque Eólica Tea,Eólica,wind,,49.0,Acciona Energía,42.30925,-8.26273
+17696122,relation,Casa Valdés,Casa Valdés,Solar,solar,photovoltaic,49.0,,40.54118,-3.19094
+20226258,relation,Parque Eólico Peñaflor III,Peñaflor III,Eólica,wind,wind_turbine,49.0,Bionor,41.73715,-4.95952
+20578613,relation,Sanabria I,Sanabria I,Solar,solar,photovoltaic,49.0,"Sanabria Solar, SLU",42.0318,-6.54805
+12848184,relation,Parque Eólico Sierra Costera I,Sierra Costera I,Eólica,wind,,48.9,Enel Green Power España,40.71959,-0.93194
+18523556,relation,Planta Fotovoltaica Valdompere 3,Valdompere 3,Solar,solar,photovoltaic,48.84,,41.42983,-0.61273
+18523679,relation,Planta Fotovoltaica Valdompere 2,Valdompere 2,Solar,solar,photovoltaic,48.84,,41.43595,-0.61199
+18523681,relation,Planta Fotovoltaica Valdompere 1,Valdompere 1,Solar,solar,photovoltaic,48.84,,41.44284,-0.61179
+19935183,relation,Central Solar Fotovoltaica Naturgy Tabernas II,Central Solar Fotovoltaica Naturgy Tabernas II,Solar,solar,photovoltaic,48.8,,37.07141,-2.31341
+20249854,relation,Parque Eólico San Lorenzo A,San Lorenzo A,Eólica,wind,wind_turbine,48.75,VAPAT,41.71179,-5.05536
+21753600,relation,Planta Solar Fotovoltaica Arco,Arco,Solar,solar,photovoltaic,48.7,,36.59155,-5.90474
+13001616,relation,Parque Eólico Puylobo,Puylobo,Eólica,wind,,48.51,,41.90588,-1.54928
+17406772,relation,Parque Eólico Pastoriza-Rodeiro,Pastoriza-Rodeiro,Eólica,wind,wind_turbine,48.51,Naturgy,43.31021,-7.42328
+13075714,relation,Parc Eòlic Corbera,Parc Eòlic Corbera,Eólica,wind,,48.4,,41.12455,0.47052
+20290967,relation,Planta solar fotovoltaica “El Cerro”,“El Cerro”,Solar,solar,photovoltaic,48.33,,38.34995,-6.62429
+20322868,relation,PE Villanueva I,PE Villanueva I,Eólica,wind,,48.3,Elecnor,39.15861,-1.14065
+12927238,relation,Parque Eólico Moncayuelo,Moncayuelo,Eólica,wind,,48.0,Acciona Energía,42.43609,-1.75257
+12998215,relation,Parque Eólico Venta del Ginestar,Venta del Ginestar,Eólica,wind,,48.0,Compañía Integral de Energías Renovables de Zaragoza SL,41.85716,-1.41529
+13062283,relation,Parque Eólico Maranchón IV,Maranchón IV,Eólica,wind,,48.0,,41.02175,-2.15059
+13934172,relation,Parque Eólico Los Lirios,Los Lirios,Eólica,wind,wind_turbine,48.0,,37.36948,-7.37351
+13934173,relation,Parque Eólico Montegordo,Montegordo,Eólica,wind,wind_turbine,48.0,,37.33288,-7.41302
+15841449,relation,Parque Eólico Celada Fusión,Celada Fusión,Eólica,wind,wind_turbine,48.0,,42.00667,-4.19402
+17228408,relation,Parque Eólico Cerro Blanco,Cerro Blanco,Eólica,wind,,48.0,Acciona Energía,38.71647,-2.43325
+18515058,relation,Parque Eólico San Isidro,San Isidro,Eólica,wind,,48.0,,42.09664,-0.52981
+18515063,relation,Parque Eólico La Paul,La Paul,Eólica,wind,,48.0,,42.11329,-0.8374
+20255443,relation,Parque Eólico Villaumbrales,Villaumbrales,Eólica,wind,wind_turbine,48.0,Nadara,42.09502,-4.60042
+17459434,relation,Planta Solar Fotovoltaica Veracruz,Veracruz,Solar,solar,photovoltaic,47.88,Valdecaballeros Solar,38.7441,-6.43448
+12991780,relation,Parque Eólico El Portillo 2 Fase 1,El Portillo 2 Fase 1,Eólica,wind,,47.8,"Alectoris Energía Sostenible 6, SL",41.55801,-1.08433
+1460562423,way,Instalación Solar Fotovoltaica “Cierzo IV”,Instalación Solar Fotovoltaica “Cierzo IV”,Solar,solar,photovoltaic,47.73,EDP Renovables España S.L.U.,42.12749,-1.70396
+17329754,relation,Parque Eólico Montouto 2000,Montouto 2000,Eólica,wind,wind_turbine,47.7,Adelanta Group,42.14931,-8.36005
+145467829,way,Parque Fotovoltaico Puertollano,Parque Fotovoltaico Puertollano,Solar,solar,photovoltaic,47.6,Renovalia Energy,38.62013,-3.97522
+12924231,relation,Parque Eólico Fuendetodos II,Fuendetodos II,Eólica,wind,,47.6,Iberdrola Renovables de Aragón S.A. - Iberdrola,41.37728,-0.95786
+18681903,relation,Parque Fotovoltaico El Esparragal I,Parque Fotovoltaico El Esparragal I,Solar,solar,photovoltaic,47.5,Enel Green Power España,37.55158,-6.09798
+20319250,relation,SE Sierra de la Venta,SE Sierra de la Venta,Eólica,wind,,47.5,EDP Renováveis,38.7302,-1.70463
+17462898,relation,Planta Fotovoltaica Los Llanos III,Los Llanos III,Solar,solar,photovoltaic,47.31,DWS,38.32358,-6.36981
+17228341,relation,Parque Eólico Isabela,Isabela,Eólica,wind,,47.25,Acciona Energía,38.70312,-2.18373
+13062943,relation,Parque Eólico Aldehuelas,Aldehuelas,Eólica,wind,,47.2,,41.99464,-2.41187
+1102815513,way,Planta Solar Casas de Don Pedro I,Casas de Don Pedro I,Solar,solar,photovoltaic,47.05,Endesa,39.06046,-3.30922
+20290966,relation,Planta solar fotovoltaica OPDE Brovales,OPDE Brovales,Solar,solar,photovoltaic,47.0,Opde,38.18586,-6.31949
+1231696030,way,Planta Solar Fotovoltaica Puerto Real II,Puerto Real II,Solar,solar,photovoltaic,46.9,,36.51994,-6.10046
+17381964,relation,Parque Eólico Esquileo,Esquileo,Eólica,wind,,46.88,Acciona Energía,41.85994,-4.80517
+17318308,relation,Parque Eólico Sierra de la Oliva,Sierra de la Oliva,Eólica,wind,wind_turbine,46.8,Iberdrola,38.74678,-1.02274
+12923228,relation,Parque Eólico Muniesa,Muniesa,Eólica,wind,,46.7,"Parque Eólico Muniesa, SL",41.0967,-0.7179
+21717073,relation,Planta Solar Fotovoltaica Arenosas,Arenosas,Solar,solar,photovoltaic,46.6,,36.62512,-5.80632
+21864752,relation,Planta Solar Fotovoltaica La Guita,La Guita,Solar,solar,photovoltaic,46.6,,36.59973,-5.84391
+12966471,relation,Parque Eólico Alentisque,Alentisque,Eólica,wind,wind_turbine,46.5,Peesa,41.41607,-2.32775
+13996369,relation,Parque Eólico Arroyal,Arroyal,Eólica,wind,,46.5,ACS,42.41281,-3.76286
+19159471,relation,Parque Eólico San Cebrián,San Cebrián,Eólica,wind,,46.5,,42.16621,-4.20987
+1076619647,way,Centrau de Pònt de Rei,Centrau de Pònt de Rei,Hidráulica,hydro,water-storage,46.4,,42.84767,0.73544
+1205284732,way,PSFV Bonete III,PSFV Bonete III,Solar,solar,photovoltaic,46.4,ENI,38.83727,-1.3086
+13995598,relation,Parque Eóico Fuente Salada,Parque Eóico Fuente Salada,Eólica,wind,,46.4,Iberdrola Renowables,42.33971,-4.04317
+20226672,relation,Parque Eólico Mirabel,Mirabel,Eólica,wind,wind_turbine,46.4,Naturgy,41.82224,-4.98092
+17459483,relation,Planta Foltovoltaica Serván V,Planta Foltovoltaica Serván V,Solar,solar,photovoltaic,46.35,,38.81505,-6.52348
+13058035,relation,Parque Eólico El Valle - Valdenavarro,El Valle - Valdenavarro,Eólica,wind,,46.2,"Sistemas Energéticos el Valle, S.L.U.",41.93922,-1.48712
+13940074,relation,Parque Eólico Jerez,Jerez,Eólica,wind,wind_turbine,46.2,,36.58869,-5.99125
+850827950,way,Ence Biomasa 40,Ence Biomasa 40,Cogeneración / Biomasa / Residuos,biomass,combustion,46.0,,37.30615,-6.86544
+1100866867,way,Envitero Solar,Envitero Solar,Solar,solar,photovoltaic,46.0,"ENVITERO SOLAR, S.L.",41.26189,-0.28256
+12924164,relation,Parque Eólico Fuendetodos I,Fuendetodos I,Eólica,wind,,46.0,Iberdrola Renovables de Aragón S.A. - Iberdrola,41.35209,-0.96699
+12991936,relation,Parque Eólico Las Azubías,Las Azubías,Eólica,wind,,46.0,Molinos del Moncayo S.L,41.74088,-1.43391
+13075716,relation,Parc Eòlic La Fatarella,Parc Eòlic La Fatarella,Eólica,wind,,46.0,"Bon Vent de l'Ebre, S.L.U.",41.17369,0.49143
+13935888,relation,Parque Eólico Cerro Durán,Cerro Durán,Eólica,wind,wind_turbine,46.0,,37.06585,-5.00847
+13940080,relation,Parque Eólico La Castellana,La Castellana,Eólica,wind,wind_turbine,46.0,,36.53876,-6.08324
+14130573,relation,Parque eólico Cerro Blanco,Cerro Blanco,Eólica,wind,,46.0,Energia Global Castellana,42.52792,-3.40477
+15876385,relation,Parque Eólico Muxía,Muxía,Eólica,wind,,46.0,EDP Renováveis,43.04873,-9.23324
+17414255,relation,Parque Eólico da Fonsagrada,da Fonsagrada,Eólica,wind,,46.0,Acciona Energía,43.11305,-7.14784
+17461726,relation,Planta solar fotovoltaica San Serván 8,San Serván 8,Solar,solar,photovoltaic,46.0,FRV,38.77461,-6.55383
+20257172,relation,Parque Eólico Valdeperondo,Valdeperondo,Eólica,wind,wind_turbine,46.0,,42.4563,-4.92331
+732141290,way,Central Hidroelectrica de Caldes de Boí,Caldes de Boí,Hidráulica,hydro,water-storage,45.8,Endesa,42.54805,0.83843
+13075710,relation,Parc Eòlic Coll de Moro,Parc Eòlic Coll de Moro,Eólica,wind,,45.6,,41.03614,0.34265
+20312900,relation,Parque Eólico La Muela,La Muela,Eólica,wind,wind_turbine,45.5,Iberdrola,38.76844,-1.50219
+17463022,relation,Planta Solar Fotovoltaica Cincinato,Cincinato,Solar,solar,photovoltaic,45.49,Enel,38.1673,-6.56054
+1000195818,way,Parque Solar Fotovoltaico El Salobral Hive,El Salobral Hive,Solar,solar,photovoltaic,45.46,,37.6523,-4.58593
+1164287814,way,Planta fotovoltaica Gémina Solar,Gémina Solar,Solar,solar,photovoltaic,45.3,Endesa,38.80652,-6.58042
+13071396,relation,Parque Eólico Alcarama II,Alcarama II,Eólica,wind,,45.05,Sistemas Energeticos Alhama-Linares,42.01015,-2.06089
+1147349882,way,PFV El Aliagar 2,PFV El Aliagar 2,Solar,solar,photovoltaic,45.0,,41.79755,-0.73201
+1172484185,way,Planta Fotovoltaica Apicio,Apicio,Solar,solar,photovoltaic,45.0,,38.24307,-6.58517
+13062847,relation,Parque Eólico San Gil,San Gil,Eólica,wind,,45.0,,41.01042,-1.94068
+15844924,relation,Parque eólico Las Panaderas,Las Panaderas,Eólica,wind,,45.0,WPD,41.7899,-5.01642
+15879733,relation,Parque Eólico Frontones,Frontones,Eólica,wind,,45.0,,38.82755,-1.40259
+17459223,relation,Planta Fotovoltaica Alaudae Solar,Alaudae Solar,Solar,solar,photovoltaic,45.0,Endesa,38.82372,-6.58895
+17867827,relation,Parque Eólico Cernégula,Cernégula,Eólica,wind,,45.0,Statkraft,42.67418,-3.58984
+19430204,relation,Parque eólico Ubierna,Ubierna,Eólica,wind,,45.0,EDP Renovables,42.57073,-3.6758
+19593530,relation,Parque Eólico Rueda Sur Wind 1,Rueda Sur Wind 1,Eólica,wind,,45.0,"Rueda Sur Wind 1, SL",41.619,-1.36473
+19593531,relation,Parque Eólico Rueda Sur Wind 2,Rueda Sur Wind 2,Eólica,wind,,45.0,"Rueda Sur Wind 2, SL",41.60946,-1.34442
+19593532,relation,Parque Eólico Rueda Sur Wind 3,Rueda Sur Wind 3,Eólica,wind,,45.0,,41.60437,-1.24927
+20316154,relation,PE El Portachuelo,PE El Portachuelo,Eólica,wind,,45.0,Iberdrola,38.96264,-2.41037
+12998217,relation,Parque Eólico San Juan de Bargas,San Juan de Bargas,Eólica,wind,,44.8,"San Juan de Bargas Eólica, S.L.",41.78822,-1.46799
+13945961,relation,Parque Eólico La Herrería,La Herrería,Eólica,wind,wind_turbine,44.8,,36.16344,-5.71826
+17405959,relation,Parque Eólico Pena Ventosa,Pena Ventosa,Eólica,wind,wind_turbine,44.8,Enel,43.60534,-7.68718
+17439135,relation,Parque Eólico Mallada,Mallada,Eólica,wind,,44.8,,42.41687,-6.46507
+13064867,relation,Parque Eólico Bordecorex Norte,Bordecorex Norte,Eólica,wind,,44.35,Iberdrola Renowables,41.41314,-2.70963
+6329235,relation,Parque Eólico Tardienta II,Tardienta II,Eólica,wind,,44.2,Iberdrola,41.91644,-0.56199
+1430176172,way,Híjar 2 Clavería 1,Híjar 2 Clavería 1,Solar,solar,photovoltaic,44.0,"Alpha 3 Solar, SL",41.14832,-0.40661
+1430176970,way,Híjar 1 - Escorihuela,Híjar 1 - Escorihuela,Solar,solar,photovoltaic,44.0,"Alpha 2 Conexión Solar, S.L.",41.21275,-0.49829
+13068111,relation,Parque Ventosa del Ducado,Parque Ventosa del Ducado,Eólica,wind,,44.0,Iberdrola Renowables,41.19218,-2.5346
+13084663,relation,Parc Eòlic Les Rotes,Parc Eòlic Les Rotes,Eólica,wind,,44.0,,41.34233,0.72407
+13935877,relation,Parque Eólico Cerro de la Higuera,Cerro de la Higuera,Eólica,wind,wind_turbine,44.0,,36.92245,-4.88997
+16288292,relation,PSFV Bonete IV,PSFV Bonete IV,Solar,solar,photovoltaic,44.0,ENI,38.84354,-1.31371
+19593846,relation,Parc Eòlic Solans,Parc Eòlic Solans,Eólica,wind,,44.0,,41.36602,0.5761
+20222163,relation,Parque Eólico Lanchal y Pucheruelo,Lanchal y Pucheruelo,Eólica,wind,wind_turbine,44.0,Enel Green Power España,40.51095,-4.69613
+20367026,relation,La Solana,La Solana,Eólica,wind,wind_turbine,44.0,,39.00213,-0.91739
+20394287,relation,SE  Sierra de Tineo,SE  Sierra de Tineo,Eólica,wind,wind_turbine,44.0,RWE,43.36426,-6.40679
+19233617,relation,Planta Solar FV Salinas II,FV Salinas II,Solar,solar,photovoltaic,43.9,,40.0623,-2.93246
+1517819526,way,Planta Solar Kenia Solar I,Kenia Solar I,Solar,solar,photovoltaic,43.75,,37.15164,-4.58002
+1517819527,way,Planta Solar Kenia Solar II,Kenia Solar II,Solar,solar,photovoltaic,43.75,,37.15329,-4.58833
+20712637,relation,Planta Solar Kenia Solar III,Kenia Solar III,Solar,solar,photovoltaic,43.75,,37.15575,-4.59131
+17098047,relation,Parque Eólico El Pedrón II,El Pedrón II,Eólica,wind,wind_turbine,43.5,IDER,42.43673,-6.3939
+19977325,relation,Parque Eólico Volandín,Volandín,Eólica,wind,,43.48,"Renovables del Cierzo, S.L.U. (ENERFIN)",42.00439,-1.57845
+18890563,relation,Rea Unificado,Rea Unificado,Eólica,wind,,43.2,RWE,41.89381,-2.0707
+15850979,relation,Parque Eólico do Xiabre,do Xiabre,Eólica,wind,,43.0,,42.63143,-8.70394
+17192120,relation,Parque Eólico Teruelo,Teruelo,Eólica,wind,,43.0,Iberdrola,42.22734,-4.27251
+17449240,relation,Parque Eólico do Corzán,do Corzán,Eólica,wind,,43.0,,42.92541,-8.83192
+13810303,relation,PSFV Talarrubias I,PSFV Talarrubias I,Solar,solar,photovoltaic,42.9,X-ELIO,39.321,-5.33263
+20318708,relation,PSFV Talarrubias II,PSFV Talarrubias II,Solar,solar,photovoltaic,42.9,X-ELIO,39.32102,-5.32427
+1065910628,way,PFV TICO Solar 1,PFV TICO Solar 1,Solar,solar,photovoltaic,42.75,Cear,41.20575,-0.96354
+17944669,relation,Planta Solar Fotovoltaica Agenor Hive,Agenor Hive,Solar,solar,photovoltaic,42.75,,36.66047,-5.9932
+20312023,relation,PSF Covatillas 6,PSF Covatillas 6,Solar,solar,photovoltaic,42.6,Sonnedix,39.53898,-1.63645
+50263851,way,Central hidroelèctrica de Flix,Central hidroelèctrica de Flix,Hidráulica,hydro,,42.5,Endesa,41.22796,0.5483
+1539714018,way,Roteles,Roteles,Solar,solar,photovoltaic,42.24,,42.53169,-5.77459
+21106429,relation,Valtarafón,Valtarafón,Solar,solar,photovoltaic,42.24,,42.56219,-5.77341
+21106430,relation,La Fenera,La Fenera,Solar,solar,photovoltaic,42.24,,42.54794,-5.75584
+21106431,relation,El Monte,El Monte,Solar,solar,photovoltaic,42.24,,42.55988,-5.7442
+1344897951,way,Huerto Solar Fotovoltaico El Arrabal 14,Huerto Solar Fotovoltaico El Arrabal 14,Solar,solar,photovoltaic,42.0,,37.51955,-6.09792
+13086969,relation,Parque Eólico Cristo Bailones,Cristo Bailones,Eólica,wind,,42.0,Acciona Energía,38.8294,-3.25192
+13935895,relation,Parque Eólico Cerro Gavira,Cerro Gavira,Eólica,wind,wind_turbine,42.0,,37.10046,-4.88015
+13940076,relation,Parque Eólico Cortijo de Guerra I,Cortijo de Guerra I,Eólica,wind,wind_turbine,42.0,,36.49827,-6.07481
+13943136,relation,Parque Eólico PESUR,PESUR,Eólica,wind,wind_turbine,42.0,,36.05793,-5.58783
+13943148,relation,Parque Eólico Viento de Alcalá,Viento de Alcalá,Eólica,wind,wind_turbine,42.0,,36.42854,-5.76691
+14461973,relation,Central hidroelèctrica d'Oliana,Central hidroelèctrica d'Oliana,Hidráulica,hydro,water-storage,42.0,,42.09179,1.29395
+15842663,relation,Parque Eólico Corralnuevo,Corralnuevo,Eólica,wind,,42.0,WPD,41.82765,-4.93567
+20226177,relation,Parque Eólico Torozos A,Torozos A,Eólica,wind,wind_turbine,42.0,Naturgy,41.60766,-4.99735
+20303718,relation,Parque Eólico Sierra Ministra,Sierra Ministra,Eólica,wind,wind_turbine,42.0,,41.11875,-2.48464
+20314680,relation,PSFV Villanueva,PSFV Villanueva,Solar,solar,photovoltaic,42.0,Clean energies,39.95369,-2.62407
+20244658,relation,Parque Eólico La Zarzuela,La Zarzuela,Eólica,wind,wind_turbine,41.8,Vapat,42.20492,-4.12975
+21753601,relation,Planta Solar Fotovoltaica Hermod,Hermod,Solar,solar,photovoltaic,41.7,,36.58121,-5.87564
+15879851,relation,Parque Eólico La Cabaña,La Cabaña,Eólica,wind,,41.65,,38.90387,-2.41853
+12999231,relation,Parque Eólico Sierra de Selva,Sierra de Selva,Eólica,wind,,41.58,"SIERRA DE SELVA, S.L.",42.45069,-1.14751
+13995594,relation,Parque Eólico Ballestas,Ballestas,Eólica,wind,,41.58,Iberdrola Renowables,42.19044,-4.17626
+20319313,relation,Parque Eólico Cabrerizas,Cabrerizas,Eólica,wind,,41.5,EDP Renovables,38.74493,-1.60965
+190289524,way,Central Hidráulica de Lafortunada,Central Hidráulica de Lafortunada,Hidráulica,hydro,water-storage,41.4,,42.54311,0.19782
+12850707,relation,Parque Eólico Farlán,Farlán,Eólica,wind,,41.4,"Parque Eólico Farlan, SL",41.08522,-0.73948
+1479316796,way,BayWa Tordesillas Solar PV Park,BayWa Tordesillas Solar PV Park,Solar,solar,photovoltaic,41.0,,41.51094,-5.0376
+15842650,relation,Parque Eólico Navillas,Navillas,Eólica,wind,wind_turbine,41.0,,41.80251,-4.90801
+17386140,relation,Parque Eólico Buío,Buío,Eólica,wind,wind_turbine,41.0,,43.58064,-7.45798
+20370220,relation,PSFV Manzanares Rotonda I,PSFV Manzanares Rotonda I,Solar,solar,photovoltaic,41.0,,39.01669,-3.29017
+976641583,way,Ence I,Ence I,Cogeneración / Biomasa / Residuos,biomass,combustion,40.95,,37.30879,-6.85947
+17414133,relation,Parque Eólico Goía-O Peñote,Goía-O Peñote,Eólica,wind,wind_turbine,40.92,Iberdrola,43.42631,-7.6735
+737351322,way,CH Escales,Escales,Hidráulica,hydro,,40.8,Endesa,42.32612,0.74431
+12848183,relation,Parque Eólico Sierra Costera II,Sierra Costera II,Eólica,wind,,40.8,"Explotaciones Eólicas Escucha, S.A.",40.69254,-0.87265
+19980914,relation,Parque Eólico El Montecillo,El Montecillo,Eólica,wind,,40.6,Renovables del Cierzo S.L.U. (ENERFÍN),42.11177,-1.83337
+13474745,relation,Parque Eólico Muela de Todolella,Muela de Todolella,Eólica,wind,,40.5,Acciona Energy,40.68041,-0.26789
+15578742,relation,Parque eólico de Capiechamartín,Capiechamartín,Eólica,wind,wind_turbine,40.5,,43.44756,-6.57757
+17381965,relation,Parque Eólico La Muñeca,La Muñeca,Eólica,wind,,40.5,Naturgy,41.90983,-4.768
+19208538,relation,PSFV Brazoinves I,PSFV Brazoinves I,Solar,solar,photovoltaic,40.5,,38.66131,-4.2634
+20370219,relation,PSFV Manztierra 1,PSFV Manztierra 1,Solar,solar,photovoltaic,40.5,,39.01635,-3.30109
+15826914,relation,Parque Eólico da Ponte Rebordelo,da Ponte Rebordelo,Eólica,wind,,40.2,,42.98861,-9.05641
+223533488,way,Central Lucás de Urquijo,Central Lucás de Urquijo,Hidráulica,hydro,water-storage,40.0,,39.70566,-1.62541
+1274371546,way,Central Solar Fotovoltaica Sevilla,Central Solar Fotovoltaica Sevilla,Solar,solar,photovoltaic,40.0,,37.50232,-6.06205
+12998112,relation,Parque Eólico Santo Cristo de Magallón,Santo Cristo de Magallón,Eólica,wind,,40.0,"Geólica Magallón II, S.L.",41.7953,-1.35871
+13028479,relation,Planta Solar Fotovoltaica Montesol,Montesol,Solar,solar,photovoltaic,40.0,OPDE,40.7029,-0.90313
+13065940,relation,Parque Eólico Cerros de Radona,Cerros de Radona,Eólica,wind,wind_turbine,40.0,Eólica de Radona,41.2685,-2.42062
+13086970,relation,Parque Eólico El Moral,El Moral,Eólica,wind,,40.0,Eolia,38.836,-3.61615
+13893133,relation,Parque Eólico Merengue I,Merengue I,Eólica,wind,,40.0,Naturgy,40.0043,-6.14962
+13934164,relation,Parque Eólico El Centenar,El Centenar,Eólica,wind,wind_turbine,40.0,,37.58709,-7.21904
+13934168,relation,Parque Eólico La Tallisca,La Tallisca,Eólica,wind,wind_turbine,40.0,,37.54245,-7.37074
+14654455,relation,Escarnes Solar,Escarnes Solar,Solar,solar,photovoltaic,40.0,"ESCARNES SOLAR, S.L.",41.26587,-0.29592
+14654461,relation,Mocatero Solar,Mocatero Solar,Solar,solar,photovoltaic,40.0,"MOCATERO SOLAR, S.L.",41.24168,-0.25205
+15602888,relation,Parque eólico Monte Tourado-Eixe,Monte Tourado-Eixe,Eólica,wind,,40.0,,43.07507,-9.01147
+15797374,relation,Planta eólico Barrax Norte Sur,Planta eólico Barrax Norte Sur,Eólica,wind,,40.0,,39.01802,-2.27042
+15852982,relation,Parque Eólico Serra do Punago-A Vacariza,Serra do Punago-A Vacariza,Eólica,wind,,40.0,,42.98392,-7.25609
+17170806,relation,Parque Eólico Nerea,Nerea,Eólica,wind,,40.0,,41.97686,-6.76605
+17188873,relation,Parque Eólico Deva,Deva,Eólica,wind,,40.0,Acciona Energía,42.26375,-8.26444
+17438850,relation,Parque Eólico Sierra de las Carbas,Sierra de las Carbas,Eólica,wind,wind_turbine,40.0,,41.79114,-6.0829
+17461625,relation,Planta Fotovoltaica Puerta Palmas,Puerta Palmas,Solar,solar,photovoltaic,40.0,Enel,38.79064,-6.49227
+17461794,relation,Planta Foltovoltaica Extremadura II,Planta Foltovoltaica Extremadura II,Solar,solar,photovoltaic,40.0,Acciona Energía,38.7389,-6.49745
+18496969,relation,Parque Eólico Canteras III,Canteras III,Eólica,wind,,40.0,,41.40154,-0.577
+18517587,relation,Parque Eólico Canteras II,Canteras II,Eólica,wind,,40.0,,41.38177,-0.86153
+18526647,relation,Planta Fotovoltaica CSF MUDEJAR 1,CSF MUDEJAR 1,Solar,solar,photovoltaic,40.0,,41.02056,-0.42614
+18860720,relation,Larral,Larral,Solar,solar,photovoltaic,40.0,,41.66447,-1.12326
+19935182,relation,Central Solar Fotovoltaica Cadima,Central Solar Fotovoltaica Cadima,Solar,solar,photovoltaic,40.0,,36.98746,-2.04395
+20312293,relation,Parque Eólico Cruz I,Cruz I,Eólica,wind,wind_turbine,40.0,,39.85846,-1.58566
+20319564,relation,PE El Relumbrar,PE El Relumbrar,Eólica,wind,,40.0,Acciona Energía,39.00144,-1.34889
+20321786,relation,PSFC Campanario I,PSFC Campanario I,Solar,solar,photovoltaic,40.0,GRUPO ZARAGOZÁ,38.84845,-1.29959
+20734287,relation,Planta Solar Lucainena I y II,Lucainena I y II,Solar,solar,photovoltaic,39.98,,37.02305,-2.17039
+12850553,relation,Parque Eólico San Pedro Alacón,San Pedro Alacón,Eólica,wind,,39.9,"Enel Green Power España, S.L.",41.0674,-0.73238
+20314628,relation,PSFV Escuderos V,PSFV Escuderos V,Solar,solar,photovoltaic,39.9,Elawan,39.99959,-2.61662
+1005843448,way,Central Hidroeléctrica Tranco de Beas,Tranco de Beas,Hidráulica,hydro,water-storage,39.8,Enel,38.17478,-2.79706
+15858175,relation,Parque Eólico de Monciro,Monciro,Eólica,wind,wind_turbine,39.6,,43.08345,-7.36229
+17510097,relation,Parque Eólico de Pastoriza,Pastoriza,Eólica,wind,wind_turbine,39.6,Naturgy,43.36955,-7.30433
+20316187,relation,PE Munera I,PE Munera I,Eólica,wind,,39.6,Nadara,39.07677,-2.43961
+12997893,relation,Parque Eólico Campoliva II,Campoliva II,Eólica,wind,,39.38,"Sistemas Energéticos Sierra del Carazo, SL - ENEL",41.677,-0.66388
+1363111220,way,Valdenebro Solar,Valdenebro Solar,Solar,solar,photovoltaic,39.3,"Valdenebro Solar, S.L.",41.03714,-0.82773
+1151228439,way,Planta Solar Azuer II,Azuer II,Solar,solar,photovoltaic,39.1,,38.99502,-3.49101
+13471904,relation,Parque Eólico Cerro Vicente,Cerro Vicente,Eólica,wind,,39.1,Iberdrola,38.83501,-1.67947
+12922661,relation,Parque Eólico Las Majas V,Las Majas V,Eólica,wind,,39.0,Forestalia,41.28392,-0.96248
+13071762,relation,Parque Eólico Raposeras,Raposeras,Eólica,wind,,39.0,ACS/Canepa Green Energy,42.30324,-2.00464
+17526699,relation,Parque Eólico Sierra de Los Lagos,Sierra de Los Lagos,Eólica,wind,,39.0,,43.24045,-6.68269
+19453079,relation,Planta Solar Las Lomillas,Las Lomillas,Solar,solar,photovoltaic,39.0,,39.47208,-2.18389
+1177256732,way,Planta Solar Herencia - Fraile,Herencia - Fraile,Solar,solar,photovoltaic,38.98,,39.26784,-3.36119
+20316478,relation,PE Sierra Lacera,PE Sierra Lacera,Eólica,wind,,38.4,Elecday,38.74067,-1.17712
+203544870,way,CH Santa Ana,Santa Ana,Hidráulica,hydro,water-storage,38.0,,41.88202,0.57723
+965566493,way,Parque Eólico Carrascosa,Carrascosa,Eólica,wind,wind_turbine,38.0,EnergÍas Eólicas de Cuenca,40.00683,-2.75847
+12991779,relation,Parque Eólico El Portillo 2 Fase 2,El Portillo 2 Fase 2,Eólica,wind,,38.0,"Alectoris Energía Sostenible 6, SL",41.55214,-1.05654
+13062008,relation,Parque Eólico Luzón Norte,Luzón Norte,Eólica,wind,,38.0,,41.04851,-2.26591
+13062846,relation,Parque Eólico El Guijo I,El Guijo I,Eólica,wind,,38.0,,40.96388,-2.15206
+13064906,relation,Parque Eólico Bullana,Bullana,Eólica,wind,,38.0,Ibercyl,41.25126,-2.37737
+13934167,relation,Parque Eólico La Retuerta,La Retuerta,Eólica,wind,wind_turbine,38.0,,37.53371,-7.31221
+13935884,relation,Parque Eólico Llano del Espino,Llano del Espino,Eólica,wind,wind_turbine,38.0,,37.037,-4.98448
+13935892,relation,Parque Eólico Menaute,Menaute,Eólica,wind,wind_turbine,38.0,,37.0491,-4.91895
+13996370,relation,Parque Eólico Los Llanos,Los Llanos,Eólica,wind,,38.0,,42.20888,-3.67564
+13943142,relation,Parque Eólico Zorreras,Zorreras,Eólica,wind,wind_turbine,38.0,,36.47656,-5.87992
+13996368,relation,Parque Eólico Las Viñas,Las Viñas,Eólica,wind,,38.0,Iberdrola Renowables,42.46754,-3.73925
+14122636,relation,Brulles,Brulles,Eólica,wind,,38.0,Vapat,42.54298,-3.92213
+15581471,relation,Parque eólico de Las Tadeas,Las Tadeas,Eólica,wind,,38.0,Capital Energy,42.20931,-4.68909
+15866048,relation,Parque Eólico El Mulatón,El Mulatón,Eólica,wind,wind_turbine,38.0,Acciona Energía,38.95344,-1.00762
+18700718,relation,Parque Eólico El Campanario,El Campanario,Eólica,wind,,38.0,Nadara,42.25022,-3.63177
+17531249,relation,Parque Eólico Bidueiros 1 Fase,Bidueiros 1 Fase,Eólica,wind,,37.7,Acciona Energía,42.33535,-8.3418
+13061909,relation,Parque Eólico Campisabalos,Campisabalos,Eólica,wind,,37.62,,41.29242,-3.14286
+20319539,relation,PE La Higuarela,PE La Higuarela,Eólica,wind,,37.6,Iberdrola,38.9794,-1.47007
+964963983,way,Parc Eòlic el Pla d'en Balaguer,Parc Eòlic el Pla d'en Balaguer,Eólica,wind,,37.5,Acciona Energía,40.51515,-0.27642
+12979914,relation,Parque Eólico Plá d'Embalagué,Plá d'Embalagué,Eólica,wind,,37.5,Acciona Energía,40.51895,-0.27642
+12991937,relation,Parque Eólico Los Visos,Los Visos,Eólica,wind,,37.5,Molinos del Moncayo S.L,41.69005,-1.41224
+13084688,relation,Parc Eòlic Sant Antoni II,Parc Eòlic Sant Antoni II,Eólica,wind,,37.5,,41.36881,0.65571
+20319626,relation,PE Abuela Santa Ana,PE Abuela Santa Ana,Eólica,wind,,37.5,ACS,39.06308,-1.47294
+20367037,relation,SE Salomón,SE Salomón,Eólica,wind,,37.5,Acciona Energía,38.94988,-0.92337
+20327706,relation,PE El Gramal,PE El Gramal,Eólica,wind,,37.4,,38.96741,-2.4837
+19604160,relation,Parque Eólico Jubera I,Jubera I,Eólica,wind,,37.2,"Sistemas Energéticos Marte, SL",42.36099,-2.26349
+1430172022,way,Castillo 2,Castillo 2,Solar,solar,photovoltaic,37.19,"ISC Greenfield 8, SL",41.26031,-0.39192
+1430172023,way,Castillo 1,Castillo 1,Solar,solar,photovoltaic,37.19,"ISC Greenfield 8, SL",41.25075,-0.3915
+1460562425,way,Instalación Solar Fotovoltaica “GUARDIAN”,Instalación Solar Fotovoltaica “GUARDIAN”,Solar,solar,photovoltaic,37.17,SUNO ENERGÍA 5 S.L.,42.12826,-1.83102
+1236095885,way,Central Hidroeléctrica de Entrepeñas,Entrepeñas,Hidráulica,hydro,water-storage,37.0,,40.49316,-2.75081
+20229851,relation,Parque fotovoltaico de Valdecarretas,Parque fotovoltaico de Valdecarretas,Solar,solar,photovoltaic,37.0,Renewables Japan Co,41.43607,-5.37839
+20322743,relation,Parque Eólico Muela de Tortosilla,Muela de Tortosilla,Eólica,wind,wind_turbine,37.0,Iberrola,39.02954,-1.24558
+14114080,relation,Montija,Montija,Eólica,wind,,36.96,Naturgy,43.12268,-3.49419
+13075715,relation,Parc Eòlic Vilalba,Parc Eòlic Vilalba,Eólica,wind,,36.8,,41.14185,0.44365
+13929871,relation,Parque Eólico Tíjola,Tíjola,Eólica,wind,wind_turbine,36.8,,37.42305,-2.51957
+15580766,relation,Parque eólico de Verdigueiro,Verdigueiro,Eólica,wind,,36.75,,43.37875,-6.65782
+13288396,relation,Parque Eólico Peñarroldana,Peñarroldana,Eólica,wind,,36.74,Gecal SA,41.66855,-5.93203
+738135579,way,Central Hidráulica de Seira,Central Hidráulica de Seira,Hidráulica,hydro,water-storage,36.7,,42.47813,0.43623
+1491045949,way,Peña Blanca II,Peña Blanca II,Eólica,wind,wind_turbine,36.67,Acciona Energía,42.53223,-1.63303
+13068130,relation,Parque Eólico Hontalbilla I,Hontalbilla I,Eólica,wind,,36.55,Iberdrola Renowables,41.37224,-2.55443
+17509911,relation,Parque Eólico de Viveiro,Viveiro,Eólica,wind,,36.55,,43.64971,-7.54744
+20367027,relation,SE Las Bodeguillas,SE Las Bodeguillas,Eólica,wind,wind_turbine,36.55,,39.01896,-0.9418
+20367099,relation,SE Cerro Revolcado,SE Cerro Revolcado,Eólica,wind,,36.35,Acciona Energía,38.73107,-1.07244
+13196327,relation,Parque Eólico Boquerón I,Boquerón I,Eólica,wind,,36.3,"Compañía Eólica Aragonesa, S.A. (CEASA)",41.87261,-1.60805
+845414071,way,Central Hidroeléctrica Sesué,Sesué,Hidráulica,hydro,water-storage,36.0,,42.54239,0.47053
+964653555,way,Parque Eólico El Escepar,El Escepar,Eólica,wind,wind_turbine,36.0,Acciona Energía,40.37187,-2.6245
+6329326,relation,Parque Eólico Santa Quiteria,Santa Quiteria,Eólica,wind,,36.0,Parque Eólico Santa Quiteria S.L.,41.97564,-0.60242
+12848181,relation,Parque Eólico La Loma,La Loma,Eólica,wind,,36.0,"Comiolica, S.L.",40.75996,-0.74429
+12922737,relation,Parque Eólico Entredicho,Entredicho,Eólica,wind,,36.0,Iberdrola Renovables de Aragón S.A.,41.326,-0.946
+12999075,relation,Parque Eólico Río Gállego,Río Gállego,Eólica,wind,,36.0,"Innogy Spain, S.A.U",42.02781,-0.68491
+12999114,relation,Parque Eólico Saso Plano,Saso Plano,Eólica,wind,,36.0,"Explotaciones Eólicas Saso Plano, S.A.",42.13509,-0.59729
+13057373,relation,Parque Eólico Barasoain,Barasoain,Eólica,wind,,36.0,Acciona,42.60452,-1.68684
+13065868,relation,Parque Eólico Castil de Tierra,Castil de Tierra,Eólica,wind,,36.0,Peesa,41.55531,-2.27061
+13071751,relation,Parque Eólico Munilla - La Santa,Munilla - La Santa,Eólica,wind,,36.0,Eólicas de La Rioja,42.19477,-2.38066
+13086972,relation,Parque Eólico Malagón I,Malagón I,Eólica,wind,,36.0,Naturgy,39.2658,-4.0901
+13929761,relation,Parque Eólico Santa María de Nieva II,Santa María de Nieva II,Eólica,wind,wind_turbine,36.0,,37.53065,-2.02589
+13935889,relation,Parque Eólico El Álamo,El Álamo,Eólica,wind,wind_turbine,36.0,,37.08599,-4.94005
+13935891,relation,Parque Eólico Las Angosturas,Las Angosturas,Eólica,wind,wind_turbine,36.0,,37.0356,-4.93741
+15833896,relation,Parque Eólico Bandeleras,Bandeleras,Eólica,wind,wind_turbine,36.0,,41.15957,-5.84878
+17228340,relation,Parque Eólico Breña,Breña,Eólica,wind,,36.0,Acciona Energía,38.69681,-2.34095
+17352863,relation,Parque Eólico Serra da Loba,Serra da Loba,Eólica,wind,,36.0,,43.26717,-7.91966
+20222465,relation,Parque Eólico “Aldeavieja” repotenciado,“Aldeavieja” repotenciado,Eólica,wind,,36.0,Enel Green Power España,40.71903,-4.47781
+20370659,relation,PSFV Casas de Don Pedro II,PSFV Casas de Don Pedro II,Solar,solar,photovoltaic,36.0,Endesa,39.05948,-3.29838
+20595246,relation,Planta Solar Fotovoltaica La Estación,La Estación,Solar,solar,photovoltaic,36.0,"PLANTA SOLAR OPDE 7, S.L.",40.68388,-0.90119
+12997891,relation,Parque Eólico Campoliva I,Campoliva I,Eólica,wind,,35.99,SISTEMAS ENERGÉTICOS CAMPOLIVA SAU - ENEL,41.68264,-0.69235
+20345397,relation,PSFV Encina al Sol,PSFV Encina al Sol,Solar,solar,photovoltaic,35.75,,38.67474,-4.17618
+13057967,relation,Parque Eólico Cavar 3B,Cavar 3B,Eólica,wind,,35.72,Iberdrola,42.22486,-1.63453
+13057968,relation,Parque Eólico Cavar 2,Cavar 2,Eólica,wind,,35.72,Iberdrola,42.2369,-1.64083
+13057969,relation,Parque Eólico Cavar 1,Cavar 1,Eólica,wind,,35.72,Iberdrola,42.24316,-1.65375
+20370368,relation,FSFV Elawan,FSFV Elawan,Solar,solar,photovoltaic,35.7,Elawan,39.05284,-3.33583
+12998773,relation,Parque Eólico Planas de Pola,Planas de Pola,Eólica,wind,,35.64,"Compañía Eólica Aragonesa, S.A. (CEASA)",41.88364,-1.10527
+19607765,relation,Caliza Solar,Caliza Solar,Solar,solar,photovoltaic,35.5,"Caliza Solar, S.L.",41.07277,-0.36016
+19607766,relation,Alcañiz Solar,Alcañiz Solar,Solar,solar,photovoltaic,35.5,"Alcañiz Solar, S.L.",41.06925,-0.36831
+13943144,relation,Parque Eólico Los Isletes,Los Isletes,Eólica,wind,wind_turbine,35.3,,36.56591,-5.88435
+1244183093,way,PSF Elawan Torrijos II 45Kv,PSF Elawan Torrijos II 45Kv,Solar,solar,photovoltaic,35.0,Elewan,40.02174,-4.25831
+1372006414,way,Central Solar Fotovoltaica Cubillas,Central Solar Fotovoltaica Cubillas,Solar,solar,photovoltaic,35.0,X-Elio,37.29999,-3.64895
+1490089846,way,Bluesol 1,Bluesol 1,Solar,solar,photovoltaic,35.0,,38.65652,-4.23745
+17188972,relation,Parque Eólico Monte do Seixo,Monte do Seixo,Eólica,wind,,35.0,,42.48846,-8.37367
+17462896,relation,Parque fotovoltaica Los Llanos II,Parque fotovoltaica Los Llanos II,Solar,solar,photovoltaic,35.0,DWS,38.31312,-6.37752
+20345396,relation,PSFV Estrella Solar,PSFV Estrella Solar,Solar,solar,photovoltaic,35.0,Enel Green Power España,38.65985,-4.16746
+13011375,relation,X-Elio Turroneros,X-Elio Turroneros,Solar,solar,photovoltaic,34.82,X-Elio,38.50967,-0.47247
+17449375,relation,Parque Eólico As Paxareiras II D e E (A Filgueira),As Paxareiras II D e E (A Filgueira),Eólica,wind,,34.8,,42.93685,-9.12589
+12931817,relation,Parque Eólico San Agustín,San Agustín,Eólica,wind,,34.65,"Naturgy Future, SLU",41.31951,-0.57287
+12997894,relation,Parque Eólico Primoral,Primoral,Eólica,wind,,34.65,"Sistemas Energéticos Alcohujate, SA",41.6584,-0.69423
+14209928,relation,Parque Eólico Herrera de los Navarros,Herrera de los Navarros,Eólica,wind,,34.65,,41.24468,-1.04916
+15608141,relation,Parque eólico Neda,Neda,Eólica,wind,wind_turbine,34.65,,43.34619,-7.42786
+20326340,relation,Parc Eolic Boira,Parc Eolic Boira,Eólica,wind,,34.5,Acciona Energía,39.15739,-1.12312
+198909851,way,Central hidroelèctrica d'Esterri-Unarre,Central hidroelèctrica d'Esterri-Unarre,Hidráulica,hydro,water-storage,34.29,,42.62689,1.1263
+891962366,way,Central Hidroeléctrica La Breña II,La Breña II,Hidráulica,hydro,water-storage,34.1,,37.8241,-5.04661
+13062849,relation,Parque Eólico Peña I,Peña I,Eólica,wind,,34.0,,41.03185,-1.83109
+13068164,relation,Parque Eólico Los Campillos,Los Campillos,Eólica,wind,,34.0,Iberdrola Renowables,41.40264,-2.64021
+13086968,relation,Parque Eólico Alhambra,Alhambra,Eólica,wind,,34.0,Acciona Energía,38.86889,-3.11161
+13935885,relation,Parque Eólico Los Madroñales,Los Madroñales,Eólica,wind,wind_turbine,34.0,,37.03653,-5.02184
+14567736,relation,Parque Eólico de Pena Forcada,Pena Forcada,Eólica,wind,,34.0,Enel,43.16705,-9.11791
+14710692,relation,Parque Eólico Oiz,Oiz,Eólica,wind,,34.0,Eólicas de Euskadi,43.22358,-2.58868
+15841789,relation,Parque eólico Valmediano,Valmediano,Eólica,wind,wind_turbine,34.0,,41.86609,-5.91545
+15879924,relation,Parque Eólico Las Hoyuelas,Las Hoyuelas,Eólica,wind,,34.0,,38.81469,-1.14142
+17226127,relation,Parque Eólico Pieras del Alto,Pieras del Alto,Eólica,wind,wind_turbine,34.0,Acciona Energía,41.44917,-3.75044
+18698385,relation,Parque eólico La Loma,La Loma,Eólica,wind,,34.0,,42.45872,-3.84162
+20256747,relation,Parque Eólico Celda I,Celda I,Eólica,wind,wind_turbine,34.0,Acciona Energía,42.02926,-4.21866
+20257173,relation,Parque Eólico Valdecarrión,Valdecarrión,Eólica,wind,,34.0,Iberdrola Renewables,42.41149,-4.92599
+20312877,relation,PE Las Hoyuelas,PE Las Hoyuelas,Eólica,wind,wind_turbine,34.0,Acciona Energía,38.74928,-1.56356
+20313026,relation,Parque Eólico Reventones,Reventones,Eólica,wind,wind_turbine,34.0,,38.68289,-1.40677
+1322987368,way,Central Hidroeléctrica de Pintado,Pintado,Hidráulica,hydro,water-pumped-storage,33.2,Endesa,37.91637,-5.93078
+13995592,relation,Parque Eólico Chambón,Chambón,Eólica,wind,,33.15,Iberdrola Renowables,42.17442,-4.28207
+12922667,relation,Parque Eólico Las Majas III,Las Majas III,Eólica,wind,,33.0,Forestalia,41.29101,-0.92965
+12922718,relation,Parque Eólico Las Majas II,Las Majas II,Eólica,wind,,33.0,Forestalia,41.29165,-0.96382
+14114213,relation,La Peñuca,La Peñuca,Eólica,wind,,33.0,Parque Eólico la Peñuca SL,43.07659,-3.78739
+20249831,relation,Parque Eólico Torozos B,Torozos B,Eólica,wind,wind_turbine,33.0,,41.60526,-5.02146
+15826831,relation,Parque Eólico Valsagueiro,Valsagueiro,Eólica,wind,,32.5,,43.00041,-9.08459
+17386141,relation,Parque Eólico Gamoide,Gamoide,Eólica,wind,wind_turbine,32.5,,43.61285,-7.40184
+17623774,relation,Central hidroelèctrica de Terradets,Central hidroelèctrica de Terradets,Hidráulica,hydro,,32.5,,42.04674,0.89493
+13062851,relation,Parque Eólico Calderos,Calderos,Eólica,wind,,32.4,,40.80872,-1.60513
+12848186,relation,Parque Eólico Valdeconejos,Valdeconejos,Eólica,wind,,32.3,"Olivento, S.L.U.",40.78917,-0.8844
+14710615,relation,Parque Eólico Elgea - Urkilla,Elgea - Urkilla,Eólica,wind,,32.3,Eólicas de Euskadi,42.95763,-2.4289
+19999540,relation,Parque Eólico La Bandera,La Bandera,Eólica,wind,,32.25,Eólica La Bandera S.L.,42.07316,-1.47073
+12991927,relation,Parque Eólico El Aguila 2-3,El Aguila 2-3,Eólica,wind,,32.0,"Eólicas El Coscojar, SL",41.73046,-1.25873
+13068051,relation,Parque Eólico Radona II,Radona II,Eólica,wind,,32.0,Iberdrola Renowables,41.28894,-2.4554
+13071753,relation,Parque Eólico Larriba,Larriba,Eólica,wind,,32.0,Eólicas de La Rioja,42.20932,-2.32695
+13940068,relation,Parque Eólico Tejonero,Tejonero,Eólica,wind,wind_turbine,32.0,,36.31006,-5.96455
+13940075,relation,Parque Eólico Doña Benita Cuéllar,Doña Benita Cuéllar,Eólica,wind,wind_turbine,32.0,,36.57288,-5.99661
+13943134,relation,Parque Eólico Energías Eólicas Europeas,Energías Eólicas Europeas,Eólica,wind,wind_turbine,32.0,,36.08693,-5.65645
+14205348,relation,Parque eólico La Calzada,La Calzada,Eólica,wind,,32.0,Eolia,42.59186,-3.75728
+18700990,relation,Parque Eólico Fuente Vain,Fuente Vain,Eólica,wind,,32.0,Nadara,42.27141,-3.62437
+20312307,relation,Parque Eólico Pico Collalbas,Pico Collalbas,Eólica,wind,wind_turbine,32.0,,39.84801,-1.49626
+17820010,relation,Planta Solar Puertollano,Puertollano,Solar,solar,photovoltaic,31.8,,38.65483,-3.98727
+20260908,relation,Parque Eólico Valbuena,Valbuena,Eólica,wind,wind_turbine,31.73,Elecday,42.38486,-3.35307
+14114108,relation,Los Castríos,Los Castríos,Eólica,wind,,31.68,Los Castríos,43.10628,-3.64527
+18697594,relation,Parque eólico Orbaneja,Orbaneja,Eólica,wind,,31.5,,42.36117,-3.87414
+13089305,relation,Parque Eólico El Romeral y Ampliación,El Romeral y Ampliación,Eólica,wind,,31.45,Eólica Montesinos,39.64877,-3.3861
+14114106,relation,Valdeporres,Valdeporres,Eólica,wind,,31.45,Iberdrola Renewables,43.04826,-3.82093
+15842180,relation,Parque eólico Sierra de Dueña,Sierra de Dueña,Eólica,wind,,31.45,Iberdrola,40.69479,-5.78639
+12998993,relation,Parque Eólico Rabosera,Rabosera,Eólica,wind,,31.35,EDP RENOVABLES ESPAÑA S.L.U,42.08701,-0.84228
+19604159,relation,Parque Eólico Jubera II,Jubera II,Eólica,wind,,31.0,"Sistemas Energéticos Marte, SL",42.34263,-2.27442
+1233369664,way,PARQUE FOTOVOLTAICO CÁCERES 2023,PARQUE FOTOVOLTAICO CÁCERES 2023,Solar,solar,photovoltaic,30.99,"ALTER ENERSUN CÁCERES TRES, S.L.U",39.52527,-6.42142
+17458596,relation,Planta Solar Folovolcaica Cáceres 2020,Folovolcaica Cáceres 2020,Solar,solar,photovoltaic,30.99,Alter Enersun Cáceres Tres,39.52688,-6.44435
+17352133,relation,Parque Eólico Monte Treito,Monte Treito,Eólica,wind,,30.9,Iberdrola,42.7475,-8.76606
+14467362,relation,Central Hidroeléctrica de Rialb,Rialb,Hidráulica,hydro,water-storage,30.7,,41.93937,1.1953
+13071655,relation,Parque Eólico Yerga II,Yerga II,Eólica,wind,,30.6,Eólicas de La Rioja,42.14624,-1.95392
+13899181,relation,Parque Eólico Loma del Capón,Loma del Capón,Eólica,wind,wind_turbine,30.6,,36.95502,-3.6646
+13899187,relation,Parque Eólico El Conjuro,El Conjuro,Eólica,wind,wind_turbine,30.6,,36.76177,-3.41841
+17147506,relation,Parque Eólico Pedregal-O Tremuzo I,Pedregal-O Tremuzo I,Eólica,wind,,30.6,Iberdrola Energías Renovables de Galicia,42.8268,-8.96538
+13067987,relation,Parque Eólico Urano,Urano,Eólica,wind,,30.4,,42.01754,-2.36847
+12998216,relation,Parque Eólico La Muga III,La Muga III,Eólica,wind,,30.39,"Fuerzas Energéticas del Sur de Europa XXI,SL - Forestalia",41.82015,-1.42694
+13934165,relation,Parque Eólico El Saucito,El Saucito,Eólica,wind,wind_turbine,30.25,,37.58054,-7.14135
+1487314575,way,,,Almacenamiento / Híbridas,battery,,30.0,,39.47675,-2.17842
+17464319,relation,,,Solar,solar,photovoltaic,30.0,,38.89024,-6.28384
+20367109,relation,,,Eólica,wind,wind_turbine,30.0,Naturgy,38.79736,-0.99876
+122229158,way,La Sarra,La Sarra,Hidráulica,hydro,run-of-the-river,30.0,Acciona Energía,42.79287,-0.32748
+454765395,way,Planta de Biomasa de Sangüesa,Planta de Biomasa de Sangüesa,Cogeneración / Biomasa / Residuos,biomass,,30.0,Acciona Energía,42.59203,-1.27796
+498603959,way,Puerto Errado,Puerto Errado,Solar,solar,thermal,30.0,,38.28353,-1.59956
+1047823160,way,FV Solario Poleñino I,FV Solario Poleñino I,Solar,solar,photovoltaic,30.0,Planta FV104 S.L.,41.87341,-0.32101
+1058407445,way,Planta Fotovoltaica Tordesillas III,Tordesillas III,Solar,solar,photovoltaic,30.0,Solaria,41.51923,-4.99525
+1271669328,way,Planta Fotovoltaica Puerta del Jerte,Puerta del Jerte,Solar,solar,photovoltaic,30.0,Naturgy,39.95874,-6.20167
+1411192065,way,PFV Magán,PFV Magán,Solar,solar,photovoltaic,30.0,"Generación Fotovoltaica Eos Solar,",39.97216,-3.91451
+1429189139,way,RUEDA SUR  SOLAR 1,RUEDA SUR  SOLAR 1,Solar,solar,photovoltaic,30.0,"Rueda Sur Solar, 1 SL",41.59138,-1.3616
+1474406001,way,Parque Fotovoltaico Virgen del Rosario,Parque Fotovoltaico Virgen del Rosario,Solar,solar,photovoltaic,30.0,Grupo Negratín,36.75985,-3.46943
+1478597829,way,Planta Fotovoltaica Almaraz 2,Almaraz 2,Solar,solar,photovoltaic,30.0,Fotovoltaica Varadero?,39.81522,-5.6596
+1490087362,way,La Solana 2,La Solana 2,Solar,solar,photovoltaic,30.0,,38.71406,-4.14164
+12922651,relation,Parque Eólico Las Majas IV,Las Majas IV,Eólica,wind,,30.0,Forestalia,41.27977,-0.93487
+12997537,relation,Parque Eólico La Rinconada,La Rinconada,Eólica,wind,,30.0,Sociedad Eólica Corrales de Herrera SLU - Forestalia,41.24896,-1.01383
+12998883,relation,Parque Eólico La Sarda,La Sarda,Eólica,wind,,30.0,Eólica Sostenible del Gállego SL - Forestalia,42.03495,-0.9487
+12998992,relation,Parque Eólico El Balsón,El Balsón,Eólica,wind,,30.0,Energías Eólicas y Ecológicas 58 SL,42.0493,-0.8475
+12998996,relation,Parque Eólico Monlora V,Monlora V,Eólica,wind,,30.0,"Fuerzas Energéticas del Sur de Europa XVII, SL - Forestalia",42.02149,-0.87053
+13062278,relation,Parque Eólico Escalón,Escalón,Eólica,wind,,30.0,,41.06614,-2.23072
+13062280,relation,Parque Eólico Cabezuelo,Cabezuelo,Eólica,wind,,30.0,,41.0455,-2.17558
+13064830,relation,Parque Eólico Tarayuela,Tarayuela,Eólica,wind,,30.0,,41.42181,-2.37578
+13196366,relation,Parque Eólico Mallén,Mallén,Eólica,wind,,30.0,"Viesgo Renovables, S.L.U.",41.8829,-1.38947
+13899883,relation,Parque Eólico Los Morrones,Los Morrones,Eólica,wind,wind_turbine,30.0,,37.50234,-2.85258
+13932724,relation,Parque Eólico El Colmenar II,El Colmenar II,Eólica,wind,wind_turbine,30.0,,37.17147,-2.80879
+13943135,relation,Parque Eólico El Cabrito,El Cabrito,Eólica,wind,wind_turbine,30.0,,36.05284,-5.56153
+13943145,relation,Parque Eólico Chorreaderos Bajos,Chorreaderos Bajos,Eólica,wind,wind_turbine,30.0,,36.54048,-5.88008
+13945962,relation,Parque Eólico Tahivilla,Tahivilla,Eólica,wind,wind_turbine,30.0,,36.15297,-5.77791
+14654678,relation,PF Cepheus Solar,PF Cepheus Solar,Solar,solar,photovoltaic,30.0,PLANTA FV116 SL,41.09567,-0.17168
+15841572,relation,Parque Eólico Encinedo,Encinedo,Eólica,wind,wind_turbine,30.0,,42.00669,-4.26947
+17250211,relation,Planta Solar FV Solaria-Medina del Campo I,FV Solaria-Medina del Campo I,Solar,solar,photovoltaic,30.0,,41.34122,-4.92557
+17402795,relation,Parque Eólico Farrapa 2a - ALTO DO SEIXAL,Farrapa 2a - ALTO DO SEIXAL,Eólica,wind,,30.0,"SISTEMAS ENERGÉTICOS ALTO DO SEIXAL, S.A.U.",43.37932,-7.39615
+17522832,relation,Parque Eólico Casa,Casa,Eólica,wind,,30.0,Naturgy,43.23017,-7.78788
+17722099,relation,Manantiales,Manantiales,Solar,solar,photovoltaic,30.0,Iberdrola,40.88141,-2.76466
+18013424,relation,Parque eólico Miravete,Miravete,Eólica,wind,,30.0,Elawan Energy,42.4073,-3.63626
+19593791,relation,Parc Eòlic Tres Termes,Parc Eòlic Tres Termes,Eólica,wind,,30.0,"Eòlica Tramuntana 72, SL",41.10909,0.36213
+19603830,relation,OPDE Trevado II,OPDE Trevado II,Solar,solar,photovoltaic,30.0,"Planta Solar Opde 47, S.L.",41.88415,-2.06771
+19603831,relation,OPDE Trévago 1,OPDE Trévago 1,Solar,solar,photovoltaic,30.0,"Planta Solar Opde 42, S.L.",41.88682,-2.09059
+20222004,relation,Parque Eólico Colladito,Colladito,Eólica,wind,,30.0,Eolica Sierra de Avila,40.65289,-4.97655
+20226259,relation,Parque Solar Fotovoltaico Tordesillas I,Tordesillas I,Solar,solar,photovoltaic,30.0,Solaria,41.46941,-5.01742
+20251147,relation,Parque Eólico Magaz,Magaz,Eólica,wind,wind_turbine,30.0,Promociones Energeticas del Bierzo,41.99558,-4.49279
+20251613,relation,Parque Eólico Parque eólico Valdepero,Parque eólico Valdepero,Eólica,wind,wind_turbine,30.0,Eufer,42.05823,-4.53315
+20316199,relation,Parque Eólico La Navica,La Navica,Eólica,wind,,30.0,Nadara,39.14662,-2.19178
+20322823,relation,Parque Eólico Dehesa Virginia,Dehesa Virginia,Eólica,wind,,30.0,Acciona Energía,39.05928,-1.34483
+20370367,relation,FSPV OPDE Manzanares 1,FSPV OPDE Manzanares 1,Solar,solar,photovoltaic,30.0,OPDE,39.05908,-3.35073
+13932725,relation,Parque Eólico La Noguera,La Noguera,Eólica,wind,wind_turbine,29.9,,37.02141,-2.2506
+12990262,relation,Parque Eólico La Muela Norte,La Muela Norte,Eólica,wind,,29.75,"Olivento, S.L.U.",41.60317,-1.12202
+13071672,relation,Parque Eólico Préjano,Préjano,Eólica,wind,,29.75,Eólicas de La Rioja,42.14834,-2.19256
+13471878,relation,Parque Eólico Cerro Vicente II,Cerro Vicente II,Eólica,wind,,29.75,Acciona,38.80728,-1.6956
+14205367,relation,Parque Eólico la Brújula,la Brújula,Eólica,wind,,29.75,Eólica la Brújula,42.44599,-3.51879
+18701424,relation,Parque Eólico El Navazo,El Navazo,Eólica,wind,,29.75,Iberdrola Renewables,42.2226,-4.20208
+1065910629,way,PFV TICO Solar 2,PFV TICO Solar 2,Solar,solar,photovoltaic,29.25,Cear,41.21288,-0.96857
+17448881,relation,Parque Eólico Serra do Cando,Serra do Cando,Eólica,wind,,29.2,,42.45757,-8.39646
+17188875,relation,Parque Eólico Fonteavia II,Fonteavia II,Eólica,wind,,29.0,,42.32665,-8.26366
+17390436,relation,Parque Eólico Barbanza II,Barbanza II,Eólica,wind,wind_turbine,29.0,Enel,42.64979,-8.94867
+17531198,relation,Parque Eólica Fonteavia Fase II,Parque Eólica Fonteavia Fase II,Eólica,wind,,29.0,Acciona Energía,42.34564,-8.30535
+17531717,relation,Parque Eólico Couto de San Sebastián,Couto de San Sebastián,Eólica,wind,,29.0,Eufer,42.69033,-8.34155
+19981021,relation,Parque Eólico Corral del Molino II,Corral del Molino II,Eólica,wind,,29.0,Renovables del Cierzo S.L.U. (ENERFÍN),42.11697,-1.65691
+13068131,relation,Parque Eólico Hontalbilla II (Ampliación),Hontalbilla II (Ampliación),Eólica,wind,,28.9,Iberdrola Renowables,41.34062,-2.5365
+12998995,relation,Parque Eólico La Peña,La Peña,Eólica,wind,,28.88,EDP RENOVABLES ESPAÑA S.L.U,42.02976,-0.9006
+13940082,relation,Parque Eólico Alijar II,Alijar II,Eólica,wind,wind_turbine,28.88,,36.74445,-6.25714
+185018161,way,Central Hidroeléctrica de Sobrón,Sobrón,Hidráulica,hydro,run-of-the-river,28.8,Iberdrola,42.76555,-3.08238
+12991796,relation,Parque Eólico Sierra de la Virgen,Sierra de la Virgen,Eólica,wind,,28.8,"Explotaciones Eólicas Sierra de la Virgen, S.A. - ENEL",41.45476,-1.639
+1487613797,way,BESS HIBRIDACIÓN FV ROMERAL,BESS HIBRIDACIÓN FV ROMERAL,Almacenamiento / Híbridas,battery,,28.78,Iberdrola,39.59568,-2.09875
+18521573,relation,Parque Eólico Segura I,Segura I,Eólica,wind,,28.65,,41.04009,-1.0385
+964963984,way,Parc Eòlic Cabrillas,Parc Eòlic Cabrillas,Eólica,wind,,28.5,Acciona Energía,40.54073,-0.27869
+12979915,relation,Parque Eólico Cabrillas,Cabrillas,Eólica,wind,,28.5,Acciona Energía,40.54073,-0.27869
+13935881,relation,Parque Eólico La Valdivia,La Valdivia,Eólica,wind,wind_turbine,28.5,,37.14338,-5.14382
+13940081,relation,Parque Eólico Roalabota,Roalabota,Eólica,wind,wind_turbine,28.5,,36.59667,-6.10042
+20315343,relation,Parque Eólico Majogazas,Majogazas,Eólica,wind,wind_turbine,28.5,Eolia,38.68759,-2.32086
+20316202,relation,Parque Eólico La Dehesica,La Dehesica,Eólica,wind,,28.5,Nadara,39.15691,-2.20677
+302998371,way,Central Eléctrica Itoiz,Central Eléctrica Itoiz,Hidráulica,hydro,,28.4,"Canal De Navarra, S.A.",42.80102,-1.35978
+980962162,way,Casas de los Pinos,Casas de los Pinos,Solar,solar,photovoltaic,28.0,Renovalia Energy,39.27595,-2.40875
+13935894,relation,Parque Eólico La Nava,La Nava,Eólica,wind,wind_turbine,28.0,,36.91885,-5.06398
+13062007,relation,Parque Eólico Canredondo I,Canredondo I,Eólica,wind,,28.0,,40.81175,-2.54907
+13062281,relation,Parque Eólico Clares,Clares,Eólica,wind,,28.0,,41.05702,-2.14914
+13071397,relation,Parque Eólico Igea,Igea,Eólica,wind,,28.0,Eólicas de La Rioja,42.01606,-2.06903
+13084815,relation,Parc Eòlic Monclues,Parc Eòlic Monclues,Eólica,wind,,28.0,,41.36297,0.61976
+13929873,relation,Parque Eólico El Carrascal II,El Carrascal II,Eólica,wind,wind_turbine,28.0,,37.41806,-2.54284
+13934169,relation,Parque Eólico Valdefuentes,Valdefuentes,Eólica,wind,wind_turbine,28.0,,37.55762,-7.34705
+13935886,relation,Parque Eólico Cortijo La Linera,Cortijo La Linera,Eólica,wind,wind_turbine,28.0,,37.05192,-4.97075
+13935890,relation,Parque Eólico La Cuesta,La Cuesta,Eólica,wind,wind_turbine,28.0,,37.07786,-4.92145
+13940077,relation,Parque Eólico Cortijo de Guerra II,Cortijo de Guerra II,Eólica,wind,wind_turbine,28.0,,36.48286,-6.05217
+13995595,relation,Parque Eólico El Carril,El Carril,Eólica,wind,,28.0,Gamesa,42.23412,-4.16523
+13996363,relation,Parque Eólico El Sombrío,El Sombrío,Eólica,wind,,28.0,Energia Global Castellana,42.52122,-3.74829
+15797604,relation,Parque Eólico Barchín,Barchín,Eólica,wind,wind_turbine,28.0,Elecday,39.67488,-2.06653
+20244589,relation,Parque Eólico Los Angostillos,Los Angostillos,Eólica,wind,wind_turbine,28.0,Acciona Energía,41.9987,-4.23152
+20394263,relation,PE Chao das Grallas,PE Chao das Grallas,Eólica,wind,wind_turbine,28.0,Acciona Energía,43.35199,-6.97994
+1288649175,way,Planta Solar Ellomay Solar,Ellomay Solar,Solar,solar,photovoltaic,27.95,Ellomay,39.64558,-6.28785
+20226640,relation,Parque Eólico San Lorenzo C,San Lorenzo C,Eólica,wind,wind_turbine,27.8,,41.76597,-4.98562
+13995593,relation,Parque Eólico La Casetona,La Casetona,Eólica,wind,,27.72,Iberdrola Renowables,42.21108,-4.13994
+14114235,relation,El Cerro,El Cerro,Eólica,wind,,27.72,Acciona Energía,42.7303,-3.64675
+15802195,relation,Parque eólico Chinchilla de Monte-Aragón,Chinchilla de Monte-Aragón,Eólica,wind,wind_turbine,27.5,ABO Wind,38.77426,-1.67863
+1175180614,way,Bioenergía Santamaría,Bioenergía Santamaría,Cogeneración / Biomasa / Residuos,biomass,combustion,27.1,,37.35922,-4.50151
+219381343,way,Central Hidroeléctrica Miller,Miller,Hidráulica,hydro,water-storage,27.0,,38.21997,-2.4609
+977379398,way,Gemasa,Gemasa,Gas / Ciclo Combinado,gas,combustion,27.0,,37.18367,-6.88942
+15960752,relation,Parque Eólico Los Ausines,Los Ausines,Eólica,wind,,27.0,Promociones Energéticas del Bierzo,42.23235,-3.59178
+17402829,relation,Parque Eólico Alabe-Terral,Alabe-Terral,Eólica,wind,,27.0,Acciona Energía,43.43344,-7.46895
+20222012,relation,Parque Eólico Cabeza de Mesá,Cabeza de Mesá,Eólica,wind,,27.0,Eolica Sierra de Avila,40.60822,-5.07423
+20315109,relation,Parque Eólico de Grado,Grado,Eólica,wind,wind_turbine,27.0,Iberdrola,41.31014,-3.22007
+20101219,relation,Planta Solar IM2 Alconera,IM2 Alconera,Solar,solar,photovoltaic,26.99,,38.70055,-6.33878
+20234683,relation,Parque Eólico El Castre,El Castre,Eólica,wind,wind_turbine,26.72,Elecdey,41.95536,-4.72904
+20292502,relation,PFV La Verilleja,PFV La Verilleja,Solar,solar,photovoltaic,26.4,Assyce Group,38.72391,-5.51324
+20319540,relation,Parque Eólico Virgen de los Llanos I,Virgen de los Llanos I,Eólica,wind,,26.4,Iberdrola,38.98376,-1.42457
+20312275,relation,Parque Eólico Cruz II,Cruz II,Eólica,wind,,26.35,Iberdrola,39.90266,-1.55304
+1486530146,way,Planta Solar Alcon 1,Alcon 1,Solar,solar,photovoltaic,26.04,,38.36197,-6.45818
+1157150184,way,CH San José,San José,Hidráulica,hydro,water-storage,26.0,Saltos del Cinca,42.11314,0.29145
+12848188,relation,Parque Eólico Puerto Escandón,Puerto Escandón,Eólica,wind,,26.0,"Molinos del Jalón, S.A.",40.32197,-0.95944
+13062845,relation,Parque Eólico El Guijo II,El Guijo II,Eólica,wind,,26.0,,40.98575,-2.17382
+13932717,relation,Parque Eólico Tacica de Plata,Tacica de Plata,Eólica,wind,wind_turbine,26.0,,37.15327,-2.74573
+13935896,relation,Parque Eólico El Puntal,El Puntal,Eólica,wind,wind_turbine,26.0,Lorte SL,37.1685,-4.84415
+13940072,relation,Parque Eólico El Tesorillo,El Tesorillo,Eólica,wind,wind_turbine,26.0,,36.37031,-5.35225
+13943139,relation,Parque Eólico Las Monjas,Las Monjas,Eólica,wind,wind_turbine,26.0,,36.50571,-5.95463
+13943141,relation,Parque Eólico Almeriques,Almeriques,Eólica,wind,wind_turbine,26.0,,36.50564,-5.92138
+17439419,relation,Parque Eólico Celada V,Celada V,Eólica,wind,,26.0,,42.03312,-4.18832
+17523432,relation,Parque Eólico Cova da Serpe Ampliación,Cova da Serpe Ampliación,Eólica,wind,,26.0,,43.10936,-7.92588
+20244575,relation,Parque Eólico Hornillos,Hornillos,Eólica,wind,wind_turbine,26.0,,41.97694,-4.28963
+20312771,relation,Parque Eólico Sierra Quemada,Sierra Quemada,Eólica,wind,wind_turbine,26.0,,38.72969,-1.91521
+20599807,relation,Central de Cabdella,Central de Cabdella,Hidráulica,hydro,,26.0,,42.46692,0.99135
+12086953,relation,CH El Grado II,El Grado II,Hidráulica,hydro,,25.7,,42.10446,0.23016
+1430172010,way,Elawan Escatrón II,Elawan Escatrón II,Solar,solar,photovoltaic,25.67,"Elawan Energy, S.L.",41.25776,-0.43785
+19607525,relation,Elawan Escatrón I,Elawan Escatrón I,Solar,solar,photovoltaic,25.67,"Elawan Fotovoltaica Escatrón 1, SL.",41.25293,-0.4491
+19607526,relation,Elawan Escatrón III,Elawan Escatrón III,Solar,solar,photovoltaic,25.67,"Elawan Fotovoltaica Escatrón 3, SL.",41.2565,-0.4292
+12997960,relation,Parque Eólico Los Monteros,Los Monteros,Eólica,wind,,25.5,Molinos del Ebro S.A.,41.7677,-1.26691
+12997978,relation,Parque Eólico Atalaya,Atalaya,Eólica,wind,,25.5,Molinos del Ebro S.A.,41.79237,-1.31151
+13474677,relation,Parque Eólico Manzanera,Manzanera,Eólica,wind,,25.5,Acciona Energy,40.62637,-0.36523
+13619579,relation,Parque Eólico Castillo de Garcimuñoz,Castillo de Garcimuñoz,Eólica,wind,wind_turbine,25.5,,39.62398,-2.38763
+13934171,relation,Parque Eólico El Sardón,El Sardón,Eólica,wind,wind_turbine,25.5,,37.55046,-7.4701
+13940084,relation,Parque Eólico El Olivillo,El Olivillo,Eólica,wind,wind_turbine,25.5,,36.77532,-6.2542
+12848230,relation,Parque Eólico Allueva,Allueva,Eólica,wind,,25.2,Enel Green Power España,40.99181,-1.03223
+14209931,relation,Parque Eólico El Castillo,El Castillo,Eólica,wind,,25.2,,41.13855,-1.14955
+21753602,relation,Planta Solar Fotovoltaica Loki,Loki,Solar,solar,photovoltaic,25.2,,36.59147,-5.85622
+12848182,relation,Parque Eólico El Puerto,El Puerto,Eólica,wind,,25.08,"Explotaciones Eólicas El Puerto, S.A.",40.76377,-0.80461
+444111100,way,Central de Cogeneración Compañía Energética Linares,Central de Cogeneración Compañía Energética Linares,Cogeneración / Biomasa / Residuos,biomass,gasification,25.0,,38.04708,-3.59324
+1216862711,way,Sant Joan Mill power station,Sant Joan Mill power station,Gas / Ciclo Combinado,gas,combustion,25.0,,42.21609,2.51623
+1490116387,way,PSFV Bluesol 2,PSFV Bluesol 2,Solar,solar,photovoltaic,25.0,,38.65233,-4.23786
+17523431,relation,Parque Eólico da Cova da Serpe,da Cova da Serpe,Eólica,wind,,25.0,Gecal SA,43.09961,-7.91414
+17526391,relation,Parque Eólico Paxareiras II F (A Ruña),Paxareiras II F (A Ruña),Eólica,wind,,25.0,,42.93266,-9.05249
+18868024,relation,Parque Eólico Santa Cruz 3,Santa Cruz 3,Eólica,wind,,25.0,,41.87905,0.00366
+18868025,relation,Parque Eólico Santa Cruz 4,Santa Cruz 4,Eólica,wind,,25.0,,41.91691,0.01102
+19604161,relation,Aguas Mansas,Aguas Mansas,Solar,solar,photovoltaic,25.0,"Desarrollo Proyecto Fotovoltaico III, S.L.",42.40004,-2.2306
+19691953,relation,Planta solar fotovoltaica Capricornius Solar,Capricornius Solar,Solar,solar,photovoltaic,25.0,,42.00154,-4.46877
+19691954,relation,Planta solar ALGIEDI Solar,ALGIEDI Solar,Solar,solar,photovoltaic,25.0,,42.0034,-4.47746
+20290968,relation,PSF El Corchita,PSF El Corchita,Solar,solar,photovoltaic,25.0,Siderúrgica Balboa,38.32167,-6.69357
+20740490,relation,Planta Solar Nijarmar I,Nijarmar I,Solar,solar,photovoltaic,25.0,,37.0073,-2.12538
+13935878,relation,Parque Eólico Puerto de Málaga,Puerto de Málaga,Eólica,wind,wind_turbine,24.85,,36.86566,-4.83055
+19991011,relation,Instalación Solar Fotovoltaica “Cierzo”,Instalación Solar Fotovoltaica “Cierzo”,Solar,solar,photovoltaic,24.84,SUNO ENERGÍA 4 S.L.,42.13402,-1.81266
+383846792,way,Central de Cogeneración Puente del Obispo,Central de Cogeneración Puente del Obispo,Gas / Ciclo Combinado,gas,combustion,24.8,,37.94028,-3.52905
+13067986,relation,Parque Eólico El Cayo,El Cayo,Eólica,wind,,24.75,Cetesa,41.99507,-2.31318
+664957976,way,Central de Cogeneración Smurfit Kappa,Central de Cogeneración Smurfit Kappa,Gas / Ciclo Combinado,gas,combustion,24.7,,37.98113,-3.79546
+1487160127,way,Planta Solar Palma Hive,Palma Hive,Solar,solar,photovoltaic,24.7,,37.37895,-6.5193
+1489660499,way,Parque Eolico Uzkita,Uzkita,Eólica,wind,wind_turbine,24.65,Acciona Energía,42.62007,-1.51306
+17352861,relation,Parque Eólico Touriñán,Touriñán,Eólica,wind,,24.65,SERRA DO MONCOSO,43.27727,-7.99263
+1492564373,way,Parque Eólico Leoz,Leoz,Eólica,wind,wind_turbine,24.6,Acciona Energía,42.54429,-1.59455
+13940073,relation,Parque Eólico El Pino,El Pino,Eólica,wind,wind_turbine,24.6,,36.25533,-5.48169
+17412810,relation,Parque Eólico do Vicedo,do Vicedo,Eólica,wind,wind_turbine,24.6,Acciona Energía,43.68968,-7.66464
+1429915061,way,Trévago Solar 1,Trévago Solar 1,Solar,solar,photovoltaic,24.5,"Yildun Solar, S.L",41.85521,-2.0614
+1429915062,way,TREVAGO SOLAR 2,TREVAGO SOLAR 2,Solar,solar,photovoltaic,24.5,"Yildun Solar, S.L",41.82833,-2.02795
+12991931,relation,Parque Eólico La Serreta,La Serreta,Eólica,wind,,24.42,Parque Eólico Los Cantales SL,41.69969,-1.30384
+13071656,relation,Parque Eólico Yerga I,Yerga I,Eólica,wind,,24.42,Eólicas de La Rioja,42.15165,-1.96035
+13200370,relation,Altos de Cartagena,Altos de Cartagena,Eólica,wind,,24.42,Parque Eólico Montes de las Navas,40.63182,-4.34021
+13207419,relation,Navas del Marqués,Navas del Marqués,Eólica,wind,,24.42,Parque Eólico Montes de las Navas,40.63392,-4.39276
+13471820,relation,Parque Eólico Pozocañada,Pozocañada,Eólica,wind,,24.42,Iberdrola,38.77322,-1.73823
+14710495,relation,Parque Eólico Elgea,Elgea,Eólica,wind,,24.42,Eólicas de Euskadi,42.96291,-2.48732
+17191598,relation,Parque Eólico A Faladoira,A Faladoira,Eólica,wind,,24.42,Enel,43.59202,-7.78788
+17387497,relation,Parque Eólico da Carballeira,da Carballeira,Eólica,wind,,24.42,Acciona Energía,43.45128,-7.80196
+17414368,relation,Parque Eólico de Muras II,Muras II,Eólica,wind,,24.42,Iberdrola,43.50288,-7.68411
+17436670,relation,Parque Eólico Pico Gallo,Pico Gallo,Eólica,wind,wind_turbine,24.42,,43.39766,-6.39338
+20319542,relation,PE Cerro de la Punta,PE Cerro de la Punta,Eólica,wind,,24.4,Iberdrola,38.98413,-1.38337
+13940078,relation,Parque Eólico El Marquesado,El Marquesado,Eólica,wind,wind_turbine,24.15,,36.47096,-6.08404
+1429953641,way,El Plano,El Plano,Solar,solar,photovoltaic,24.0,"Instalaciones y Servicios Spinola II, S.L.U.",41.11049,-0.29631
+6329233,relation,Parque Eólico Robres,Robres,Eólica,wind,,24.0,Eólica del Ebro S.A.,41.86523,-0.53422
+8729326,relation,Parque Eólico Bolaños,Bolaños,Eólica,wind,wind_turbine,24.0,,36.59215,-6.11343
+12931997,relation,Parque Eólico Los Labrados,Los Labrados,Eólica,wind,,24.0,"Innogy Spain, S.A.U",41.50967,-0.93002
+12931998,relation,Parque Eólico Plana de Zaragoza,Plana de Zaragoza,Eólica,wind,,24.0,"Innogy Spain, S.A.U",41.51008,-0.91575
+12932000,relation,Parque Eólico Plana de la Balsa,Plana de la Balsa,Eólica,wind,,24.0,"Innogy Spain, S.A.U",41.51525,-0.9417
+12932001,relation,Parque Eólico Plana de María,Plana de María,Eólica,wind,,24.0,"Innogy Spain, S.A.U",41.48818,-0.93768
+12991932,relation,Parque Eólico Los Cantales,Los Cantales,Eólica,wind,,24.0,Parque Eólico Los Cantales SL,41.70099,-1.35316
+12998538,relation,Parque Eólico La Estanca,La Estanca,Eólica,wind,,24.0,Bosa del Ebro SL,41.90472,-1.48299
+13001414,relation,Parque Eólico Ampliación Puerto Escandón,Ampliación Puerto Escandón,Eólica,wind,,24.0,"Molinos del Jalón, S.A.",40.33245,-0.94092
+13068052,relation,Parque Eólico Radona I,Radona I,Eólica,wind,,24.0,Iberdrola Renowables,41.30136,-2.48851
+13075711,relation,Parc Eòlic Torre Madrina,Parc Eòlic Torre Madrina,Eólica,wind,,24.0,,41.07934,0.38503
+13075712,relation,Parc Eòlic de Vilalba dels Arcs,Parc Eòlic de Vilalba dels Arcs,Eólica,wind,,24.0,,41.11521,0.43079
+13932718,relation,Parque Eólico Nacimiento,Nacimiento,Eólica,wind,wind_turbine,24.0,,37.12505,-2.66956
+13940062,relation,Parque Eólico Los Granujales,Los Granujales,Eólica,wind,wind_turbine,24.0,,36.29489,-6.03522
+13940079,relation,Parque Eólico La Victoria,La Victoria,Eólica,wind,wind_turbine,24.0,,36.42443,-6.08017
+13940083,relation,Parque Eólico Alijar,Alijar,Eólica,wind,wind_turbine,24.0,,36.73948,-6.28062
+13945967,relation,Parque Eólico El Gallego,El Gallego,Eólica,wind,wind_turbine,24.0,,36.17725,-5.79538
+14119012,relation,Parque Eólico Sargentes,Sargentes,Eólica,wind,,24.0,ACS,42.76633,-3.93746
+16923475,relation,Parque Eólico Losilla,Losilla,Eólica,wind,,24.0,Acciona Energía,39.03638,-1.12489
+17387556,relation,Parque Eólico Pena da Loba,Pena da Loba,Eólica,wind,wind_turbine,24.0,Acciona Energía,43.54186,-7.8013
+17387557,relation,Parque Eólico do Caxado,do Caxado,Eólica,wind,,24.0,Acciona Energía,43.51502,-7.81082
+17409481,relation,Parque Eólico de Valdesamario,Valdesamario,Eólica,wind,wind_turbine,24.0,Energías Especiales del Alto Ulla S.A.,42.73364,-6.05669
+17412987,relation,Parque Eólico Coriscada,Coriscada,Eólica,wind,wind_turbine,24.0,Sistemas Energeticos Mañon Ortigueira,43.68572,-7.73252
+17523448,relation,Parque Eólico de Zas repotenciación,Zas repotenciación,Eólica,wind,,24.0,EDP,43.09713,-8.86276
+18462562,relation,Ekian,Ekian,Solar,solar,photovoltaic,24.0,Ekian Fotovoltaica A.I.E,42.70459,-2.89294
+18700451,relation,Parque Eólico El Nogal,El Nogal,Eólica,wind,,24.0,Nadara,42.30297,-3.63374
+20258019,relation,Parque Eólico El Paramo,El Paramo,Eólica,wind,wind_turbine,24.0,Eolia,42.39177,-3.75856
+20313234,relation,Parque Eólico Virgin de Belen II,Virgin de Belen II,Eólica,wind,wind_turbine,24.0,Iberdrola,38.91117,-1.29665
+20315387,relation,Parque Eólico Torviscal,Torviscal,Eólica,wind,,24.0,Acciona Energía,38.73444,-2.34419
+20316259,relation,PE Lanternoso,PE Lanternoso,Eólica,wind,,24.0,RWE,39.06258,-2.67764
+18704434,relation,Planta Solar Belinchón I,Belinchón I,Solar,solar,photovoltaic,23.94,,40.06488,-2.97385
+12998425,relation,Parque Eólico Fréscano,Fréscano,Eólica,wind,,23.93,"Naturgy Future, SLU",41.86935,-1.48047
+12924145,relation,Parque Eólico Loma Gorda,Loma Gorda,Eólica,wind,,23.92,"Tauste Energía Distribuida, S.L. - Enel",41.34276,-0.92882
+14114107,relation,Parque eólico La Magdalena,La Magdalena,Eólica,wind,,23.8,Iberdrola Renewables,43.063,-3.82499
+17439092,relation,Parque Eólico Labradas I,Labradas I,Eólica,wind,wind_turbine,23.8,Iberdrola,42.08389,-5.8695
+19455326,relation,Planta Solar Castillo de Garcimuñoz,Castillo de Garcimuñoz,Solar,solar,photovoltaic,23.75,,39.62523,-2.38157
+15589137,relation,Parque Eólico La Escalereta II,La Escalereta II,Eólica,wind,wind_turbine,23.62,,36.95908,-5.05738
+17354894,relation,Parque Eólico Brañadesella,Brañadesella,Eólica,wind,,23.62,,43.40482,-6.91953
+19604561,relation,Parque Eólico El Camino,El Camino,Eólica,wind,,23.6,"Desarrollos Renovables del Norte, SL",42.57874,-2.36028
+20265335,relation,Parque Eólico Montamarta,Montamarta,Eólica,wind,wind_turbine,23.38,Gecal SA,41.6442,-5.87532
+12998994,relation,Parque Eólico Santo Domingo de Luna,Santo Domingo de Luna,Eólica,wind,,23.26,"Explotaciones Eólicas Santo Domingo de Luna, SA",42.06926,-0.88343
+12932853,relation,Parque Eólico Cabezo de San Roque,Cabezo de San Roque,Eólica,wind,,23.25,"Eólica Cabezo San Roque, S.A.",41.47354,-1.14972
+19980958,relation,Parque Eólico Corral del Molino I,Corral del Molino I,Eólica,wind,,23.2,Renovables del Cierzo S.L.U. (ENERFÍN),42.13931,-1.7379
+86934635,way,Parque Fotovoltaico Abertura Solar,Parque Fotovoltaico Abertura Solar,Solar,solar,photovoltaic,23.1,Iberdrola,39.22843,-5.77978
+20319541,relation,Parque Eólico Virgen de los Llanos II,Virgen de los Llanos II,Eólica,wind,,23.1,Iberdrola,38.98189,-1.41095
+20321620,relation,PSFV CAMPANARIO-ROTONDA 3,PSFV CAMPANARIO-ROTONDA 3,Solar,solar,photovoltaic,23.1,,38.92043,-1.26919
+558243779,way,Central Hidroeléctrica del Porma,Porma,Hidráulica,hydro,,23.0,Naturener,42.92728,-5.29423
+13943143,relation,Parque Eólico Las Vegas,Las Vegas,Eólica,wind,wind_turbine,23.0,,36.50608,-5.89149
+15833420,relation,Parque Eólico Encinillas,Encinillas,Eólica,wind,,23.0,Iberdrola,42.19191,-4.66723
+17091528,relation,Parque Eólico La Lomba,La Lomba,Eólica,wind,wind_turbine,23.0,,43.44921,-7.58976
+20312834,relation,PE Sierra de Pinilla,PE Sierra de Pinilla,Eólica,wind,wind_turbine,23.0,,38.71354,-1.59927
+20573630,relation,Central Fotovoltaica San Jorge,Central Fotovoltaica San Jorge,Solar,solar,photovoltaic,23.0,,38.48731,-6.40517
+17414360,relation,Parque Eólico Couce do Penido,Couce do Penido,Eólica,wind,wind_turbine,22.8,P.E. COUCEPENIDO,43.66473,-7.94356
+12848293,relation,Parque Eólico Monforte II,Monforte II,Eólica,wind,,22.79,"Fuerzas Energéticas del Sur de Europa VIII,SL",41.08958,-1.01357
+12998424,relation,Parque Eólico El Pradillo,El Pradillo,Eólica,wind,,22.5,"Iberjalón, S.A. - IBERDROLA",41.87656,-1.49007
+14122635,relation,Parque Eólico La Caldera,La Caldera,Eólica,wind,,22.5,ACS,42.55371,-3.85575
+15602716,relation,Parque Eólico de Ourol,Ourol,Eólica,wind,,22.5,,43.55069,-7.62915
+15852827,relation,Parque eólico Ventoada,Ventoada,Eólica,wind,,22.5,,43.44782,-7.60409
+17402947,relation,Parque Eólico Alabe Montemaior Norte,Alabe Montemaior Norte,Eólica,wind,,22.5,Acciona Energía,43.45462,-7.49589
+14114237,relation,Peña Alta,Peña Alta,Eólica,wind,,22.44,Acciona Energía,42.82828,-3.64037
+189327037,way,Centrau Hidráulica de Vielha,Centrau Hidráulica de Vielha,Hidráulica,hydro,,22.0,Endesa,42.70893,0.79769
+13929874,relation,Parque Eólico La Cerradilla II,La Cerradilla II,Eólica,wind,wind_turbine,22.0,,37.40808,-2.55614
+13943146,relation,Parque Eólico Chorreaderos Altos,Chorreaderos Altos,Eólica,wind,wind_turbine,22.0,,36.54923,-5.85369
+13945958,relation,Parque Eólico Almendarache,Almendarache,Eólica,wind,wind_turbine,22.0,,36.1504,-5.73014
+15833143,relation,Parque eólico Perdiguera,Perdiguera,Eólica,wind,,22.0,,42.31892,-3.87802
+15834268,relation,Parque Eólico El Cuadrón,El Cuadrón,Eólica,wind,wind_turbine,22.0,,41.97852,-4.25145
+17147584,relation,Parque Eólico de Adraño (As Paxareiras II-B),Adraño (As Paxareiras II-B),Eólica,wind,,22.0,,42.86122,-9.06428
+17219849,relation,Parque Eólico de Argañoso,Argañoso,Eólica,wind,,22.0,Iberdrola,42.52292,-6.28623
+20271557,relation,PFV Huerta Solar Almaraz,PFV Huerta Solar Almaraz,Solar,solar,photovoltaic,22.0,,39.82824,-5.6636
+20317315,relation,Parque Eólico Sierra de las Cabras,Sierra de las Cabras,Eólica,wind,wind_turbine,22.0,,38.49674,-1.40241
+20322871,relation,PE Boqueron,PE Boqueron,Eólica,wind,,22.0,,39.17024,-1.22826
+20370370,relation,FPFV Ninobe 3,FPFV Ninobe 3,Solar,solar,photovoltaic,22.0,Enel,39.04707,-3.31855
+1369161153,way,Fede,Fede,Solar,solar,photovoltaic,21.95,,41.52806,-0.80683
+17091543,relation,Parque Eólico CORUXEIRAS,CORUXEIRAS,Eólica,wind,,21.78,Acciona Energía,43.48831,-7.65423
+17190507,relation,Parque Eólico de Pena Luísa,Pena Luísa,Eólica,wind,,21.78,Acciona Energía,43.53718,-7.5736
+17190508,relation,Parque Eólico Pedra Chantada,Pedra Chantada,Eólica,wind,,21.78,Acciona Energía,43.53041,-7.54613
+12932002,relation,Parque Eólico Bosque Alto,Bosque Alto,Eólica,wind,,21.75,"Innogy Spain, S.A.U",41.48123,-0.92297
+17506630,relation,Parque Eólico de Sóan Ampliación,Sóan Ampliación,Eólica,wind,,21.75,Acciona Energía,43.49768,-7.54859
+13940085,relation,Parque Eólico La Rabia,La Rabia,Eólica,wind,wind_turbine,21.71,,36.68623,-6.22827
+1446510377,way,,,Almacenamiento / Híbridas,battery,,21.69,,39.94048,-2.43294
+1446510378,way,,,Almacenamiento / Híbridas,battery,,21.69,,39.93989,-2.43302
+1446510379,way,,,Almacenamiento / Híbridas,battery,,21.69,,39.94047,-2.43136
+1446510380,way,,,Almacenamiento / Híbridas,battery,,21.69,,39.93983,-2.4318
+12998997,relation,Parque Eólico Monlora IV,Monlora IV,Eólica,wind,,21.6,"Fuerzas Energeticas del Sur de Europa XVI, SL - Forestalia",42.02358,-0.88912
+19483196,relation,Planta Solar Socovos,Socovos,Solar,solar,photovoltaic,21.6,,38.31094,-1.88442
+12998683,relation,Parque Eólico Borja II,Borja II,Eólica,wind,,21.51,"Compañía Eólica Aragonesa, S.A. (CEASA)",41.87847,-1.5604
+12990078,relation,Parque Eólico Los Gigantes,Los Gigantes,Eólica,wind,,21.3,ENEL GREEN POWER ESPAÑA S.L,41.10264,-0.90105
+17509735,relation,Parque Eólico Coto Teixido,Coto Teixido,Eólica,wind,,21.3,,43.58204,-7.7939
+13089309,relation,Parque Eólico La Plata,La Plata,Eólica,wind,,21.25,Oliviento S.L.,40.00382,-3.35861
+1429953642,way,La Estanca,La Estanca,Solar,solar,photovoltaic,21.0,"Servicios Spinola I, S.L.",41.10588,-0.29559
+12921388,relation,Parque Eólico Cañacoloma,Cañacoloma,Eólica,wind,,21.0,Forestalia,41.26524,-1.03268
+12991926,relation,Parque Eólico Pedrola,Pedrola,Eólica,wind,,21.0,"Moncayo Forestal, SL",41.75205,-1.24071
+13932720,relation,Parque Eólico Loma de Alaya,Loma de Alaya,Eólica,wind,wind_turbine,21.0,,37.15412,-2.68743
+15582059,relation,Parque Eólico de Panondres,Panondres,Eólica,wind,wind_turbine,21.0,,43.44878,-6.65219
+17091542,relation,Parque Eólico Leboreiro,Leboreiro,Eólica,wind,wind_turbine,21.0,,43.4752,-7.59777
+17522807,relation,Parque Eólico Álabe-Mareiro,Álabe-Mareiro,Eólica,wind,,21.0,Acciona Energía,43.55409,-7.55044
+20326446,relation,PSFV AYORA III,PSFV AYORA III,Solar,solar,photovoltaic,21.0,Acciona Energía,39.13179,-1.22314
+20326447,relation,PSFV AYORA II,PSFV AYORA II,Solar,solar,photovoltaic,21.0,Acciona Energía,39.13675,-1.22196
+20326448,relation,PSFV AYORA I,PSFV AYORA I,Solar,solar,photovoltaic,21.0,Acciona Energía,39.1438,-1.2231
+12998213,relation,Parque Eólico Tinajeros,Tinajeros,Eólica,wind,,20.62,"Saggita Ventum, SL",41.83024,-1.3958
+1429189140,way,Rueda Sur Solar 2,Rueda Sur Solar 2,Solar,solar,photovoltaic,20.6,"Rueda Sur Solar 2, SL",41.6019,-1.24619
+17091577,relation,Parque Eólico Montouto,Montouto,Eólica,wind,wind_turbine,20.46,,43.43686,-7.57759
+17228463,relation,Parque Eólico Atalya de la Solona,Atalya de la Solona,Eólica,wind,wind_turbine,20.4,Iberdrola,38.75877,-2.05536
+17023626,relation,Erreniegako parke eolikoa,Erreniegako parke eolikoa,Eólica,wind,wind_turbine,20.3,Acciona Energía,42.73676,-1.73845
+17405774,relation,Parque Eólico Álabe-Nordés,Álabe-Nordés,Eólica,wind,wind_turbine,20.25,Acciona Energía,43.51526,-7.53024
+17387636,relation,Parque Eólico de Riobó,Riobó,Eólica,wind,,20.1,,43.59134,-7.50918
+1486888053,way,Planta Solar Navuelos,Navuelos,Solar,solar,photovoltaic,20.01,,36.34175,-5.84411
+1486888795,way,Planta Solar Basir,Basir,Solar,solar,photovoltaic,20.01,,36.34036,-5.83873
+663852078,way,,,Solar,solar,photovoltaic,20.0,,38.36414,-1.2771
+450337213,way,Salto de Compuerto,Salto de Compuerto,Hidráulica,hydro,,20.0,Iberdrola,42.824,-4.84447
+964336893,way,Parque Eólico El Peralejo,El Peralejo,Eólica,wind,wind_turbine,20.0,,40.34865,-2.60342
+989330969,way,Planta Solar La Magascona & La Magasquila,La Magascona & La Magasquila,Solar,solar,photovoltaic,20.0,,39.43821,-5.93297
+991958310,way,ENCE Mérida,ENCE Mérida,Cogeneración / Biomasa / Residuos,biomass,combustion,20.0,Magnon Green Energy,38.85437,-6.35857
+1207832587,way,Central Termosolar PS20,Central Termosolar PS20,Solar,solar,thermal,20.0,,37.4441,-6.25953
+1462440288,way,Central hidroeléctrica Canal de Navarra,Canal de Navarra,Hidráulica,hydro,,20.0,"Canal De Navarra, S.A.",42.79156,-1.3765
+1484092353,way,Planta Solar Fotovoltaica 20 MWp “EL BALDIO-2”,20 MWp “EL BALDIO-2”,Solar,solar,photovoltaic,20.0,,39.9571,-5.75528
+12848327,relation,Parque Eólico Hilada Honda,Hilada Honda,Eólica,wind,,20.0,Generación Eólica el Vedado SL,41.13654,-1.00077
+12999074,relation,Parque Eólico Valiente,Valiente,Eólica,wind,,20.0,Mediterranean Offshore Wind Energy S.L,42.03311,-0.6752
+13061907,relation,Parque Eólico La Esperanza,La Esperanza,Eólica,wind,,20.0,,41.2937,-3.21694
+13061912,relation,Parque Eólico Dos Pueblos,Dos Pueblos,Eólica,wind,,20.0,,41.28456,-2.93751
+13207416,relation,Valpardo,Valpardo,Eólica,wind,,20.0,Endesa Cogeneración y Renovables,40.63125,-4.47564
+13935887,relation,Parque Eólico Los Barrancos,Los Barrancos,Eólica,wind,wind_turbine,20.0,,37.06666,-4.96085
+13945971,relation,Parque Eólico El Bancal,El Bancal,Eólica,wind,wind_turbine,20.0,,36.13202,-5.79023
+13945972,relation,Parque Eólico Los Siglos,Los Siglos,Eólica,wind,wind_turbine,20.0,,36.13283,-5.79784
+13945973,relation,Parque Eólico La Tahuna,La Tahuna,Eólica,wind,wind_turbine,20.0,,36.13488,-5.81501
+13945974,relation,Parque Eólico Las Zorreras,Las Zorreras,Eólica,wind,wind_turbine,20.0,,36.13422,-5.80603
+13945975,relation,Parque Eólico El Pandero,El Pandero,Eólica,wind,wind_turbine,20.0,,36.14132,-5.82441
+13996367,relation,Parque eólico Quintanilla,Quintanilla,Eólica,wind,,20.0,Parques de Generación Eólica,42.58774,-3.67052
+17174468,relation,Parque Eólico do Irixo Fase 1,do Irixo Fase 1,Eólica,wind,,20.0,Irixo Eólica SA,42.50891,-8.06279
+17189631,relation,Parque Eólico Serra de Paramo,Serra de Paramo,Eólica,wind,,20.0,Virandel SL,42.80739,-7.49769
+17191608,relation,Parque Eólico Alto do Seixal (Farrapa I Fase II),Alto do Seixal (Farrapa I Fase II),Eólica,wind,,20.0,,43.36982,-7.3985
+17438851,relation,Parque Eólico Sierra de Sesnández,Sierra de Sesnández,Eólica,wind,wind_turbine,20.0,Renovalia,41.80095,-6.11431
+17507731,relation,Parque Eólico Farrapa I Fase I,Farrapa I Fase I,Eólica,wind,,20.0,,43.3797,-7.36855
+17526583,relation,Parque Eólico de Graiade,Graiade,Eólica,wind,,20.0,Eólica de Graiade SL,42.6771,-8.99128
+17531361,relation,Parque Eólico O Vieiro,O Vieiro,Eólica,wind,,20.0,Iberdrola,42.08912,-7.98909
+18079070,relation,Planta Solar Miraflores,Miraflores,Solar,solar,photovoltaic,20.0,,38.75608,-5.54741
+19935180,relation,Planta Solar Fotovoltaica Cosentino,Cosentino,Solar,solar,photovoltaic,20.0,Cosentino,37.36999,-2.23644
+20251125,relation,Parque Eólico Peña Nebina,Peña Nebina,Eólica,wind,wind_turbine,20.0,,41.77147,-6.05082
+20306663,relation,FPV Calera,FPV Calera,Solar,solar,photovoltaic,20.0,Dunas,40.00169,-4.25853
+20314997,relation,Planta Fotovoltaica El Calaverón,El Calaverón,Solar,solar,photovoltaic,20.0,Eiffage,39.32904,-2.52911
+20322730,relation,PSFV CAMPANARIO ROTONDA 2,PSFV CAMPANARIO ROTONDA 2,Solar,solar,photovoltaic,20.0,RENOVABLES ROTONDA,38.88972,-1.27692
+20384991,relation,"Planta Solar Torrepalma Energy 1,2","Torrepalma Energy 1,2",Solar,solar,photovoltaic,20.0,,37.39733,-5.85696
+20398907,relation,PSFV Las Mulas,PSFV Las Mulas,Solar,solar,photovoltaic,20.0,Energías Renovables de Ormonde 37,41.59035,-5.76822
+17056941,relation,Parque Eólico El Pical,El Pical,Eólica,wind,wind_turbine,19.99,Acciona Energía,42.90549,-4.26189
+193770100,way,Central Termosolar Gemasolar,Central Termosolar Gemasolar,Solar,solar,thermal,19.9,Torresol Energy,37.56172,-5.33169
+1369161154,way,Cartujos I,Cartujos I,Solar,solar,photovoltaic,19.9,,41.52418,-0.79808
+1065524726,way,Planta Fotovoltaica El Baldío,El Baldío,Solar,solar,photovoltaic,19.83,Solaria Energía,39.96076,-5.69703
+12934244,relation,Parque Eólico El Tablado,El Tablado,Eólica,wind,,19.8,Sistemas Energéticos del Mocayo - Grupo Enhol,41.69321,-1.83073
+13940069,relation,Parque Eólico Los Llanos,Los Llanos,Eólica,wind,wind_turbine,19.8,,36.39801,-5.28382
+17390435,relation,Parque Eólico Barbanza I,Barbanza I,Eólica,wind,,19.8,Acciona Energía,42.67204,-8.9623
+17522829,relation,Parque Eólico Cadeira,Cadeira,Eólica,wind,,19.8,,43.39413,-7.2349
+12998509,relation,Parque Eólico El Campo,El Campo,Eólica,wind,,19.79,ENEL GREEN POWER ESPAÑA S.L,41.91145,-1.49728
+18527092,relation,Aliagar 2 Fase 1,Aliagar 2 Fase 1,Solar,solar,photovoltaic,19.78,,41.79516,-0.75309
+13065827,relation,Parque Eólico Sierro,Sierro,Eólica,wind,,19.55,Iberdrola Renowables,41.29734,-3.00108
+13899885,relation,Parque Eólico Los Sillones,Los Sillones,Eólica,wind,wind_turbine,19.55,,37.12917,-4.17218
+20316430,relation,Parque Eólico Sierra de Buey,Sierra de Buey,Eólica,wind,,19.55,,38.5251,-1.23452
+12991930,relation,Parque Eólico El Aguila,El Aguila,Eólica,wind,,19.5,"Desarrollos Eólicos El Águila, S.A.",41.72983,-1.30378
+8391406,relation,Parque eólico Leitza-Beruete,Leitza-Beruete,Eólica,wind,,19.2,Acciona Energía,43.06664,-1.86534
+12848187,relation,Parque Eólico Escucha,Escucha,Eólica,wind,,19.14,"Explotaciones Eólicas Escucha, S.A.",40.77211,-0.84073
+12997533,relation,Parque Eólico Las Majas VII E,Las Majas VII E,Eólica,wind,,19.0,"Fuerzas Energéticas del Sur de Europa VI, SL - Forestalia",41.21832,-1.0234
+17526475,relation,Parque Eólico das Paxareiras II C (Virxe do Monte),das Paxareiras II C (Virxe do Monte),Eólica,wind,,19.0,,42.8695,-9.03613
+17215048,relation,Planta Solar Escalona Frascolinos,Escalona Frascolinos,Solar,solar,photovoltaic,18.99,,40.15218,-4.35672
+12999076,relation,Parque Eólico La Sotonera,La Sotonera,Eólica,wind,,18.9,"Parque Eólico La Sotonera, S.L.",42.08321,-0.71237
+17402828,relation,Parque Eólico Labrada,Labrada,Eólica,wind,wind_turbine,18.75,Acciona Energía,43.42567,-7.48313
+17406063,relation,Parque Eólico Novo,Novo,Eólica,wind,wind_turbine,18.75,Energias Ambient. de Novo,43.57895,-8.12485
+20315190,relation,PE Canalejas,PE Canalejas,Eólica,wind,wind_turbine,18.7,Iberdrola,41.2926,-3.12659
+1431022641,way,,,Hidráulica,hydro,water-storage,18.53,,38.98598,-5.5388
+371379040,way,Central de El Grado I,Central de El Grado I,Hidráulica,hydro,,18.5,E.N.H.E.R.,42.15303,0.23341
+14113818,relation,La Sía I,La Sía I,Eólica,wind,,18.48,Boreas,43.14755,-3.56326
+20322869,relation,PE Villanueva II,PE Villanueva II,Eólica,wind,,18.4,Elecnor,39.16699,-1.17999
+18523354,relation,Planta Fotovoltaica Valdompere 4,Valdompere 4,Solar,solar,photovoltaic,18.31,,41.42395,-0.61484
+12999230,relation,Parque Eólico Sos del Rey Católico,Sos del Rey Católico,Eólica,wind,,18.04,"SIERRA DE SELVA, S.L.",42.48485,-1.25466
+546458772,way,,,Solar,solar,photovoltaic,18.0,,38.72108,-7.1358
+170942332,way,Central Térmica El Palmar,El Palmar,Otros,oil,combustion,18.0,,28.08761,-17.11504
+1583720133,way,PFV Pepino 1,PFV Pepino 1,Solar,solar,photovoltaic,18.0,,39.9772,-4.86711
+12921387,relation,Parque Eólico Sierra de Luna,Sierra de Luna,Eólica,wind,,18.0,Forestalia,41.24953,-1.0426
+12922567,relation,Parque Eólico El Saso,El Saso,Eólica,wind,,18.0,Forestalia,41.25236,-0.9844
+12931999,relation,Parque Eólico Acampo de Armijo,Acampo de Armijo,Eólica,wind,,18.0,"Innogy Spain, S.A.U",41.517,-0.90416
+12932831,relation,Parque Eólico Acampo de Arias,Acampo de Arias,Eólica,wind,,18.0,Acampo Arias,41.5477,-0.78478
+12934231,relation,Parque Eólico Ágreda,Ágreda,Eólica,wind,,18.0,Acciona Energía,41.86543,-1.96254
+12934277,relation,Parque Eólico El Toranzo,El Toranzo,Eólica,wind,,18.0,Hidromedia,41.72054,-1.92401
+12990077,relation,Parque Eólico Cañaseca,Cañaseca,Eólica,wind,,18.0,ARANORT DESARROLLOS SL,41.11324,-0.89603
+13062279,relation,Parque Eólico Maranchón I,Maranchón I,Eólica,wind,,18.0,,41.05753,-2.19676
+13899180,relation,Parque Eólico Padul,Padul,Eólica,wind,wind_turbine,18.0,,37.01259,-3.68086
+13935876,relation,Parque Eólico La Cámara,La Cámara,Eólica,wind,wind_turbine,18.0,,36.93397,-4.87221
+13935880,relation,Parque Eólico Gomera,Gomera,Eólica,wind,wind_turbine,18.0,,37.12289,-5.13771
+13940066,relation,Parque Eólico Mostaza,Mostaza,Eólica,wind,wind_turbine,18.0,,36.32822,-5.94156
+13996364,relation,Parque eólico el Negredo,el Negredo,Eólica,wind,,18.0,Eolia,42.58566,-3.73227
+13996365,relation,Parque eólico Rabinaldo,Rabinaldo,Eólica,wind,,18.0,,42.59093,-3.70562
+14114214,relation,La Cotera,La Cotera,Eólica,wind,,18.0,Iberdrola Renewables,43.08198,-3.8402
+14122634,relation,Parque Eólico Páramo de Vega,Páramo de Vega,Eólica,wind,,18.0,Iberdrola Renewables,42.51587,-3.79029
+14209930,relation,Parque Eólico Pedregales,Pedregales,Eólica,wind,,18.0,EDP,41.11647,-1.00202
+15853020,relation,Parque Eólico Serra da Panda (A Coriscada II),Serra da Panda (A Coriscada II),Eólica,wind,,18.0,,43.63936,-7.75831
+17128850,relation,Parque Eólico Valdelín,Valdelín,Eólica,wind,wind_turbine,18.0,Fenosa,42.66149,-6.28026
+17174375,relation,Parque Eólico do Farelo Modificado,do Farelo Modificado,Eólica,wind,,18.0,,42.74022,-7.94333
+17190478,relation,Parque Eólico do Cadramón,do Cadramón,Eólica,wind,,18.0,Acciona Energía,43.4641,-7.53811
+17354870,relation,Parque Eólico do Careón,do Careón,Eólica,wind,,18.0,,42.92343,-7.92368
+17443901,relation,Parque Eólico Valdelugo,Valdelugo,Eólica,wind,wind_turbine,18.0,,42.31816,-3.89473
+18700944,relation,Parque Eólico Las Fuentes,Las Fuentes,Eólica,wind,,18.0,Nadara,42.28376,-3.59735
+18867745,relation,Parque Eólico Santa Cruz I,Santa Cruz I,Eólica,wind,,18.0,,41.82635,-0.00162
+14205384,relation,Parque eólico Llanos de San Martín,Llanos de San Martín,Eólica,wind,,17.85,Eólica la Brújula,42.45541,-3.40907
+14710789,relation,Parque Eólico Villamiel,Villamiel,Eólica,wind,,17.85,,42.18422,-3.43533
+20824916,relation,PE Belmonte 1 + 2,PE Belmonte 1 + 2,Eólica,wind,,17.85,,43.30132,-6.27283
+12950863,relation,Parque Eólico Serralta,Serralta,Eólica,wind,,17.82,Eólica Cabanillas S.L.U.,42.07632,-1.53222
+1288871888,way,,,Solar,solar,photovoltaic,17.7,,40.63833,-4.63509
+37867159,way,CH Sallent-Escarra,Sallent-Escarra,Hidráulica,hydro,run-of-the-river,17.6,Acciona Energía,42.77091,-0.33376
+101205451,way,Central Hidroeléctrica de San Sebastián,San Sebastián,Hidráulica,hydro,,17.6,Enel Green Power España,42.12613,-6.98509
+17407006,relation,Parque Eólico de Lucillo,Lucillo,Eólica,wind,,17.6,IDER,42.42667,-6.31285
+223537884,way,Picazo,Picazo,Hidráulica,hydro,,17.58,Iberdrola,39.48331,-2.07033
+17507705,relation,Parque Eólico Experimental Sotavento,Experimental Sotavento,Eólica,wind,,17.56,Sotavento Galicia,43.35262,-7.88482
+13825769,relation,Parque Eólico Las Cabezas,Las Cabezas,Eólica,wind,wind_turbine,17.4,,37.60267,-7.32006
+12934425,relation,Parque Eólico El Pulpal,El Pulpal,Eólica,wind,,17.25,Acciona Energía,41.76698,-2.0331
+17190489,relation,Parque Eólico da Pena Grande,da Pena Grande,Eólica,wind,,17.19,Acciona Energía,43.51193,-7.57792
+13207418,relation,Navazuelo,Navazuelo,Eólica,wind,,17.16,Parque Eólico Montes de las Navas,40.63174,-4.43584
+14113817,relation,La Sía II,La Sía II,Eólica,wind,,17.16,Boreas,43.15341,-3.58243
+12998350,relation,Parque Eólico La Nava,La Nava,Eólica,wind,,17.15,"8 Metros por Segundo, SL.",41.84763,-1.34595
+155348500,way,Planta Solar Fotovoltaica Cordobilla 2,Cordobilla 2,Solar,solar,photovoltaic,17.0,,37.36933,-4.75744
+13899186,relation,Parque Eólico Las Lomas,Las Lomas,Eólica,wind,wind_turbine,17.0,,36.90723,-3.51382
+17352895,relation,Parque Eólico dos Codesás Fase I,dos Codesás Fase I,Eólica,wind,,17.0,Naturgy,42.98349,-8.02056
+1005843333,way,Central Hidroeléctrica Marmolejo,Marmolejo,Hidráulica,hydro,water-storage,16.96,,38.05863,-4.18689
+14488908,relation,Parque Eólico do Vilán,do Vilán,Eólica,wind,,16.9,Eufer,43.14936,-9.19167
+17526221,relation,Parque Eólico da Silvarredonda,da Silvarredonda,Eólica,wind,,16.9,Eufer,43.18655,-8.84401
+13932722,relation,Parque Eólico Los Jarales,Los Jarales,Eólica,wind,wind_turbine,16.8,,37.17892,-2.77991
+18698123,relation,Parque eólico La Huesa,La Huesa,Eólica,wind,,16.8,,42.36644,-3.91711
+1160478995,way,CH Sástago II,Sástago II,Hidráulica,hydro,,16.5,,41.31685,-0.36452
+12990258,relation,Parque Eólico La Plana II,La Plana II,Eólica,wind,,16.5,"Sistemas Energéticos Cabezo Negro, S.A.",41.53713,-1.10506
+15850919,relation,Parque eólico Gavilanes Ampliación,Gavilanes Ampliación,Eólica,wind,,16.5,Energías Renovables de la region de Murcia,38.60202,-1.28584
+17524021,relation,Parque Eólico do Castelo,do Castelo,Eólica,wind,,16.5,,43.09253,-8.69721
+17526140,relation,Parque Eólico Repotenciación Malpica,Repotenciación Malpica,Eólica,wind,,16.5,Parque Eólico Malpica (PEMALSA),43.30457,-8.89222
+20367055,relation,SE Banalaz II,SE Banalaz II,Eólica,wind,,16.5,Acciona Energía,38.96873,-0.85569
+1452003560,way,Central de Cogeneración Becosa Fuente de Piedra,Central de Cogeneración Becosa Fuente de Piedra,Gas / Ciclo Combinado,gas,combustion,16.43,,37.16403,-4.70851
+1239373225,way,Central Hidráuical El Berbel,Central Hidráuical El Berbel,Hidráulica,hydro,,16.35,Corporación Acciona Hidráulica S.L.,42.02505,-1.55725
+20322809,relation,PE El Moralejo I + II,PE El Moralejo I + II,Eólica,wind,,16.25,,39.03313,-1.27998
+1209886031,way,Planta Solar FV3 Calera y Chozas I,FV3 Calera y Chozas I,Solar,solar,photovoltaic,16.21,Solaria,40.01353,-4.8049
+13062848,relation,Parque Eólico Loma Gorda,Loma Gorda,Eólica,wind,,16.2,,41.0096,-1.88882
+12932858,relation,Parque Eólico Muel,Muel,Eólica,wind,,16.2,"Innogy Spain, S.A.U",41.51293,-1.13128
+12998685,relation,Parque Eólico Borja I,Borja I,Eólica,wind,,16.2,"Compañía Eólica Aragonesa, S.A. (CEASA)",41.88683,-1.57158
+13943130,relation,Parque Eólico Pedregoso D,Pedregoso D,Eólica,wind,wind_turbine,16.2,,36.16479,-5.64795
+13943131,relation,Parque Eólico Pedregoso B,Pedregoso B,Eólica,wind,wind_turbine,16.2,,36.16656,-5.66102
+13943132,relation,Parque Eólico Pedregoso A,Pedregoso A,Eólica,wind,wind_turbine,16.2,,36.16968,-5.67006
+14114210,relation,El Coterejón I,El Coterejón I,Eólica,wind,,16.2,Energaas Renovables del Bierzo,42.95039,-3.677
+12848185,relation,Parque Eólico La Torrecilla,La Torrecilla,Eólica,wind,,16.15,Iberdrola Renovables de Aragón S.A.,40.79138,-0.97909
+13207417,relation,Valdihuelo,Valdihuelo,Eólica,wind,,16.15,Endesa Cogeneración y Renovables,40.63129,-4.50948
+13899886,relation,Parque Eólico Cueva Dorada,Cueva Dorada,Eólica,wind,wind_turbine,16.15,,37.10421,-4.16556
+14113858,relation,Cañoneras II,Cañoneras II,Eólica,wind,,16.15,Eolica 2000,43.14513,-3.5182
+14114081,relation,Cañoneras,Cañoneras,Eólica,wind,,16.15,Eolica 2000,43.14621,-3.47726
+14710790,relation,Parque Eólico Villoruebo,Villoruebo,Eólica,wind,,16.15,,42.19566,-3.465
+13645670,relation,Parque Eólica Las Herrerías,Parque Eólica Las Herrerías,Eólica,wind,,16.12,,41.75504,-1.34457
+384178462,way,Tractaments de Juneda S.A,Tractaments de Juneda S.A,Cogeneración / Biomasa / Residuos,waste,combustion,16.0,,41.54442,0.86727
+735255511,way,Central Hidroelectrica de Barruera,Barruera,Hidráulica,hydro,water-storage,16.0,Endesa,42.50681,0.81132
+1040795117,way,Central de Biomasa La Loma,Central de Biomasa La Loma,Cogeneración / Biomasa / Residuos,biomass,combustion,16.0,,38.19932,-2.98847
+13899182,relation,Parque Eólico Valcaire,Valcaire,Eólica,wind,wind_turbine,16.0,,36.99006,-3.68697
+13943149,relation,Parque Eólico Loma de Lázaro,Loma de Lázaro,Eólica,wind,wind_turbine,16.0,,36.40289,-5.77514
+13945970,relation,Parque Eólico El Ruedo,El Ruedo,Eólica,wind,wind_turbine,16.0,,36.20267,-5.77274
+13945976,relation,Parque Eólico La Torre I,La Torre I,Eólica,wind,wind_turbine,16.0,,36.14698,-5.81444
+17387437,relation,Parque Eólico San Xoán,San Xoán,Eólica,wind,wind_turbine,16.0,Acciona Energía,43.49753,-7.76901
+17414110,relation,Parque Eólico Bustelo I,Bustelo I,Eólica,wind,wind_turbine,16.0,Acciona Energía,43.49042,-7.72843
+17526682,relation,Parque Eólico da Serra do Burgo,da Serra do Burgo,Eólica,wind,,16.0,,42.32743,-7.40196
+19604341,relation,Parque Eólico El Oliado,El Oliado,Eólica,wind,,16.0,"M. Torres Desarrollos Energéticos, S. L.",42.44405,-2.11694
+20039424,relation,Parque Eólico Santos de la Piedra,Santos de la Piedra,Eólica,wind,,16.0,CYOPSA- El Molino Energía Eólica SA,40.56155,-1.51811
+18497086,relation,,,Eólica,wind,,15.5,,42.00744,-0.82142
+396711855,way,Central de Pont de Suert,Central de Pont de Suert,Hidráulica,hydro,,15.5,Endesa,42.40283,0.73877
+1202757901,way,Central Hidroeléctrica Cordobilla,Cordobilla,Hidráulica,hydro,water-storage,15.3,,37.34956,-4.72207
+13404243,relation,Parque Solar Lucainena de las Torres,Lucainena de las Torres,Solar,solar,photovoltaic,15.3,Grupo INTERFAM,37.01407,-2.17827
+13935879,relation,Parque Eólico Sierra de Aguas,Sierra de Aguas,Eólica,wind,wind_turbine,15.3,,36.85541,-4.7791
+119053483,way,Central Hidroeléctrica de Trespaderne,Trespaderne,Hidráulica,hydro,water-storage,15.2,Iberdrola,42.79554,-3.39614
+1005843436,way,Central Hidroeléctrica Gualdamena,Gualdamena,Hidráulica,hydro,water-storage,15.2,,38.36311,-2.91481
+1109998296,way,Central Hidroeléctrica de Jaca,Jaca,Hidráulica,hydro,run-of-the-river,15.2,Endesa,42.58504,-0.5505
+12950864,relation,Parque Eólico San Gregorio,San Gregorio,Eólica,wind,,15.18,,42.07012,-1.54869
+13926586,relation,Parque Eólico Sierra del Trigo,Sierra del Trigo,Eólica,wind,wind_turbine,15.18,,37.5224,-3.73814
+14114212,relation,El Canto,El Canto,Eólica,wind,,15.18,Acciona Energía,42.92095,-3.63556
+1471498028,way,,,Solar,solar,photovoltaic,15.0,,41.60832,-2.5042
+148971841,way,PSF Mahora,PSF Mahora,Solar,solar,photovoltaic,15.0,,39.21124,-1.75995
+224031493,way,Central Hidroeléctrica de Bolarque,Bolarque,Hidráulica,hydro,water-storage,15.0,,40.36177,-2.81976
+295134567,way,Central de Vallat,Central de Vallat,Hidráulica,hydro,,15.0,,40.02943,-0.33104
+425918426,way,Central Hidroelèctrica de Molinos,Central Hidroelèctrica de Molinos,Hidráulica,hydro,,15.0,,42.40509,0.97427
+455094350,way,Miajadas Biomass Plant,Miajadas Biomass Plant,Cogeneración / Biomasa / Residuos,biomass,combustion,15.0,Acciona Energía,39.11983,-5.94585
+509327857,way,CH Jabarrella,Jabarrella,Hidráulica,hydro,water-storage,15.0,Acciona Energía,42.41953,-0.46076
+772677421,way,Planta de purines Barranco Hondo,Planta de purines Barranco Hondo,Cogeneración / Biomasa / Residuos,biogas,,15.0,,37.72542,-1.69655
+778049914,way,Planta de purines Hinojar,Planta de purines Hinojar,Cogeneración / Biomasa / Residuos,biogas,,15.0,,37.67367,-1.52162
+957265592,way,Sa Caseta,Sa Caseta,Solar,solar,photovoltaic,15.0,Enel Green Power España,39.41903,2.79635
+1040520918,way,Central Hidroeléctrica Jándula,Jándula,Hidráulica,hydro,run-of-the-river,15.0,,38.22458,-3.97425
+1155822912,way,Fudepor S.L.,Fudepor S.L.,Cogeneración / Biomasa / Residuos,biomass,,15.0,,37.85231,-1.38519
+1573414008,way,CSF FUENTE ÁLAMO V Y VI 15MWp,CSF FUENTE ÁLAMO V Y VI 15MWp,Solar,solar,photovoltaic,15.0,"MESOLA DIRECTORSHIP, S.L.",37.69247,-1.18651
+1573415086,way,BESS,BESS,Almacenamiento / Híbridas,battery,,15.0,,37.69304,-1.18846
+10983831,relation,Parque Eólico El Pilar,El Pilar,Eólica,wind,,15.0,"Corporación Eólica de Zaragoza, S.L.",41.63237,-1.14994
+12979610,relation,Parque Eólico Folch II,Folch II,Eólica,wind,,15.0,Acciona Energía,40.47972,-0.19423
+12991782,relation,Parque Eólico La Plana III,La Plana III,Eólica,wind,,15.0,"Sistemas Energéticos La Muela, S.A.",41.53632,-1.08093
+12991929,relation,Parque Eólico Dehesa del Coscojar,Dehesa del Coscojar,Eólica,wind,,15.0,"Desarrollos Eólicos del Ebro, S.A.",41.71025,-1.26428
+12998351,relation,Parque Eólico Los Cierzos,Los Cierzos,Eólica,wind,,15.0,"Energías Eólicas y Ecológicas 53, S.L.",41.85419,-1.34576
+12998352,relation,Parque Eólico La Muga,La Muga,Eólica,wind,,15.0,Desarrollo Eólico La Muga SL,41.87212,-1.36084
+17091524,relation,Parque Eólico A Capelada II,A Capelada II,Eólica,wind,,15.0,,43.71734,-7.93651
+17531943,relation,Parque Eólico Montes da Albela,Montes da Albela,Eólica,wind,,15.0,,42.79693,-7.25601
+18515312,relation,Parque Eólico San Roque,San Roque,Eólica,wind,,15.0,,42.11708,-0.85687
+18868023,relation,Parque Eólico Santa Cruz Fase II,Santa Cruz Fase II,Eólica,wind,,15.0,,41.83149,-0.07082
+18868026,relation,Parque Eólico San Isidro II,San Isidro II,Eólica,wind,,15.0,,41.89955,0.01619
+20317009,relation,PE Sierra de la Silla,PE Sierra de la Silla,Eólica,wind,,15.0,Iberdrola,38.8067,-0.94824
+176563095,way,Central Hidroelèctrica de la Torrassa,Central Hidroelèctrica de la Torrassa,Hidráulica,hydro,water-storage,14.99,Endesa,42.57048,1.14083
+12991834,relation,Parque Eólico El Sotillo,El Sotillo,Eólica,wind,,14.98,Sociedad Eólica y Ecológica Aragonesa 53 SL - Villar Mir Energía,41.65125,-1.34096
+961896034,way,Parc Solar de Biniatria Nou,Parc Solar de Biniatria Nou,Solar,solar,photovoltaic,14.96,Endesa,39.80911,3.08226
+12934308,relation,Parque Eólico Sierra del Madero Fase I,Sierra del Madero Fase I,Eólica,wind,,14.85,PES Madero,41.75308,-2.00125
+821887963,way,Central Hidráulica de Argoné,Central Hidráulica de Argoné,Hidráulica,hydro,water-storage,14.8,,42.4299,0.38192
+13945966,relation,Parque Eólico Zarzuela II,Zarzuela II,Eólica,wind,wind_turbine,14.8,,36.16208,-5.81007
+20243890,relation,PARQUE EÓLICO PÁRAMO DE LA MESUCA,PÁRAMO DE LA MESUCA,Eólica,wind,wind_turbine,14.8,,41.93034,-4.41989
+136215265,way,Central Hidroeléctrica de Cirat,Cirat,Hidráulica,hydro,water-storage,14.72,Iberdrola,40.05833,-0.44929
+1246124733,way,Serra Voltorera,Serra Voltorera,Eólica,wind,wind_turbine,14.72,,41.40142,1.3038
+176563097,way,Central Hidroelèctrica de Sant Maurici,Central Hidroelèctrica de Sant Maurici,Hidráulica,hydro,water-storage,14.64,Endesa,42.57933,1.08353
+197801275,way,Central hidroelèctrica de Talarn,Central hidroelèctrica de Talarn,Hidráulica,hydro,,14.61,,42.17418,0.90774
+1491559661,way,Peña Blanca I,Peña Blanca I,Eólica,wind,wind_turbine,14.52,Acciona Energía,42.53974,-1.61958
+1338927307,way,PSF Arcicóllar,PSF Arcicóllar,Solar,solar,photovoltaic,14.5,Solar clean energy,40.06724,-4.12813
+12997767,relation,Parque Eólico Las Majas VI D,Las Majas VI D,Eólica,wind,,14.5,"Desarrollo Eólico Las Majas XIX, SL - Forestalia",41.26381,-0.88992
+13061908,relation,Parque Eólico Cantalojas y Ampliación,Cantalojas y Ampliación,Eólica,wind,,14.45,Pecamsa,41.30288,-3.1966
+13934170,relation,Parque Eólico El Granado,El Granado,Eólica,wind,wind_turbine,14.45,,37.53661,-7.44688
+14205375,relation,Parque eólico Veleta,Veleta,Eólica,wind,,14.45,Eólica la Brújula,42.43556,-3.4777
+13931001,relation,Matabuey,Matabuey,Eólica,wind,wind_turbine,14.4,RWE,40.87214,-5.43683
+13943147,relation,Parque Eólico Rancho Viejo,Rancho Viejo,Eólica,wind,wind_turbine,14.4,,36.47283,-5.89141
+17439136,relation,Parque Eólico Cerro Becerril,Cerro Becerril,Eólica,wind,,14.4,IDER,42.43748,-6.45126
+12848231,relation,Parque Eólico Sierra Pelarda,Sierra Pelarda,Eólica,wind,,14.39,Enel Green Power España S.L,40.98237,-1.08073
+18522595,relation,Planta Fotovoltaica San Miguel C,San Miguel C,Solar,solar,photovoltaic,14.32,,41.41445,-0.60027
+844074076,way,CH Laspuña,Laspuña,Hidráulica,hydro,water-storage,14.3,,42.50528,0.14913
+17405712,relation,Parque Eólico de Leste,Leste,Eólica,wind,,14.25,Acciona Energía,43.52849,-7.50755
+671937065,way,CH El Pueyo,El Pueyo,Hidráulica,hydro,water-storage,14.0,,42.72906,-0.30596
+1491278021,way,Central Hidroeléctrica del Salto de Touro,Salto de Touro,Hidráulica,hydro,water-storage,14.0,,42.82849,-8.24141
+12997892,relation,Parque Eólico Virgen de la Peña de Alfajarín,Virgen de la Peña de Alfajarín,Eólica,wind,,14.0,"Iberia Aprovechamientos Eólicos, S.A.",41.69944,-0.66688
+13062005,relation,Parque Eólico El Chaparro,El Chaparro,Eólica,wind,,14.0,,41.01229,-2.50795
+13062850,relation,Parque Eólico Picazo,Picazo,Eólica,wind,,14.0,,41.07419,-1.85181
+13929760,relation,Parque Eólico Santa María de Nieva I,Santa María de Nieva I,Eólica,wind,wind_turbine,14.0,,37.56038,-2.02152
+13935882,relation,Parque Eólico Cantalejos,Cantalejos,Eólica,wind,wind_turbine,14.0,,37.16388,-5.08362
+17147507,relation,Parque Eólico Pedregal-O Tremuzo II,Pedregal-O Tremuzo II,Eólica,wind,,14.0,Iberdrola,42.84412,-9.00314
+19608258,relation,San Valentín I,San Valentín I,Solar,solar,photovoltaic,14.0,"Bolaso Solar, S.L.",42.06348,-1.18362
+1460472528,way,Hilada Honda Hibridación,Hilada Honda Hibridación,Solar,solar,photovoltaic,13.86,"Generación Eólica El Vedado, SL",41.177,-0.92018
+12934309,relation,Parque Eólico Sierra del Madero Fase II,Sierra del Madero Fase II,Eólica,wind,,13.86,PES Madero,41.74451,-1.97686
+12997744,relation,Parque Eólico Sierra de Oriche,Sierra de Oriche,Eólica,wind,,13.86,Enel Green Power España,40.98287,-1.01359
+13945965,relation,Parque Eólico Hinojal I,Hinojal I,Eólica,wind,wind_turbine,13.8,,36.17079,-5.80442
+9325872,relation,Montejo de Bricia,Montejo de Bricia,Eólica,wind,,13.6,Naturgy,42.95686,-3.87551
+12907257,relation,Parque Eólico La Cabrera II,La Cabrera II,Eólica,wind,,13.6,Aciloe,39.45064,-0.82965
+13940070,relation,Parque Eólico Ampliación Los Llanos,Ampliación Los Llanos,Eólica,wind,wind_turbine,13.6,,36.38233,-5.29123
+13945956,relation,Parque Eólico Cortijo de Iruelas,Cortijo de Iruelas,Eólica,wind,wind_turbine,13.6,,36.16082,-5.73979
+17531391,relation,Parque Eólico da Meda Ampliación,da Meda Ampliación,Eólica,wind,,13.6,,42.36036,-7.61517
+965977604,way,Parque Eólico La Ciesma de Grisel,La Ciesma de Grisel,Eólica,wind,,13.5,"Innogy Spain, S.A.U",41.85937,-1.72811
+12934747,relation,Parque Eólico Sierra del Cortado,Sierra del Cortado,Eólica,wind,,13.5,PES Madero,41.7507,-2.19662
+12998714,relation,Parque Eólico Ciesma de Grisel,Ciesma de Grisel,Eólica,wind,,13.5,"Innogy Spain, S.A.U",41.85937,-1.72745
+15833211,relation,Parque eólico Valdesantos,Valdesantos,Eólica,wind,,13.5,Iberdrola,42.2969,-3.88158
+17507691,relation,Parque Eólico Cordal de Montouto,Cordal de Montouto,Eólica,wind,wind_turbine,13.5,,43.22392,-7.94877
+19603574,relation,Parque Eólico Ampliación Colladetes,Ampliación Colladetes,Eólica,wind,,13.37,"Enervent, S.A.",40.90246,0.68245
+300630045,way,Estació receptora de la Pobla de Segur,Estació receptora de la Pobla de Segur,Hidráulica,hydro,water-storage,13.24,Hidrodata,42.25291,0.97519
+188509399,way,Centrau idraulica de Sant Joan de Toran,Centrau idraulica de Sant Joan de Toran,Hidráulica,hydro,water-storage,13.2,,42.8325,0.74307
+1049460654,way,Central Hidroeléctrica de Pedro Marín,Pedro Marín,Hidráulica,hydro,run-of-the-river,13.2,Endesa,37.90948,-3.41245
+1366549102,way,Esquedas,Esquedas,Solar,solar,photovoltaic,13.2,,42.21257,-0.56167
+10983817,relation,Parque Eólico La Muela II,La Muela II,Eólica,wind,,13.2,"Eólica Valle del Ebro, S.A.",41.60037,-1.15499
+12998682,relation,Parque Eólico Boquerón II,Boquerón II,Eólica,wind,,13.2,"Compañía Eólica Aragonesa, S.A. (CEASA)",41.85265,-1.62974
+13061911,relation,Parque Eólico Hijes,Hijes,Eólica,wind,,13.2,,41.27997,-3.04244
+13898981,relation,Parque Eólico de Enix,Enix,Eólica,wind,wind_turbine,13.2,Iberdrola,36.90698,-2.62757
+15879810,relation,Parque Eólico Morrablancar,Morrablancar,Eólica,wind,,13.2,,38.97431,-1.58416
+12094942666,node,Central de Cogeneración Bioenergética Egabrense - Cabra,Central de Cogeneración Bioenergética Egabrense - Cabra,Cogeneración / Biomasa / Residuos,biomass,combustion,13.0,Bioenergética Egabrense,37.47033,-4.49315
+1481123482,way,PFV Honoria de Cerrato,PFV Honoria de Cerrato,Solar,solar,photovoltaic,13.0,,41.92462,-4.41141
+17510008,relation,Parque Eólico Silán,Silán,Eólica,wind,,13.0,Acciona Energía,43.50998,-7.56381
+20226673,relation,Parque Eólico San Blas I,San Blas I,Eólica,wind,,13.0,Naturgy,41.81685,-5.01936
+20238121,relation,Parque Eólico San Blas II,San Blas II,Eólica,wind,,13.0,,41.83719,-5.02021
+10749020,relation,Central Hidroeléctrica de Almadenes,Almadenes,Hidráulica,hydro,,12.86,Iberdrola,38.23674,-1.55911
+403707151,way,Central Hidroeléctrica Duque,Duque,Hidráulica,hydro,run-of-the-river,12.8,,36.91285,-3.36889
+783613912,way,Central Hidroeléctrica de Pampaneira,Pampaneira,Hidráulica,hydro,run-of-the-river,12.8,,36.94243,-3.36346
+1002399357,way,Central Hidroeléctrica Nuevo Chorro,Nuevo Chorro,Hidráulica,hydro,run-of-the-river,12.8,,36.9148,-4.77113
+1240092673,way,Central Hidroeléctrica Cala,Cala,Hidráulica,hydro,run-of-the-river,12.8,,37.66831,-6.13352
+13945968,relation,Parque Eólico Río Almodóvar,Río Almodóvar,Eólica,wind,wind_turbine,12.8,,36.19638,-5.78268
+17402946,relation,Parque Eólico Montemaior Sur,Montemaior Sur,Eólica,wind,wind_turbine,12.75,Acciona Energía,43.43852,-7.50713
+17439093,relation,Parque Eólico Labradas I Ampliación,Labradas I Ampliación,Eólica,wind,,12.75,Iberdrola,42.11532,-5.93384
+17526683,relation,Parque Eólico da Pena da Cruz (E Ampliación),da Pena da Cruz (E Ampliación),Eólica,wind,,12.75,,42.30549,-7.43197
+719907617,way,Central Térmica de Formentera,Formentera,Otros,diesel,combustion,12.72,Gesa-Endesa,38.69193,1.46382
+135087448,way,Central Diesel Llanos Blancos,Central Diesel Llanos Blancos,Otros,diesel,combustion,12.7,Endesa,27.77787,-17.90781
+13932723,relation,Parque Eólico Las Lomillas,Las Lomillas,Eólica,wind,wind_turbine,12.6,,37.18234,-2.78969
+17531328,relation,Parque Eólico Monte Peon,Monte Peon,Eólica,wind,,12.6,,42.40314,-8.4134
+13061910,relation,Parque Eólico Somolinos,Somolinos,Eólica,wind,,12.54,,41.28212,-3.08435
+17678366,relation,Parque Eólico Aizkibel,Aizkibel,Eólica,wind,wind_turbine,12.54,Acciona Energía,42.71951,-1.69356
+1002152757,way,Central Hidroeléctrica de El Corchado,El Corchado,Hidráulica,hydro,run-of-the-river,12.5,,36.4956,-5.40536
+1351590924,way,PFV El Palomar,PFV El Palomar,Solar,solar,photovoltaic,12.5,,41.61781,-0.98828
+1369162029,way,La Peñaza 3,La Peñaza 3,Solar,solar,photovoltaic,12.5,,41.67173,-1.13487
+1426782482,way,El Zorongo,El Zorongo,Solar,solar,photovoltaic,12.5,,41.77691,-0.87833
+13084789,relation,Parc Eòlic Sant Antoni I,Parc Eòlic Sant Antoni I,Eólica,wind,,12.5,,41.38786,0.61439
+197868457,way,Central de Llesp,Central de Llesp,Hidráulica,hydro,water-storage,12.4,,42.45682,0.76147
+18813447,relation,El Sotón,El Sotón,Solar,solar,photovoltaic,12.4,,42.19407,-0.59082
+143868552,way,Central Fotovoltaica Guadarranque I,Central Fotovoltaica Guadarranque I,Solar,solar,photovoltaic,12.3,,36.19325,-5.41936
+17459433,relation,Planta Solar Fotovoltaica San Serván 2021,San Serván 2021,Solar,solar,photovoltaic,12.1,ALTER ENERSUN MÉRIDA DOS S.L.U,38.75041,-6.50668
+76219898,way,Parque Solar Villafranca - Corraliza de Barreno,Villafranca - Corraliza de Barreno,Solar,solar,photovoltaic,12.0,Parques Solares De Navarra,42.26938,-1.68837
+112186214,way,Parc Solar Ramon Escriche,Parc Solar Ramon Escriche,Solar,solar,photovoltaic,12.0,,41.23958,0.53416
+929373197,way,Central Hidroelèctrica de Balaguer,Central Hidroelèctrica de Balaguer,Hidráulica,hydro,,12.0,,41.75281,0.79368
+1119922948,way,Central Hidroelèctrica de Térmens,Central Hidroelèctrica de Térmens,Hidráulica,hydro,water-storage,12.0,,41.70018,0.73591
+1369161185,way,Centrovía III,Centrovía III,Solar,solar,photovoltaic,12.0,,41.62003,-1.05427
+1369161187,way,Centrovía I,Centrovía I,Solar,solar,photovoltaic,12.0,,41.62314,-1.06832
+1525305561,way,Turbina B,Turbina B,Otros,blast furnace gas,gas turbine,12.0,ArcelorMittal,43.52413,-5.73639
+1525305564,way,Turbina A,Turbina A,Otros,blast furnace gas,gas turbine,12.0,ArcelorMittal,43.52522,-5.73494
+9302749,relation,Parque Eólico Zorraquín,Zorraquín,Eólica,wind,,12.0,Acciona Energía,41.74048,-2.6138
+13062282,relation,Parque Eólico Maranchón Sur,Maranchón Sur,Eólica,wind,,12.0,,41.02947,-2.19783
+13899185,relation,Parque Eólico Lecrín,Lecrín,Eólica,wind,wind_turbine,12.0,Parque Eolico Lecrin,36.95964,-3.56214
+13943129,relation,Parque Eólico Puerto Facinas,Puerto Facinas,Eólica,wind,wind_turbine,12.0,,36.12806,-5.72034
+13945957,relation,Parque Eólico Loma de Almendarache,Loma de Almendarache,Eólica,wind,wind_turbine,12.0,,36.13995,-5.72525
+13945963,relation,Parque Eólico La Risa,La Risa,Eólica,wind,wind_turbine,12.0,,36.15572,-5.79913
+13945969,relation,Parque Eólico La Manga,La Manga,Eólica,wind,wind_turbine,12.0,,36.19155,-5.77886
+17170805,relation,Parque Eólico Cinseiro,Cinseiro,Eólica,wind,,12.0,,42.01171,-6.80803
+17531587,relation,Parque Eólico de Paradela,Paradela,Eólica,wind,,12.0,Enel,42.73358,-7.56502
+18700862,relation,Parque Eólico Delmoro,Delmoro,Eólica,wind,,12.0,EDP renovables,42.27591,-3.66544
+18868022,relation,Parque Eólico Santa Cruz Ampliación,Santa Cruz Ampliación,Eólica,wind,,12.0,,41.82014,-0.07087
+19604212,relation,Parque Eólico Linte Fase II,Linte Fase II,Eólica,wind,,12.0,Parque Eólico Navarra S.L.U.,42.52843,-1.9232
+20367077,relation,SE Abuela Santa Ana Modificación,SE Abuela Santa Ana Modificación,Eólica,wind,wind_turbine,12.0,Al Andalus Wind Power,39.06542,-1.50134
+447729964,way,Central Hidroeléctrica de Ízbor,Ízbor,Hidráulica,hydro,water-storage,11.98,Endesa,36.84061,-3.51749
+12991833,relation,Parque Eólico Tablares,Tablares,Eólica,wind,,11.93,Sociedad Eólica y Ecológica Aragonesa 53 SL - Villar Mir Energía,41.6571,-1.3554
+12991797,relation,Parque Eólico Almaren,Almaren,Eólica,wind,,11.9,"Explotaciones Eólicas Sierra de la Virgen, S.A. - ENEL",41.45239,-1.61583
+1583964234,way,Planta FV Páramo Bajo,Planta FV Páramo Bajo,Solar,solar,photovoltaic,11.9,Comunidad Riego Páramo Bajo León Zamora,42.32032,-5.59996
+242790357,way,CH Albentosa,Albentosa,Hidráulica,hydro,,11.84,,40.12867,-0.68352
+1457084756,way,Parque Solar Fotovoltaico Olivares,Olivares,Solar,solar,photovoltaic,11.8,Matrix Renewables,37.81922,-3.80186
+19604560,relation,Parque Eólico La Senda,La Senda,Eólica,wind,,11.8,"Desarrollos Renovables del Norte, SL",42.58802,-2.36057
+17174396,relation,Parque Eólico Penas Grandes,Penas Grandes,Eólica,wind,,11.7,,42.58369,-7.91993
+14122633,relation,La Lastra,La Lastra,Eólica,wind,,11.69,ACS,42.55772,-3.80607
+1358894780,way,Planta Fotovoltaica de Kronospan,Kronospan,Solar,solar,photovoltaic,11.5,Norsol,42.01059,-3.2668
+20577102,relation,Planta Fotovoltaica de Kronospan,Kronospan,Solar,solar,photovoltaic,11.5,Kronospan,42.32551,-3.60223
+1430213162,way,Río Ebro II Ampliación Hibridación,Río Ebro II Ampliación Hibridación,Solar,solar,photovoltaic,11.5,"Desarrollo Eólico Las Majas XVI, S.L.",41.75903,-1.24682
+12338443,relation,Gorona del Viento,Gorona del Viento,Eólica,wind,,11.5,,27.79536,-17.91064
+192419911,way,,,Solar,solar,photovoltaic,11.4,,39.87987,-5.67071
+18497092,relation,Parque Eólico Odón de Buen III,Odón de Buen III,Eólica,wind,,11.4,,42.08093,-0.78816
+140682784,way,Central hidroeléctrica,,Hidráulica,hydro,water-pumped-storage,11.32,,27.77924,-17.91029
+785253324,way,Planta Fotovoltaica El Muelle,El Muelle,Solar,solar,photovoltaic,11.25,OPDE,41.48595,-1.09459
+19608209,relation,Parque Eólico Río Ebro II,Río Ebro II,Eólica,wind,,11.25,"Grupo Desarrollos Energéticos Naturales, S.L.",41.7534,-1.25758
+14114238,relation,La Torada,La Torada,Eólica,wind,,11.22,Acciona Energía,42.87314,-3.64092
+972331416,way,Central Hidraulica Villalba de la Sierra,Central Hidraulica Villalba de la Sierra,Hidráulica,hydro,,11.21,,40.23807,-2.07428
+13995597,relation,Parque Eólico Los Collados,Los Collados,Eólica,wind,,11.2,Iberdrola Renowables,42.34558,-4.09819
+198588826,way,Central Termosolar PS10,Central Termosolar PS10,Solar,solar,thermal,11.0,,37.44531,-6.24955
+20314928,relation,PSFV Santísimo Cristo del Amparo,PSFV Santísimo Cristo del Amparo,Solar,solar,photovoltaic,11.0,,39.91723,-2.82248
+889960517,way,Central Hidráulica de Villanúa,Central Hidráulica de Villanúa,Hidráulica,hydro,run-of-the-river,10.9,,42.68989,-0.52969
+12338976,relation,Finca de Mogan I,Finca de Mogan I,Eólica,wind,wind_turbine,10.89,,28.15716,-16.44479
+12998218,relation,Parque Eólico Magallón,Magallón,Eólica,wind,,10.8,"Proyectos Eólicos Aragoneses, S.L.",41.79243,-1.42068
+13943137,relation,Parque Eólico Los Lances,Los Lances,Eólica,wind,wind_turbine,10.68,,36.08321,-5.66094
+442655997,way,CH Javierrelatre,Javierrelatre,Hidráulica,hydro,water-storage,10.6,Acciona,42.39802,-0.53284
+17414188,relation,Parque Eólico Requeixo,Requeixo,Eólica,wind,,10.5,SOMERSA,43.51389,-7.88417
+646376608,way,Central Hidroeléctrica Doña Aldonza,Doña Aldonza,Hidráulica,hydro,run-of-the-river,10.4,,37.92524,-3.31291
+15602838,relation,Parque Eólico Monte Tourado,Monte Tourado,Eólica,wind,,10.4,,43.04977,-9.01868
+17406064,relation,Parque Eólico Forgoselo,Forgoselo,Eólica,wind,,10.4,Greenalia,43.48018,-8.03733
+1203890920,way,Parque Solar Fotovoltaico Villamartín,Villamartín,Solar,solar,photovoltaic,10.36,,36.85052,-5.65794
+239942400,way,Central Hidroeléctrica del Río Poqueira,Río Poqueira,Hidráulica,hydro,run-of-the-river,10.3,,36.99119,-3.34989
+15600255,relation,Parque Eólico de Cañada de la Barca,Cañada de la Barca,Eólica,wind,,10.26,,28.16314,-14.25001
+222887610,way,El Coronil II,El Coronil II,Solar,solar,photovoltaic,10.2,,37.09847,-5.62206
+965979250,way,Parque Eólico Plana de Sancho Abarca,Plana de Sancho Abarca,Eólica,wind,,10.2,"Aragonesa del Viento, S.A.",42.03244,-1.31548
+12998719,relation,ParqueEólico Plana de Sancho Abarca,ParqueEólico Plana de Sancho Abarca,Eólica,wind,,10.2,"Aragonesa del Viento, S.A.",42.03244,-1.31548
+13440072,relation,Planta Solar El Coronil I,El Coronil I,Solar,solar,photovoltaic,10.08,,37.0953,-5.63031
+382433343,way,,,Solar,solar,photovoltaic,10.0,Argasol,38.78229,-4.33934
+570774230,way,,,Solar,solar,photovoltaic,10.0,,39.46338,-6.30298
+17464318,relation,,,Solar,solar,photovoltaic,10.0,,38.89262,-6.26671
+238198539,way,Central Solar Fotovoltaica Fuente Álamo,Central Solar Fotovoltaica Fuente Álamo,Solar,solar,photovoltaic,10.0,,36.95502,-2.43494
+246819361,way,Parque Solar Pasajesol,Pasajesol,Solar,solar,photovoltaic,10.0,,37.83861,-4.97105
+302578939,way,Planta Solar Fotovoltaica Sevilla 4,Sevilla 4,Solar,solar,photovoltaic,10.0,,37.39026,-5.85021
+443453475,way,Planta Solar Alanzar,Alanzar,Solar,solar,photovoltaic,10.0,,38.8064,-6.28353
+1000196010,way,Parque Solar Sky Sierresita-Cortijo Viejo 1,Sky Sierresita-Cortijo Viejo 1,Solar,solar,photovoltaic,10.0,,37.65741,-4.58858
+1110119259,way,PSF Los Barros,PSF Los Barros,Solar,solar,photovoltaic,10.0,EVIMA,39.92541,-4.10116
+1150743268,way,PFV Martón,PFV Martón,Solar,solar,photovoltaic,10.0,Alcort Renovables S.L.,41.87811,-0.81786
+1244147024,way,Planta Solar Arcicóllar,Arcicóllar,Solar,solar,photovoltaic,10.0,,40.04934,-4.05518
+1248306460,way,Huerto Solar Fotovoltaico Guadalupe,Huerto Solar Fotovoltaico Guadalupe,Solar,solar,photovoltaic,10.0,,37.38335,-5.85471
+1271157025,way,Central da Arnoia,Central da Arnoia,Hidráulica,hydro,run-of-the-river,10.0,Fenosa,42.2331,-8.12664
+1583720134,way,PFV Pepino 2,PFV Pepino 2,Solar,solar,photovoltaic,10.0,,39.9789,-4.86144
+12931340,relation,Parque Eólico El Saso Fase II,El Saso Fase II,Eólica,wind,,10.0,"Desarrollo Eólico Las Majas IX, SL - Forestalia",41.26044,-1.02393
+13071752,relation,Parque Eólico Munilla Ampliación,Munilla Ampliación,Eólica,wind,,10.0,Eólicas de La Rioja,42.2053,-2.35909
+13089303,relation,Parque Eólico Cerro de la Oliva,Cerro de la Oliva,Eólica,wind,,10.0,Eolia,39.75121,-3.9064
+13929877,relation,Parque Eólico Serón II,Serón II,Eólica,wind,wind_turbine,10.0,,37.3869,-2.57608
+13943151,relation,Parque Eólico Los Alburejos,Los Alburejos,Eólica,wind,wind_turbine,10.0,,36.45978,-5.8726
+14064486,relation,Parque eólico Quintanilla II,Quintanilla II,Eólica,wind,,10.0,EDP Renováveis,42.60972,-3.67699
+14130572,relation,Parque eólico Bureba,Bureba,Eólica,wind,,10.0,Energia Global Castellana,42.53848,-3.40978
+17458517,relation,PSF Aldea Moret,PSF Aldea Moret,Solar,solar,photovoltaic,10.0,,39.46675,-6.51399
+20260659,relation,Parque Eólico Carrecastro,Carrecastro,Eólica,wind,wind_turbine,10.0,Renantis,41.53816,-4.99761
+20265485,relation,Parque Eólico Valdelónave,Valdelónave,Eólica,wind,wind_turbine,10.0,Bionor,41.57343,-6.00301
+20322398,relation,Parque Eólico Virgen de Belén I Ampliación,Virgen de Belén I Ampliación,Eólica,wind,,10.0,Iberdrola,38.8826,-1.2972
+171643697,way,Parque solar Zuera I,Zuera I,Solar,solar,photovoltaic,9.9,Solavanti S.L.,41.93323,-0.80491
+980869911,way,Parque solar Zuera II,Zuera II,Solar,solar,photovoltaic,9.9,Solavanti S.L.,41.94467,-0.81838
+1430213163,way,Pedrola,Pedrola,Solar,solar,photovoltaic,9.9,"Moncayo Forestal, S.L.",41.75664,-1.25548
+18860714,relation,Cartujos II,Cartujos II,Solar,solar,photovoltaic,9.9,,41.52525,-0.78733
+970624139,way,Parque Solar Valtierra,Valtierra,Solar,solar,photovoltaic,9.89,,42.21299,-1.62222
+1138060554,way,PFV Jorge Pork,PFV Jorge Pork,Solar,solar,photovoltaic,9.8,"Jorge Pork Meat, SL",41.90941,-0.80391
+12998772,relation,Parque Eólico Puntaza de Remolinos,Puntaza de Remolinos,Eólica,wind,,9.75,"Compañía Eólica Aragonesa, S.A. (CEASA)",41.86722,-1.13431
+985166243,way,central hidroeléctrica de Santa Eulalia de Tábara o Esla II,Santa Eulalia de Tábara o Esla II,Hidráulica,hydro,water-storage,9.74,Iberdrola,41.82402,-5.79669
+1092287794,way,Central de Cogeneración Becosa 3,Central de Cogeneración Becosa 3,Gas / Ciclo Combinado,gas,combustion,9.7,,37.20816,-4.77407
+246819362,way,Parque Solar Almodóvar del Río,Almodóvar del Río,Solar,solar,photovoltaic,9.6,,37.837,-4.98087
+372807470,way,Central Hidráulica Cimanes del Tejar,Central Hidráulica Cimanes del Tejar,Hidráulica,hydro,run-of-the-river,9.6,,42.6118,-5.8033
+372807473,way,Central hidroeléctrico Alcoba de la Ribera,Central hidroeléctrico Alcoba de la Ribera,Hidráulica,hydro,run-of-the-river,9.6,,42.54839,-5.83392
+1267962069,way,Central hidroeléctrica Espinosa de La Ribera,Espinosa de La Ribera,Hidráulica,hydro,run-of-the-river,9.6,,42.69335,-5.81605
+13945960,relation,Parque Eólico Pasada de Tejeda,Pasada de Tejeda,Eólica,wind,wind_turbine,9.6,,36.1719,-5.73569
+17532017,relation,Parque Eólico Mouriños,Mouriños,Eólica,wind,,9.6,Naturgy,43.18907,-8.94266
+17413033,relation,Parque Eólico Monte Rande,Monte Rande,Eólica,wind,,9.35,Técnicas,43.6944,-7.75567
+199085967,way,,,Solar,solar,photovoltaic,9.3,,37.76206,-1.71863
+1034110219,way,Bioener,Bioener,Gas / Ciclo Combinado,gas,combustion,9.19,,38.3607,-2.85124
+489647878,way,Parque Solar La Pedrera I y II y III,La Pedrera I y II y III,Solar,solar,photovoltaic,9.08,Fotona,42.43326,-1.65279
+980974595,way,PFV Lasesa,PFV Lasesa,Solar,solar,photovoltaic,9.0,,41.85654,-0.06037
+12932849,relation,Parque Eólico I+D Jaulín,I+D Jaulín,Eólica,wind,,9.0,"Sistemas Energéticos Cabezo Negro, S.A.",41.44898,-1.01978
+13057372,relation,Parque Eólico Artajona,Artajona,Eólica,wind,,9.0,Acciona,42.59289,-1.70919
+13940063,relation,Parque Eólico Cerro Conilete,Cerro Conilete,Eólica,wind,wind_turbine,9.0,,36.32287,-5.89474
+13940065,relation,Parque Eólico Loma del Suyal,Loma del Suyal,Eólica,wind,wind_turbine,9.0,,36.34219,-5.91729
+13940067,relation,Parque Eólico Loma de las Peñuelas,Loma de las Peñuelas,Eólica,wind,wind_turbine,9.0,,36.33966,-5.95652
+14029446,relation,Parque Fotovoltaico de Zaratán,Parque Fotovoltaico de Zaratán,Solar,solar,photovoltaic,9.0,,41.64581,-4.81522
+14119004,relation,La Mesa,La Mesa,Eólica,wind,,9.0,Burgalesa de Generación Eólica,42.83231,-3.69878
+17352006,relation,Parque Eóilico Monte Arca,Parque Eóilico Monte Arca,Eólica,wind,,9.0,,42.64615,-8.5143
+12998214,relation,Parque Eólico Agón,Agón,Eólica,wind,,8.93,"CARRERAS ENERGÍAS RENOVABLES, S.L.",41.8321,-1.41365
+498111356,way,Central Hidroeléctrica de Canales,Canales,Hidráulica,hydro,water-storage,8.8,,37.16003,-3.48347
+736492548,way,Central de Senet,Central de Senet,Hidráulica,hydro,water-storage,8.7,Acciona,42.54461,0.73522
+971572665,way,Planta Solar Fotovoltaica La Poza Este I,La Poza Este I,Solar,solar,photovoltaic,8.5,,37.96136,-4.48274
+264614862,way,Planta Solar Alten,Alten,Solar,solar,photovoltaic,8.41,Alten,38.79418,-6.33346
+222772812,way,Central Hidroeléctrica El Carpio,El Carpio,Hidráulica,hydro,run-of-the-river,8.4,,37.96546,-4.50002
+1000195982,way,Central Hidroeléctrica Encinarejo,Encinarejo,Hidráulica,hydro,run-of-the-river,8.32,,38.16455,-3.99318
+215041500,way,Central de Biomasa Fuente de Piedra,Central de Biomasa Fuente de Piedra,Cogeneración / Biomasa / Residuos,biomass,gasification,8.04,,37.16735,-4.71085
+540217965,way,Corella - La Sarda,Corella - La Sarda,Solar,solar,photovoltaic,8.02,Acciona Solar,42.11948,-1.71444
+12094942665,node,Central de Biomasa Bioenergética Egabrense - Cabra,Central de Biomasa Bioenergética Egabrense - Cabra,Cogeneración / Biomasa / Residuos,biomass,anaerobic_digestion,8.0,Bioenergética Egabrense,37.47144,-4.49333
+300599625,way,Moclinejo Solar,Moclinejo Solar,Solar,solar,photovoltaic,8.0,scan energy,36.78482,-4.26737
+554757403,way,A Xunqueira,A Xunqueira,Eólica,wind,wind_turbine,8.0,Xunqueira Eólica S.L.,43.39277,-7.11392
+667640194,way,Ablitas,Ablitas,Solar,solar,photovoltaic,8.0,OPDE,41.98297,-1.57054
+964279182,way,Parque Eólico Cabeza del Conde,Cabeza del Conde,Eólica,wind,wind_turbine,8.0,EOLIA,39.53145,-3.51293
+1578498037,way,Ignis Generacion Solar,Ignis Generacion Solar,Solar,solar,photovoltaic,8.0,,41.27434,-0.21121
+13940071,relation,Parque Eólico Ignacio Molina,Ignacio Molina,Eólica,wind,wind_turbine,8.0,,36.42066,-5.28496
+13943140,relation,Parque Eólico Las Monjas Fase II,Las Monjas Fase II,Eólica,wind,wind_turbine,8.0,,36.52135,-5.95247
+13943150,relation,Parque Eólico El Venzo,El Venzo,Eólica,wind,wind_turbine,8.0,,36.49497,-5.86799
+14205386,relation,Parque eólico Monasterio de Rodilla II,Monasterio de Rodilla II,Eólica,wind,,8.0,Eólica la Brújula,42.47012,-3.46275
+15857729,relation,Parque eólico Reformado Pena Ventosa,Reformado Pena Ventosa,Eólica,wind,,8.0,,43.62316,-7.70318
+19604211,relation,Parque Eólico San Marcos II,San Marcos II,Eólica,wind,,8.0,"Agrowind Navarra 2013, S. L.",42.53766,-1.91091
+20222003,relation,Parque Eólico El Rincón,El Rincón,Eólica,wind,wind_turbine,8.0,,40.63713,-5.01039
+20311502,relation,Parque Eólico Villanueva de la Jara,Villanueva de la Jara,Eólica,wind,wind_turbine,8.0,,39.41604,-1.93536
+442621452,way,Central Eléctrica de Anzánigo,Central Eléctrica de Anzánigo,Hidráulica,hydro,,7.9,Acciona,42.40632,-0.64517
+20824722,relation,PE Sierra de la Cuesta,PE Sierra de la Cuesta,Eólica,wind,,7.9,,43.21826,-6.81405
+13940064,relation,Parque Eólico La Estancia,La Estancia,Eólica,wind,wind_turbine,7.88,,36.3377,-5.89398
+1487173948,way,Planta Solar Pedregal Hive,Pedregal Hive,Solar,solar,photovoltaic,7.84,,37.37943,-6.52852
+303845942,way,Central Térmica AFAP,AFAP,Cogeneración / Biomasa / Residuos,biomass,,7.8,,39.63261,-3.31915
+13940061,relation,Parque Eólico Buenavista,Buenavista,Eólica,wind,wind_turbine,7.8,,36.22617,-5.97511
+17147585,relation,Parque Eólico de Currás,Currás,Eólica,wind,,7.8,,42.91383,-9.03796
+112054833,way,ISFV Arbanta,ISFV Arbanta,Solar,solar,photovoltaic,7.76,Solartia,42.49593,-2.30988
+964650473,way,Parque Eólico Sierra de Ascoy,Sierra de Ascoy,Eólica,wind,wind_turbine,7.64,Elecdey,38.27254,-1.37524
+18496936,relation,Parque Eólico Polux,Polux,Eólica,wind,,7.6,,41.27594,-1.00243
+1391269131,way,Central de Murias,Central de Murias,Hidráulica,hydro,run-of-the-river,7.5,"Hidroastur, S.A.",43.13384,-5.68614
+1430213161,way,Rio Ebro II Hibridación,Rio Ebro II Hibridación,Solar,solar,photovoltaic,7.5,"Grupo Desarrollo Energéticos Naturales, S.L.",41.75312,-1.25779
+781656388,way,Central Hidråulica de La Florida,Central Hidråulica de La Florida,Hidráulica,hydro,water-storage,7.48,,43.28847,-6.41363
+242294124,way,Fontellas,Fontellas,Solar,solar,photovoltaic,7.4,OPDE,41.99158,-1.56847
+1571978823,way,Central Hidroelèctrica de Sant Llorenç de Montgai,Central Hidroelèctrica de Sant Llorenç de Montgai,Hidráulica,hydro,water-storage,7.4,Endesa,41.85341,0.83549
+12934276,relation,Parque Eólico El Toranzo Ampliación,El Toranzo Ampliación,Eólica,wind,,7.26,Hidromedia,41.7102,-1.90869
+76222896,way,Parque Solar Milagro- Monte Alto,Milagro- Monte Alto,Solar,solar,photovoltaic,7.24,,42.25974,-1.77562
+275820607,way,Central Hidroeléctrica de Las Buitreras,Las Buitreras,Hidráulica,hydro,water-pumped-storage,7.2,Endesa,36.53818,-5.37812
+844328339,way,Central Hidroeléctrica del Salto de Marracos,Salto de Marracos,Hidráulica,hydro,run-of-the-river,7.2,,42.06229,-0.77312
+13089307,relation,Parque Eólico San Antón,San Antón,Eólica,wind,,7.2,Eólica de Lillo S.L.,39.74447,-3.2928
+13945964,relation,Parque Eólico Hinojal II,Hinojal II,Eólica,wind,wind_turbine,7.2,,36.16723,-5.79755
+15852196,relation,Alconera I,Alconera I,Solar,solar,photovoltaic,7.2,,38.37735,-6.45792
+356352465,way,Central de Urdiceto,Central de Urdiceto,Hidráulica,hydro,water-storage,7.1,,42.67718,0.27043
+46039114,way,Central Hidroelèctrica de Ribesalbes,Central Hidroelèctrica de Ribesalbes,Hidráulica,hydro,water-storage,7.04,Iberdrola,40.01726,-0.27846
+320255763,way,Central Hidroeléctrica de la presa del Ebro,la presa del Ebro,Hidráulica,hydro,water-storage,7.0,"Ciener, S.A.U.",42.96966,-4.05189
+418267598,way,Central hidroelèctrica de Cuerda del Pozo 1,Central hidroelèctrica de Cuerda del Pozo 1,Hidráulica,hydro,,7.0,,41.87769,-2.69603
+1061409218,way,Gaditasol 3,Gaditasol 3,Solar,solar,photovoltaic,7.0,,36.95464,-5.19909
+1490083275,way,PSFV Solana 3,PSFV Solana 3,Solar,solar,photovoltaic,7.0,,38.67821,-4.16705
+20370371,relation,PSFV Ibereléctrica,PSFV Ibereléctrica,Solar,solar,photovoltaic,7.0,Ibereléctrica,39.04975,-3.31262
+1015839596,way,Central Hidroeléctrica Canalroya,Canalroya,Hidráulica,hydro,run-of-the-river,6.8,Endesa,42.74516,-0.51642
+13071395,relation,Parque Eólico Alcarama I,Alcarama I,Eólica,wind,,6.8,Sistemas Energeticos Alhama-Linares,42.00222,-2.09896
+13089308,relation,Parque Eólico La Plata Ampliación,La Plata Ampliación,Eólica,wind,,6.8,Oliviento S.L.,39.99768,-3.35452
+592322839,way,Cenrral Eléctrica de Alloz,Cenrral Eléctrica de Alloz,Hidráulica,hydro,,6.72,Iberdrola,42.70535,-1.94155
+510313108,way,Central Eléctrica de Sabiñánigo,Central Eléctrica de Sabiñánigo,Hidráulica,hydro,,6.7,,42.481,-0.37588
+782650810,way,Central Hidroeléctrica de Negratín,Negratín,Hidráulica,hydro,water-storage,6.6,,37.5606,-2.95522
+964014512,way,Parque Eólico La Sorda Parke Eolikoa,La Sorda Parke Eolikoa,Eólica,wind,wind_turbine,6.6,M Torres Desarrollos Energéticos,42.54365,-1.75265
+12338977,relation,Finca de Mogan II,Finca de Mogan II,Eólica,wind,wind_turbine,6.6,,28.16208,-16.44478
+21794311,relation,Parque Eólico Sarracín,Sarracín,Eólica,wind,,6.6,,42.25442,-3.7101
+193713156,way,,,Solar,solar,photovoltaic,6.4,,37.75771,-1.7022
+1462454818,way,Central hidroeléctrica Sarria I,Sarria I,Hidráulica,hydro,,6.38,"Iniciativas Electricas Sa / Saltos Del Arga, S.L.",42.70892,-1.83504
+1202853383,way,Central Hidroeléctrica Cantillana,Cantillana,Hidráulica,hydro,water-storage,6.32,,37.59182,-5.81161
+441974968,way,Central Hidroeléctrica de Alcalá del Rïo,Alcalá del Rïo,Hidráulica,hydro,run-of-the-river,6.3,,37.51792,-5.97475
+205504457,way,El Molino,El Molino,Solar,solar,photovoltaic,6.1,,37.75433,-5.04309
+1236047959,way,CH Ariéstolas,Ariéstolas,Hidráulica,hydro,water-storage,6.1,,41.95671,0.18456
+736336317,way,Parque Solar Campollano,Campollano,Solar,solar,photovoltaic,6.0,,39.01066,-1.89529
+13089304,relation,Parque Eólico Cabeza del Conde,Cabeza del Conde,Eólica,wind,,6.0,Eolia,39.53145,-3.51293
+964336892,way,Parque Eólico El Peralejo Ampliación,El Peralejo Ampliación,Eólica,wind,wind_turbine,6.0,Acciona Energía,40.34041,-2.57385
+1018535852,way,Central hidroelectrica de Pina de Ebro,Pina de Ebro,Hidráulica,hydro,,6.0,,41.5696,-0.68988
+1202306739,way,Parque eólico Peña Miján,Peña Miján,Eólica,wind,wind_turbine,6.0,,42.75519,-4.34729
+1235896844,way,CH Arias II,Arias II,Hidráulica,hydro,water-storage,6.0,,42.03107,0.19202
+1235896845,way,CH Arias I,Arias I,Hidráulica,hydro,water-storage,6.0,,42.05421,0.20835
+1372364986,way,Central Hisroelèctrica de Baserca,Central Hisroelèctrica de Baserca,Hidráulica,hydro,,6.0,Enel Green Power,42.57697,0.75852
+1429189142,way,Épila,Épila,Solar,solar,photovoltaic,6.0,"Inversiones Renomosa, S.L.,",41.59127,-1.23719
+1457084755,way,Parque Solar Fotovoltaico Olivares,Olivares,Solar,solar,photovoltaic,6.0,,37.81319,-3.80399
+12339114,relation,Parque Eólico Llano de la Esquina,Llano de la Esquina,Eólica,wind,wind_turbine,6.0,,28.15498,-16.48026
+12910490,relation,Parque Eólico Vedadillo Parte 2,Vedadillo Parte 2,Eólica,wind,,6.0,Acciona Energía,42.4023,-1.82011
+12932738,relation,Parque Eólico Rodén,Rodén,Eólica,wind,,6.0,Eolextrem Desarrollos SL,41.48808,-0.65075
+12932757,relation,Parque Eólico I+D Acampo Hospital,I+D Acampo Hospital,Eólica,wind,,6.0,"Enel Green Power España, S.L. - Enel",41.50979,-0.70014
+12932758,relation,Parque Eólico I+D El Espartal,I+D El Espartal,Eólica,wind,,6.0,,41.5021,-0.70461
+13089306,relation,Parque Eólico Cerro Moreno,Cerro Moreno,Eólica,wind,,6.0,Eolia,39.68643,-3.22391
+13899184,relation,Parque Eólico Lomas de la Manteca,Lomas de la Manteca,Eólica,wind,wind_turbine,6.0,,36.95924,-3.57319
+13935893,relation,Parque Eólico La Escalereta,La Escalereta,Eólica,wind,wind_turbine,6.0,,36.94712,-5.06663
+13943138,relation,Parque Eólico La Joya,La Joya,Eólica,wind,wind_turbine,6.0,,36.05362,-5.513
+13945959,relation,Parque Eólico Aviadores,Aviadores,Eólica,wind,wind_turbine,6.0,,36.16318,-5.73202
+14114209,relation,El Coterejón II,El Coterejón II,Eólica,wind,,6.0,Ibernova Promociones,42.95229,-3.66295
+1452649886,way,El Villar,El Villar,Hidráulica,hydro,water-storage,5.99,,40.94729,-3.56554
+17531927,relation,Parque Eólico Penouta,Penouta,Eólica,wind,,5.95,Electrica Norte,43.45008,-6.82656
+187281117,way,Tequi,Tequi,Solar,solar,photovoltaic,5.8,Sonnedix,42.56691,-5.74765
+332437056,way,Talayuela 2,Talayuela 2,Solar,solar,photovoltaic,5.8,Sonnedix,40.0209,-5.57762
+4667780,relation,Talayuela 1,Talayuela 1,Solar,solar,photovoltaic,5.8,Sonnedix,40.03756,-5.5452
+19604408,relation,Parque Eólico Orkoien,Orkoien,Eólica,wind,,5.8,,42.82789,-1.7499
+20582485,relation,Fustiñana - Corraliza Vecinal,Fustiñana - Corraliza Vecinal,Solar,solar,photovoltaic,5.76,OPDE,42.03248,-1.48317
+1429926363,way,Mirabuena,Mirabuena,Solar,solar,photovoltaic,5.75,"Ríos Renovables, S.L.U.",42.42352,-2.23866
+1125003282,way,C. H. El Colmenar,El Colmenar,Hidráulica,hydro,water-storage,5.6,,39.99858,-0.2311
+651183159,way,Central Hidroeléctrica Embalse de Jerte,Embalse de Jerte,Hidráulica,hydro,water-storage,5.59,,40.05953,-6.04326
+658142737,way,CH Baños,Baños,Hidráulica,hydro,water-storage,5.5,,42.76211,-0.23247
+1000196013,way,Central Hidroeléctrica Jauja,Jauja,Hidráulica,hydro,run-of-the-river,5.4,,37.29613,-4.66071
+12998681,relation,Parque Eólico Tarazona Sur,Tarazona Sur,Eólica,wind,,5.4,"Elecdey Tarazona, S.A.",41.86775,-1.65965
+1547359129,way,Crimidesa Valdevacas,Crimidesa Valdevacas,Solar,solar,photovoltaic,5.36,Norsol,42.48257,-3.17264
+12990261,relation,Parque Eólico Aragón,Aragón,Eólica,wind,,5.28,"Olivento, S.L.U.",41.56687,-1.14887
+14119013,relation,Corral Nuevo,Corral Nuevo,Eólica,wind,,5.28,Dyta,42.74198,-3.86995
+1203911099,way,Central Hidroeléctrica Hurones,Hurones,Hidráulica,hydro,water-storage,5.25,,36.66094,-5.56132
+1047803584,way,Central Hidroeléctrica Guadalhorce - Guadalteba,Guadalhorce - Guadalteba,Hidráulica,hydro,water-storage,5.2,,36.93699,-4.80047
+14114211,relation,El Canto II,El Canto II,Eólica,wind,,5.1,Acciona Energía,42.92862,-3.65387
+20244717,relation,Parque Eólico Grijota,Grijota,Eólica,wind,wind_turbine,5.1,,42.10129,-4.48533
+665275252,way,Parque Solar Castejón - La Sarda,Castejón - La Sarda,Solar,solar,photovoltaic,5.04,,42.13915,-1.68113
+93756036,way,,,Solar,solar,photovoltaic,5.0,,42.04763,-5.69961
+167648326,way,Planta solar de Villademiro,Villademiro,Solar,solar,photovoltaic,5.0,Norsol,42.24811,-3.97279
+218441291,way,Planta Solar Orgaz,Orgaz,Solar,solar,photovoltaic,5.0,,39.6913,-3.95418
+305339383,way,CBC S.A.,CBC S.A.,Cogeneración / Biomasa / Residuos,biomass,,5.0,L'Oréal,42.36771,-3.75574
+668552209,way,La Pardina,La Pardina,Hidráulica,hydro,run-of-the-river,5.0,,42.2934,-1.30888
+844322681,way,Central Hidroeléctrica de Valdespartera,Valdespartera,Hidráulica,hydro,run-of-the-river,5.0,Riegos del Alto Aragón,42.1732,-0.75089
+996072198,way,Central Hidroeléctrica Embalse de Aracena,Embalse de Aracena,Hidráulica,hydro,water-storage,5.0,,37.90742,-6.45238
+996073083,way,Central Hidroeléctrica Embalse de Zufre,Embalse de Zufre,Hidráulica,hydro,run-of-the-river,5.0,,37.79649,-6.27784
+1033228970,way,Central Hidroeléctrica en El Chanza,en El Chanza,Hidráulica,hydro,run-of-the-river,5.0,,37.55796,-7.52084
+1102815512,way,Planta Solar Ninobe,Ninobe,Solar,solar,photovoltaic,5.0,,39.08161,-3.29794
+1240238605,way,Central Hibráulica Traibuenas,Central Hibráulica Traibuenas,Hidráulica,hydro,,5.0,"Cia. Agroelectrica Tudela, S.A.",42.35613,-1.58205
+1244640945,way,Planta Solar Los Arenales,Los Arenales,Solar,solar,photovoltaic,5.0,,39.85869,-4.20883
+1292854819,way,Planta Solar El Cuartillejo,El Cuartillejo,Solar,solar,photovoltaic,5.0,,39.68973,-3.95636
+1339589409,way,"Solar Llano de Córdoba, S.L.","Solar Llano de Córdoba, S.L.",Solar,solar,photovoltaic,5.0,,36.9356,-3.07242
+1394050619,way,Central Hidráulica de Molinar,Central Hidráulica de Molinar,Hidráulica,hydro,,5.0,Acciona,42.08808,-1.60116
+1462349246,way,Central hidroeléctrica Muriilo El Fruto,Muriilo El Fruto,Hidráulica,hydro,,5.0,Acciona Energía,42.38898,-1.42362
+8809110,relation,Central hidroelèctrica de la Plana,Central hidroelèctrica de la Plana,Hidráulica,hydro,,5.0,,42.38409,0.96272
+17144601,relation,Parque Eólico Iniesta,Iniesta,Eólica,wind,,5.0,,39.44607,-1.71373

@@ -46,7 +46,16 @@ This runs, in order:
    `data/manual_input/esios_up_export/` into a clean CSV. This file **can't
    be fetched by script** (see that folder's README) — it must be manually
    re-exported from ESIOS's website roughly monthly.
-3. **`build_master_dataset.py`** — joins the two into
+3. **`fetch_ree_power_plants.py`** + **`fetch_osm_power_plants.py`** +
+   **`build_power_plants.py`** + **`crossmatch_power_plants_up.py`** — fetch
+   REE's own geocoded plant registry (authorization-gated) and
+   OpenStreetMap's power=plant records for Spain (public, unauthenticated
+   Overpass API), merge them split by technology, and fuzzy-match the
+   result to UP codes by name, the same way step 4 below joins OMIE/ESIOS.
+   See the "Coordinates" section below for why it's a merge rather than
+   either source alone, the duplicate-checking this needed, and match-rate
+   caveats.
+4. **`build_master_dataset.py`** — joins everything into
    `data/processed/up_master.csv` / `.json`, the dataset the dashboard reads.
    Also collapses ESIOS's 43 raw technology labels into 8 fixed groups + an
    "Otros" catch-all (`scripts/technology_groups.py`) for charting.
@@ -60,8 +69,8 @@ python scripts/fetch_curtailment.py --start 2026-10-01 --end 2026-10-31
 
 And **`fetch_curtailment_by_agent.py`** + **`curtailment_by_plant.py`** pull
 the per-UP curtailment report and attribute it to agents (exact join) and to
-GEM-matched plant locations (same cross-match as the map). See
-[Curtailment by agent](#curtailment-by-agent-i90dia) below — the short
+matched plant locations (same cross-match as the map). See
+"Curtailment by agent" below — the short
 version: pick a date range comfortably older than ~95 days, since I90DIA is
 ~90-day-lagged settlement data and the most recent week or two usually
 isn't published yet.
@@ -94,15 +103,14 @@ python -m http.server 8000
   exists) ranks agents by curtailment intensity or total MWh — see
   [Curtailment by agent](#curtailment-by-agent-i90dia).
 - **`map/mapa.html`** ("Mapa") — the full-page interactive Leaflet map:
-  GEM power plants, 220/400kV substations, and transmission/distribution
-  lines, with satellite/terrain/light basemaps, a bubble-size and
-  technology legend, and a status-filter control. Plants cluster at the
-  national view (readable at ~3,900 operating plants) but dissolve into
+  power plants (from OpenStreetMap, 5 MW or larger), 220/400kV substations,
+  and transmission/distribution lines, with satellite/terrain/light
+  basemaps and a bubble-size and technology legend. Plants cluster at the
+  national view (readable at ~1,650 plants) but dissolve into
   individually-clickable dots from zoom 10 onward — same pattern
   substations already use (zoom 14, since there are far more of them). See
-  [Grid infrastructure](#grid-infrastructure-openstreetmap) below. Curtailed,
-  GEM-matched plants also get a red ring (radius = intensity) and an extra
-  line in their popup.
+  Grid infrastructure below. Curtailed, OSM-matched plants also get a red
+  ring (radius = intensity) and an extra line in their popup.
 
 ## Data sources & provenance
 
@@ -113,7 +121,7 @@ python -m http.server 8000
 | (cross-check) UP code → owning agent name & technology | OMIE `LISTA_UNIDADES.XLS` | Automated, no auth (fetched, not yet merged into the master join) |
 | Curtailment by technology (fast, ~3-day lag) | ESIOS archive `I3DIA` (sheet `I3DIA03`) | Automated, needs `ESIOS_API_KEY` |
 | Curtailment by individual UP (authoritative, ~90-day settlement lag) | ESIOS archive `I90DIA` (sheet `I90DIA03`) | Automated, needs `ESIOS_API_KEY`; see below |
-| Plant-level coordinates, capacity, owner, status | Global Energy Monitor "Global Integrated Power Tracker" | Manual, ~monthly (request-form gated — see below) |
+| Plant-level coordinates, capacity, technology | REE `gen_spain` registry (written authorization) + OpenStreetMap `power=plant` (Overpass API) for Solar/storage | Automated, no auth (REE access needs no key, but is authorization-gated, not open-licensed) |
 
 UP codes are cross-verified identical between ESIOS and OMIE (both are the
 same underlying OMIE market codes). The join in `build_master_dataset.py`
@@ -121,75 +129,245 @@ matches ESIOS's `agent_code` (its "Sujeto del Mercado" field) against OMIE's
 `LISTA_AGENTES.csv`, at a ~97% match rate — the remainder are stale/edge-case
 codes and are left with no agent name rather than guessed.
 
-## Coordinates: Global Energy Monitor
+## Coordinates: REE + OpenStreetMap (merged)
 
-The dashboard's map plots individual power plants from GEM's **Global
-Integrated Power Tracker** (`data/processed/gem_spain.csv`/`.json`),
-produced by `scripts/parse_gem_power_tracker.py` from a manually-downloaded
-workbook — see `data/manual_input/gem_power_tracker/README.md` for how to
-get it (it's gated behind a request form, like the ESIOS export).
+The dashboard's map plots individual power plants from a **merge of two
+sources, split by technology** (`data/processed/power_plants.csv`/`.json`,
+built by `scripts/build_power_plants.py`):
 
-**Cross-matched against the UP/Agent registry** by `scripts/crossmatch_gem_up.py`,
-which attaches real `lat`/`lon` to `up_master.csv` wherever a confident
-match is found. There's no shared ID between the two sources — GEM
-identifies plants by name, ESIOS/OMIE by UP code — so this is fuzzy name
-matching (blocked by technology, scored with `rapidfuzz`, rejected if the
-matched capacities differ by more than ~2.5x even when the name looks
-right) and the hit rate is honestly low outside a few technologies:
+- **REE's own geocoded registry** (`gen_spain` layer, REE's ArcGIS geoportal
+  at `georedservices.ree.es`) for Nuclear, Hidráulica, Eólica, Gas/Ciclo
+  Combinado, Carbón and Cogeneración/Biomasa/Residuos.
+- **OpenStreetMap** for Solar and Almacenamiento/Híbridas.
 
-| Technology | Matched | Why |
-|---|---|---|
-| Nuclear | 7/7 (100%) | Only 7 reactors, highly distinctive names |
-| Gas / Ciclo Combinado | 14/51 (27%) | Large CCGT plants match well; small cogen/backup units don't |
-| Eólica | 73/464 (16%) | Many small wind UPs use internal codes, not place names |
-| Solar | 99/1,620 (6%) | Same issue, worse — thousands of small solar UPs |
-| Hidráulica | 0/306 (0%) | Granularity mismatch, not a coverage gap — see below |
+This replaced OSM-alone (which itself had replaced Global Energy Monitor —
+see "Superseded" below) once REE's registry turned out, on inspection, to
+be both richer and more precisely located than either. It is used here
+under a **written authorization from REE obtained by the project owner**
+— not under REE's general Aviso Legal, which requires authorization for
+reuse/extraction and is why this source was initially logged as "evaluated,
+not integrated" (see git history / the old revision of this section).
+Nothing here changes that: if that authorization is ever withdrawn, this
+source needs to come out again.
 
-**Hidráulica's 0% is not "GEM doesn't have small plants."** GEM actually lists
-120 operating hydro plants in Spain, including 33 under 45MW (down to 23MW) —
-so GEM's coverage isn't capped at 45MW the way an earlier version of this
-README claimed. The real problem, found by actually breaking down OMIE's 306
-hydro UPs by naming convention:
+### Why REE, not just OSM
+
+REE's `gen_spain` layer (fetched by `scripts/fetch_ree_power_plants.py`,
+paginated via the service's own `resultOffset`, 23,291 records) is REE's
+geocoded version of the Ministry's RAIPEE/ELECTRA administrative registry.
+Unlike OSM, it needs no technology inference or capacity-unit guessing —
+`tecnologia` and `mw` are already clean, explicit fields on every record,
+and `latitud`/`longitud` are given directly. Checked against ESIOS's
+registered capacity by technology, it matches almost exactly for the
+technologies that don't change fast (Nuclear 100%, Hidráulica 100%,
+Eólica 92%) — far better than OSM's community-tagging coverage of the same
+technologies (Nuclear 100%, Hidráulica 75%, Eólica 81%).
+
+### Why not REE for everything: it's frozen at February 2023
+
+Checked directly, not inferred: **every single one of the 23,291 records
+shares the exact same `fecha_mod` value** (a Feb-2023 timestamp) — this is
+a static snapshot, not a live-synced feed. For mature, slow-changing
+technologies that barely matters. For **Solar** it matters a lot: Spain's
+solar fleet has grown enormously since 2023, so REE's snapshot only covers
+42% of ESIOS's *current* registered solar capacity, even though the plants
+it does have check out as accurate (REE does include the well-known
+mega-plants — Núñez de Balboa 499.8MW, Francisco Pizarro 479.6MW, Mula
+493.7MW — correctly, just not the wave built after the snapshot). OSM,
+while generally less complete than REE, isn't frozen in time, and covers
+59% — still the better of the two specifically for Solar, so Solar is
+sourced from OSM instead.
+
+The same staleness also explains why **Carbón (166%) and Cogeneración
+(110%) overshoot** ESIOS's current registered capacity: REE's snapshot
+never marks anything as decommissioned (`baja` is the same far-future
+sentinel on every record, with no exceptions), so a handful of plants
+retired since February 2023 are still counted as active here. A known,
+documented overcount, not a data-entry error.
+
+### Why not OSM's "Otros" bucket too — a duplicate, not a gap
+
+OSM's `power=plant` entries classified as "Otros" (mostly non-peninsular
+diesel/fuel-oil plants on the Canary/Balearic islands, e.g. "Central
+Térmica Barranco de Tirajana", 697MW) looked at first like exactly the
+kind of REE-registry gap Almacenamiento/Híbridas turned out to be (REE's
+own "Otros" bucket is 2 rows / 4.8MW — negligible). **Checked by
+proximity before assuming that, per the request to keep duplicates under
+control**: it isn't a gap. REE already has these same physical plants,
+just classified by fuel/cycle type rather than bucketed as "other" —
+"Central Térmica Barranco de Tirajana" (OSM, 697MW) sits 60 metres from
+REE's "BARRANCO DE TIRAJANA 1, GAS 1" (646MW, tecnologia `Ciclo
+combinado`); the same pattern repeats for every other named entry in
+OSM's "Otros" set (Granadilla, Jinámar, Las Salinas, Los Guinchos, Ceuta,
+El Palmar, Mahón, Ibiza, Formentera — all matched within ~100m to a REE
+Gas/Ciclo-Combinado or Fuel-gas record of comparable MW). Including both
+would have double-counted roughly 4,200MW of real island generation
+capacity on the map. So "Otros" is sourced from REE (where it's ~0 at
+≥5MW) and OSM's "Otros" bucket is excluded from the merge entirely — a
+real limitation (REE's "Otras" category is essentially empty, so this
+project currently has near-zero map coverage for whatever *doesn't* fit
+REE's named technologies), not a silent gap.
+
+**Almacenamiento/Híbridas** (battery storage, 7 OSM entries, 161MW) has no
+such overlap — checked the same way, no REE record sits near any of these
+— because REE's registry predates widespread battery deployment (its
+`tecnologia` field has no storage category at all). OSM is the only
+source for it here, and it overshoots ESIOS's own registered 9MW by a lot;
+likely because standalone storage isn't yet consistently registered as
+its own UP in ESIOS either. A known gap in both directions, not resolved.
+
+### Duplicate-checking, generally
+
+No single physical plant should appear twice in the final merge: each
+`technology_group` is drawn from exactly one source (never both), so the
+only way a duplicate could slip in is if a plant were misclassified into
+the "wrong" group by one of the two sources. Checked two ways before
+trusting this:
+- **Within REE's own data**: 44 rows (22 pairs) share a `minetur` code with
+  another row — all small (<0.1MW each) and all look like legitimate
+  multi-phase registrations of one installation (e.g. "ARMUÑA 1" split
+  0.08MW + 0.02MW), not inflated duplicates.
+- **At the REE/OSM technology boundary**: checked every OSM Solar plant
+  against every REE non-Solar plant within 1km — 11 close pairs found, all
+  genuinely different installations sharing a site (e.g. solar built next
+  to an existing wind farm), not the same plant counted twice. The
+  "Otros" overlap above is the one place this check *did* find a real
+  duplicate, and it's handled by exclusion, not merging.
+
+### Overall coverage, after the merge
+
+| Technology | ESIOS registry (MW) | Merged REE+OSM (MW) | % | Source |
+|---|---|---|---|---|
+| Nuclear | 7,117 | 7,117 | 100.0% | REE |
+| Hidráulica | 20,338 | 19,234 | 94.6% | REE |
+| Eólica | 32,074 | 29,099 | 90.7% | REE |
+| Cogeneración / Biomasa / Residuos | 5,911 | 6,494 | 109.9%* | REE |
+| Gas / Ciclo Combinado | 25,121 | 28,899 | 115.0%* | REE |
+| Carbón y derivados | 1,942 | 3,223 | 166.0%* | REE |
+| Solar | 44,909 | 26,585 | 59.2% | OSM |
+| Almacenamiento / Híbridas | 9 | 161 | 1,788.9%* | OSM |
+| Otros | 55 | 0 | 0.0% | (neither — see above) |
+| **Total** | **137,476** | **120,812** | **87.9%** | |
+
+\* Overshoots explained above (REE staleness re: decommissions, and/or
+ESIOS under-registering storage) — not duplicate-driven; checked.
+
+Up from OSM-alone's 106,937 MW (77.8%) and roughly on par with GEM's
+111,517 MW (81.1%) — but with REE's advantage concentrated exactly where
+GEM and OSM were both weak (Hidráulica, Cogeneración), not just a wash.
+
+### Cross-matched against the UP/Agent registry
+
+`scripts/crossmatch_power_plants_up.py` fuzzy-matches ESIOS/OMIE UP names
+against this merged plant dataset (same approach as the superseded
+OSM-only and GEM versions: block by `technology_group`, fuzzy name match
+via `rapidfuzz`, reject if capacities differ by more than ~2.5x).
+Match rate improved with the richer source, especially where REE's clean
+small-installation naming helped:
+
+| Technology | Matched (REE+OSM merge) | Matched (OSM alone) | Matched (GEM) |
+|---|---|---|---|
+| Nuclear | 5/7 (71%) | 5/7 (71%) | 7/7 (100%) |
+| Gas / Ciclo Combinado | 10/51 (20%) | 7/51 (14%) | 14/51 (27%) |
+| Eólica | 64/464 (14%) | 65/464 (14%) | 73/464 (16%) |
+| Solar | 99/1,620 (6%) | 86/1,620 (5%) | 99/1,620 (6%) |
+| Cogeneración / Biomasa / Residuos | 19/462 (4%) | 0/462 (0%) | -- |
+| Carbón y derivados | 2/52 (4%) | 1/52 (2%) | -- |
+| Hidráulica | 6/306 (2%) | 1/306 (0.3%) | 0/306 (0%) |
+| Almacenamiento / Híbridas | 0/66 (0%) | 0/66 (0%) | -- |
+| **Total** | **205/3,028** | **165/2,961** | -- |
+
+Hidráulica and Cogeneración both went from essentially zero to a real,
+if still small, match rate — consistent with the project's existing
+finding (unchanged by this switch) that the real bottleneck is the UP
+registry's own internal naming convention for the long tail of small
+units ("AIBER PV02", "18WHSYEGU-1234-2"), not the quality of whichever
+plant database you match against.
+
+**Hidráulica's near-zero match rate is not "no hydro data exists."** Both
+GEM and the REE+OSM merge separately list far more individual hydro
+plants than OMIE's 306 hydro UPs match against. The real problem, found
+by actually breaking down OMIE's 306 hydro UPs by naming convention:
 
 | OMIE UP type | Count | Total MW | Matchable in principle? |
 |---|---|---|---|
-| `UGH.*` (river-basin aggregate) | 19 | 14,506 | No — one UP bids a whole river basin's worth of dams as a single market unit; no single GEM plant has a comparable capacity, so the `capacity_plausible()` guard correctly rejects every candidate |
-| `C.H.*` (named single plant/complex) | 7 | 2,918 | Partially — e.g. `C.H. LA MUELA GENERACION` (1,511.7MW) is one UP, but GEM lists it as two phases, "Cortes La Muela I" (635MW) + "II" (882MW); a 1:1 matcher can't see that 635+882≈1,512 |
+| `UGH.*` (river-basin aggregate) | 19 | 14,506 | No — one UP bids a whole river basin's worth of dams as a single market unit; no single plant record has a comparable capacity, so the `capacity_plausible()` guard correctly rejects every candidate |
+| `C.H.*` (named single plant/complex) | 7 | 2,918 | Partially — e.g. `C.H. LA MUELA GENERACION` (1,511.7MW) is one UP, but the underlying plant data lists it as two phases, "Cortes La Muela I" (635MW) + "II" (882MW); a 1:1 matcher can't see that 635+882≈1,512 |
 | Internally-coded (`PGOM`, `HYMALPA`, `18WHSYEGU-1234-2`, …) | 280 | 2,914 | No — same problem as the small-solar/wind tail: the UP "name" isn't a real place name at all, so there's nothing for fuzzy matching to work with |
 
 **Does it need more data?** Only for the third bucket (280 UPs, 92% of
 hydro UPs by count but just ~17% of hydro MW) — and even then, more data
 would only help if it were an official UP-code↔physical-asset registry,
-which doesn't appear to be publicly published (that's the gap this whole
-cross-match is working around from the outside; REA/MITECO's RAIPEE
-registry, evaluated separately, links to REE's own GIS data by name+
-province, the same fuzzy problem one level removed). The other two buckets
-(17,424 MW combined — most of hydro's installed capacity) are an
-**algorithm** gap, not a data gap: the matcher is strictly 1:1, and would
-need to support summing multiple GEM plants/phases against one aggregate
-UP to have a chance here.
+which doesn't appear to be publicly published (REE's own `minetur` code on
+every `gen_spain` record is the closest thing found so far, but it's the
+Ministry's installation registration number, not an OMIE/ESIOS UP code —
+checked directly against the ELECTRA bulk export's own installation IDs,
+which are plain sequential integers, not in the `minetur` format, so even
+that doesn't give a clean join). The other two buckets (17,424 MW
+combined — most of hydro's installed capacity) are an **algorithm** gap,
+not a data gap: the matcher is strictly 1:1, and would need to support
+summing multiple plant records/phases against one aggregate UP to have a
+chance here.
 
-Re-run `python scripts/crossmatch_gem_up.py` after either source refreshes
-to regenerate `data/processed/gem_up_crossmatch.csv`; `build_master_dataset.py`
-picks it up automatically if present.
+Re-run `python scripts/fetch_ree_power_plants.py` (clears its own cache at
+`data/raw/ree/gen_spain.json` manually if a refresh is wanted — it's not
+re-fetched automatically once cached, same convention as the OSM fetch
+scripts) and `python scripts/build_power_plants.py` +
+`python scripts/crossmatch_power_plants_up.py` to regenerate;
+`build_master_dataset.py` and `curtailment_by_plant.py` both pick up
+`power_plants_up_crossmatch.csv` automatically if present.
 
-**Licensing:** GEM data is CC BY 4.0 (attribution required on sharing or
-adapting). ~29% of Spain's records (flagged `cc_by_nc_subset: true`, carrying
-a "TZ ID") are instead sourced from TransitionZero's Solar Asset Mapper under
-CC BY-NC 4.0 — **non-commercial use only** for those specific records. Don't
-drop this distinction if the dataset is ever filtered/re-exported.
+**Licensing:** REE's `gen_spain` data is used under a specific written
+authorization, not an open license — do not assume this permission
+extends to any other use or any other part of REE's ArcGIS geoportal.
+OSM data is ODbL — attribution required, and any derived database must be
+shared under the same terms if redistributed.
 
-**Also evaluated, not integrated:**
+## Superseded: Global Energy Monitor, and OSM-alone
+
+`scripts/parse_gem_power_tracker.py` and `scripts/crossmatch_gem_up.py`
+(and their outputs, `gem_spain.csv`/`.json`, `gem_up_crossmatch.csv`) are
+still in the repo but no longer feed the map, `up_master.csv`, or
+curtailment -- OpenStreetMap (and now the REE+OSM merge) replaced GEM, per
+the match-rate comparisons above. Left in place rather than deleted
+because GEM remains a legitimate, differently-sourced cross-check (e.g.
+its lifecycle status field -- operating/under construction/announced/
+retired -- which neither REE nor OSM reliably carries). Needs a
+manually-downloaded workbook to regenerate (gated behind a request form)
+-- see `data/manual_input/gem_power_tracker/README.md`.
+
+`scripts/crossmatch_osm_up.py` and its output `osm_up_crossmatch.csv` are
+similarly still in the repo but superseded in turn by
+`crossmatch_power_plants_up.py` / `power_plants_up_crossmatch.csv`, once
+REE was added to the merge -- `fetch_osm_power_plants.py` itself is still
+live and still run by the pipeline, just as one of the two inputs to
+`build_power_plants.py` now rather than the map's sole source.
+
+**Licensing, if anyone does regenerate the GEM path:** GEM data is CC BY 4.0
+(attribution required on sharing or adapting). ~29% of Spain's records
+(flagged `cc_by_nc_subset: true`, carrying a "TZ ID") are instead sourced
+from TransitionZero's Solar Asset Mapper under CC BY-NC 4.0 -- non-commercial
+use only for those specific records.
+
+## Also evaluated, not integrated
 - An open, OSM-derived academic dataset of wind/solar farm locations
   ("Harmonised global datasets of wind and solar farm locations and power",
   Dunnett et al. 2020) on Figshare — blocked automated access when checked;
   untried via a normal browser. GEM's own data already covers this ground,
   so there's no pressing need to chase it further.
-- A similarly-named repo, `ningunaparte/spain-power-plants`, cites REE's own
-  ArcGIS FeatureServer (`georedservices.ree.es`) and MITECO's ELECTRA/RAIPEE
-  registry as alternative plant-location sources — checked, but REE's
-  terms require written authorization for reuse/extraction (not an open
-  data license like OMIE's or GEM's), so not pursued further.
+- A similarly-named repo, `ningunaparte/spain-power-plants`, first flagged
+  REE's ArcGIS FeatureServer (`georedservices.ree.es`) and MITECO's
+  ELECTRA/RAIPEE registry as alternative plant-location sources. The
+  ArcGIS one is no longer just "evaluated, not integrated" -- see
+  "Coordinates: REE + OpenStreetMap (merged)" above, now that a written
+  authorization is in place. The ELECTRA/RAIPEE bulk export itself
+  (`energia.serviciosmin.gob.es`) was separately downloaded and checked as
+  a possible exact join key for REE's `minetur` registration codes -- its
+  `IdInstalacion` field turned out to be a plain sequential integer, not
+  the "RE-XXXXXX" format `minetur` uses, so no clean join exists; it
+  remains useful only as an independent aggregate-capacity cross-check
+  (71,727 installations, ~162,674 MW active peninsular, in kW in the raw
+  file -- caught before reporting the wrong units, see commit history).
 - REE's grid-access node endpoints
   (`ree.es/es/access_grid/getnodes?vol={220,400}&group=GI`) — clean,
   unauthenticated JSON (427 nodes @220kV, 161 @400kV), geographically
@@ -198,10 +376,10 @@ drop this distinction if the dataset is ever filtered/re-exported.
   interesting (several are named after specific plants, e.g. "SAUCELLE
   220" for the Saucelle hydro plant, suggesting these are
   generation-interconnection points rather than general substations) but,
-  same issue as the ArcGIS lead: no stated reuse terms were found for this
-  endpoint specifically, and it's still served from `ree.es`'s domain
-  under that same restrictive general Aviso Legal. Not integrated pending
-  clarification from REE.
+  unlike the ArcGIS `gen_spain` layer, no written authorization has been
+  sought for this specific endpoint, and it's still served from `ree.es`'s
+  domain under REE's general Aviso Legal, which requires authorization for
+  reuse/extraction. Not integrated pending that.
 - `tendido.org/centrales` — a well-presented independent map, but its own
   plant pages state the per-plant data (name, capacity, operator) comes
   from OpenStreetMap, not an independent source, and it only lists plants
@@ -247,7 +425,7 @@ licensed — attribution is in the map's own tile/overlay credits.
 table `I90DIA03` — technical-restriction redispatch broken down by
 individual UP, filtered to `Sentido == "Bajar"` (instructed to *reduce*
 output; `"Subir"` rows, instructed to increase, are a different story and
-aren't used here). Unlike the GEM↔UP cross-match, **this join is exact**:
+aren't used here). Unlike the OSM↔UP cross-match, **this join is exact**:
 I90DIA03 already keys rows by the same UP codes used everywhere else in
 this pipeline (spot-checked at 96% overlap against `up_master.csv`).
 
@@ -265,15 +443,17 @@ this pipeline (spot-checked at 96% overlap against `up_master.csv`).
   "intensidad", not "% de producción", on purpose.
 - **Not attributed to substations.** There's no grid-connection dataset
   in this project telling us which substation a given UP actually connects
-  to (REE's own ArcGIS portal might have that, but its terms require
-  written authorization for reuse — see the git history for that
-  evaluation). Guessing via nearest-substation proximity would misrepresent
-  real electrical topology, so curtailment is shown at the **plant** level
-  instead: on the map, a curtailed UP that also has a GEM-matched location
-  gets a red ring around its existing marker (radius = intensity) and an
-  extra line in its popup — it doesn't get a second, separately-clickable
-  marker (an earlier version did; testing showed a hollow ring and a filled
-  dot at the same point fight over which one answers a click).
+  to -- REE's `gen_spain` layer (now integrated, see "Coordinates" above)
+  doesn't carry that either, it's plant locations, not connection points;
+  the separately-evaluated grid-access node endpoints might, but aren't
+  integrated (see "Also evaluated, not integrated"). Guessing via
+  nearest-substation proximity would misrepresent real electrical
+  topology, so curtailment is shown at the **plant** level instead: on
+  the map, a curtailed UP that also has a matched location gets a red
+  ring around its existing marker (radius = intensity) and an extra line
+  in its popup — it doesn't get a second, separately-clickable marker (an
+  earlier version did; testing showed a hollow ring and a filled dot at
+  the same point fight over which one answers a click).
 - **Two output files, different fates.** `curtailment_by_agent.csv/.json`
   (small, one row per agent) is committed — it's what the dashboard reads.
   `curtailment_by_up.csv` (the full per-UP, per-quarter-hour detail, ~45MB
@@ -281,16 +461,23 @@ this pipeline (spot-checked at 96% overlap against `up_master.csv`).
   regenerable from ESIOS, not meant to accumulate in git history every
   month. `curtailment_by_plant.py` reads it locally (within the same run,
   before CI's git-add step) to produce the small, committed
-  `curtailment_by_plant.json` (only the ~110 curtailed UPs that also have a
-  GEM-matched location — the other ~1,100 curtailed UPs have no
-  cross-matched coordinates, same caveat as the plant map layer generally).
+  `curtailment_by_plant.json` (only the ~114 curtailed UPs that also have a
+  matched location — the other ~1,100 curtailed UPs have no cross-matched
+  coordinates, same caveat as the plant map layer generally).
 - **Automated monthly** via `.github/workflows/fetch-curtailment-by-agent.yml`.
 
 ## Known gaps
 
 - **Canarias / Baleares / Ceuta / Melilla** are out of scope for the UP/Agent
-  registry (see above) — GEM's plant data does cover them, though, since
-  it's not tied to the peninsular competitive market.
+  registry (see above) — both REE's `gen_spain` layer and OSM's plant data
+  do cover them, though, since neither is tied to the peninsular
+  competitive market (confirmed directly: REE's registry alone has 1,392
+  non-peninsular installations).
+- **"Otros" (non-peninsular diesel/fuel-oil plants, OSM's own bucket for
+  them) is deliberately excluded from the plant map**, not missing by
+  accident — see "Coordinates" above. REE already has this capacity under
+  Gas/Ciclo Combinado or Fuel-gas; including OSM's copy too would have
+  double-counted roughly 4,200MW of real island generation.
 - **Installed MW vs. OMIE's own figure**: OMIE's `LISTA_UNIDADES.XLS` has no
   MW column at all; all capacity figures in the chart/table come from the
   ESIOS export.

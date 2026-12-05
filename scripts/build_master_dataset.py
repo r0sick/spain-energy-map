@@ -5,11 +5,17 @@ UP code <-> technology <-> MW <-> representing Market Agent.
 Requires data/processed/esios_up_export.csv and omie_agents.csv to already
 exist (run parse_esios_up_export.py and fetch_omie_lists.py first).
 
-Coordinates come from scripts/crossmatch_gem_up.py's fuzzy join against
-Global Energy Monitor's plant data, if data/processed/gem_up_crossmatch.csv
-exists (run that script first). Match rates vary a lot by technology --
-see that script's docstring -- so most UPs will have no lat/lon at all;
-that's an honest "unmatched", not a bug.
+Coordinates come from scripts/crossmatch_power_plants_up.py's fuzzy join
+against the merged REE+OSM plant dataset (build_power_plants.py), if
+data/processed/power_plants_up_crossmatch.csv exists (run that script
+first). Match rates vary a lot by technology -- see that script's
+docstring -- so most UPs will have no lat/lon at all; that's an honest
+"unmatched", not a bug.
+
+(Superseded crossmatch_osm_up.py / OSM alone, and before that
+crossmatch_gem_up.py / Global Energy Monitor, as the lat/lon source --
+REE's own geocoded registry plus OSM for the solar it's missing turned out
+to match ESIOS's registered capacity better across the board; see README.)
 """
 
 from __future__ import annotations
@@ -33,13 +39,13 @@ def build() -> pd.DataFrame:
     )
     master["technology_group"] = master["technology"].fillna("").apply(to_group)
 
-    crossmatch_path = PROCESSED_DIR / "gem_up_crossmatch.csv"
+    crossmatch_path = PROCESSED_DIR / "power_plants_up_crossmatch.csv"
     if crossmatch_path.exists():
-        crossmatch = pd.read_csv(crossmatch_path)[["up_code", "lat", "lon", "location_accuracy", "match_score"]]
+        crossmatch = pd.read_csv(crossmatch_path)[["up_code", "lat", "lon", "match_score"]]
         master = master.merge(crossmatch, how="left", on="up_code")
         matched = master["lat"].notna().sum()
-        print(f"GEM crossmatch: {matched}/{len(master)} UPs got coordinates "
-              f"(see scripts/crossmatch_gem_up.py for match-rate caveats by technology).")
+        print(f"Plant crossmatch: {matched}/{len(master)} UPs got coordinates "
+              f"(see scripts/crossmatch_power_plants_up.py for match-rate caveats by technology).")
     else:
         master["lat"] = pd.NA
         master["lon"] = pd.NA

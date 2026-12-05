@@ -94,9 +94,9 @@
   .leaflet-control-scale-line {
     background: var(--surface-1); color: var(--text-primary); border-color: var(--text-secondary);
   }
-  .gem-popup { font-size: 0.85rem; line-height: 1.4; }
-  .gem-popup .title { font-weight: 600; margin-bottom: 2px; }
-  .gem-popup .nc-note { color: #a85a00; font-size: 0.75rem; margin-top: 4px; }
+  .info-popup { font-size: 0.85rem; line-height: 1.4; }
+  .info-popup .title { font-weight: 600; margin-bottom: 2px; }
+  .info-popup .nc-note { color: #a85a00; font-size: 0.75rem; margin-top: 4px; }
 
   @media (max-width: 640px) {
     #status-panel { right: 12px; max-width: none; }
@@ -124,11 +124,24 @@
   <details class="sources">
     <summary>ℹ️ Fuentes y licencias de este mapa</summary>
     <div class="body">
-      Coordenadas de planta a nivel de proyecto, de <a href="https://globalenergymonitor.org/projects/global-integrated-power-tracker/" target="_blank" rel="noopener">Global Energy Monitor</a>
-      (CC BY 4.0 — <a href="https://www.gem.wiki/Global_Integrated_Power_Tracker" target="_blank" rel="noopener">atribución requerida al compartir/adaptar</a>).
-      ~29% de los registros de España (marcados con <code>cc_by_nc_subset</code>) provienen de TransitionZero bajo CC BY-NC —
-      <strong>uso no comercial únicamente</strong> para esos puntos. Esta capa todavía no está cruzada con el registro de UP/Agente
-      del <a href="index.html">resumen</a> (nombres de planta vs. códigos de UP) — eso es un paso aparte, pendiente.
+      Centrales eléctricas: fuente combinada por tecnología. Nuclear, hidráulica, eólica, carbón, ciclo
+      combinado y cogeneración/biomasa/residuos vienen del registro geocodificado propio de
+      <a href="https://www.ree.es" target="_blank" rel="noopener">REE</a> (geoportal ArcGIS, capa
+      <code>gen_spain</code>), usado aquí bajo autorización escrita de REE — no bajo su aviso legal general,
+      que exige autorización para reutilización. Ese registro está congelado en febrero de 2023 (confirmado:
+      todos sus registros comparten la misma fecha de modificación), así que para <strong>solar</strong>
+      específicamente —la tecnología que más ha crecido desde entonces— se usa en su lugar
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+      (etiqueta <code>power=plant</code>, vía Overpass — ODbL, atribución requerida), que sin ser completo
+      al menos no está desactualizado. Ambas fuentes filtradas a <strong>≥5 MW</strong>; una central sin
+      capacidad reconocible se excluye en vez de asumirla pequeña
+      (ver <code>scripts/fetch_ree_power_plants.py</code>, <code>scripts/fetch_osm_power_plants.py</code>,
+      <code>scripts/build_power_plants.py</code>). Esta combinación sustituye a OSM en solitario (y antes,
+      a Global Energy Monitor) como fuente de ubicación de plantas — ver <a href="index.html">resumen</a> /
+      README del repositorio para la comparación completa frente al registro de ESIOS.
+      Esta capa todavía no está cruzada al 100% con el registro de UP/Agente del resumen (nombres de planta
+      vs. códigos de UP) — el cruce por nombre solo alcanza una parte de las UP; ver README para las tasas
+      por tecnología.
       Subestaciones y líneas eléctricas: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL.
       Mapa base "Claro": &copy; Esri, HERE, Garmin, OpenStreetMap contributors.
     </div>
@@ -140,7 +153,7 @@
     <div id="legend-panel" class="floating-panel">
       <div class="group">
         <h3>Tecnología</h3>
-        <div id="gem-legend"></div>
+        <div id="plant-legend"></div>
       </div>
       <div class="group">
         <h3>Tamaño = potencia (MW)</h3>
@@ -198,7 +211,7 @@
     });
   }
 
-  document.documentElement.addEventListener("themechange", function () { renderGemMarkers(); });
+  document.documentElement.addEventListener("themechange", function () { renderPlantMarkers(); });
 
   // ---- Headline stats (same source as the summary page, for consistency) ----
   fetch("../data/processed/up_master.json")
@@ -216,29 +229,9 @@
       document.getElementById("header-stats").textContent = "";
     });
 
-  // ---- GEM power-plant map, centered on peninsular Spain ----
-  var GEM_TYPE_TO_GROUP = {
-    "utility-scale solar": "Solar",
-    "wind": "Eólica",
-    "hydropower": "Hidráulica",
-    "oil/gas": "Gas / Ciclo Combinado",
-    "nuclear": "Nuclear",
-    "coal": "Carbón y derivados",
-    "bioenergy": "Cogeneración / Biomasa / Residuos"
-  };
-  var STATUS_BUCKETS = [
-    { key: "operating", label: "En operación", statuses: ["operating"], defaultOn: true },
-    { key: "construction", label: "En construcción", statuses: ["construction", "pre-construction"], defaultOn: false },
-    { key: "announced", label: "Anunciado", statuses: ["announced"], defaultOn: false },
-    { key: "shelved", label: "Desestimado / cancelado", statuses: ["shelved", "shelved - inferred 2 y", "cancelled", "cancelled - inferred 4 y"], defaultOn: false },
-    { key: "retired", label: "Retirado / parado", statuses: ["retired", "mothballed"], defaultOn: false }
-  ];
-  var statusToBucket = {};
-  STATUS_BUCKETS.forEach(function (b) { b.statuses.forEach(function (s) { statusToBucket[s] = b.key; }); });
-  var activeBuckets = new Set(STATUS_BUCKETS.filter(function (b) { return b.defaultOn; }).map(function (b) { return b.key; }));
-
+  // ---- Power-plant map (REE+OSM merge), centered on peninsular Spain ----
   var INITIAL_CENTER = [40.3, -3.7], INITIAL_ZOOM = 6;
-  // A single shared canvas renderer for every vector layer (GEM/substation
+  // A single shared canvas renderer for every vector layer (plant/substation
   // markers AND lines). Two separate L.canvas() instances would each create
   // their own <canvas> element stacked in the DOM -- and since a click only
   // ever reaches whichever canvas is topmost at that pixel, the second one
@@ -270,10 +263,10 @@
     attribution: "&copy; OpenStreetMap contributors, SRTM | style: &copy; OpenTopoMap (CC-BY-SA)",
     maxZoom: 17
   });
-  // Overlay credits aren't tied to whichever base tile layer happens to be
-  // active (switching base layers would otherwise drop them).
-  map.attributionControl.addAttribution("Plantas: &copy; Global Energy Monitor, CC BY 4.0");
-  map.attributionControl.addAttribution("Red eléctrica: &copy; OpenStreetMap contributors, ODbL");
+  // Overlay credit isn't tied to whichever base tile layer happens to be
+  // active (switching base layers would otherwise drop it). Plants, grid
+  // infrastructure and basemap all ultimately credit OSM now.
+  map.attributionControl.addAttribution("Centrales y red eléctrica: &copy; OpenStreetMap contributors, ODbL");
 
   L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
 
@@ -291,7 +284,7 @@
   // cluster zoom/spiderfy instead of opening its popup.
   var curtailmentRingLayer = L.layerGroup();
   map.addLayer(curtailmentRingLayer);
-  var gemRows = [];
+  var plantRows = [];
 
   var ResetViewControl = L.Control.extend({
     options: { position: "topleft" },
@@ -308,22 +301,8 @@
   });
   map.addControl(new ResetViewControl());
 
-  // A real Leaflet control (not a plain absolutely-positioned div) so it
-  // takes part in Leaflet's own topleft corner-stacking and sits cleanly
-  // below the zoom/reset buttons instead of overlapping them.
-  var StatusFilterControl = L.Control.extend({
-    options: { position: "topleft" },
-    onAdd: function () {
-      var box = L.DomUtil.create("div", "leaflet-control floating-panel status-control");
-      box.innerHTML = '<div class="controls" id="gem-status-filters"></div>';
-      L.DomEvent.disableClickPropagation(box);
-      return box;
-    }
-  });
-  map.addControl(new StatusFilterControl());
-
   // ---- Bubble-size legend: explains that marker radius encodes MW, with
-  // the same sqrt scaling used for the real markers (renderGemMarkers below).
+  // the same sqrt scaling used for the real markers (renderPlantMarkers below).
   (function buildBubbleScale() {
     var el = document.getElementById("bubble-scale");
     [10, 100, 500].forEach(function (mw) {
@@ -336,72 +315,53 @@
     });
   })();
 
-  fetch("../data/processed/gem_spain.json")
+  fetch("../data/processed/power_plants.json")
     .then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status + " al cargar gem_spain.json");
+      if (!r.ok) throw new Error("HTTP " + r.status + " al cargar power_plants.json");
       return r.json();
     })
     .then(function (rows) {
-      gemRows = rows.filter(function (r) { return r.lat && r.lon; });
-      buildGemLegend();
-      buildGemStatusFilters();
-      renderGemMarkers();
+      plantRows = rows.filter(function (r) { return r.lat && r.lon; });
+      buildPlantLegend();
+      renderPlantMarkers();
     })
     .catch(function (err) {
       var box = document.createElement("div");
       box.className = "load-error";
-      box.textContent = "No se pudo cargar gem_spain.json. Ejecuta scripts/parse_gem_power_tracker.py y sirve con un servidor HTTP local.";
+      box.textContent = "No se pudo cargar power_plants.json. Ejecuta scripts/run_pipeline.py y sirve con un servidor HTTP local.";
       document.getElementById("map-wrap").prepend(box);
       console.error(err);
     });
 
-  function buildGemLegend() {
-    var el = document.getElementById("gem-legend");
+  function buildPlantLegend() {
+    var el = document.getElementById("plant-legend");
     el.innerHTML = "";
-    Object.keys(GEM_TYPE_TO_GROUP).forEach(function (type) {
+    var groups = {};
+    plantRows.forEach(function (r) { groups[r.technology_group] = true; });
+    SERIES_ORDER.concat(["Otros"]).forEach(function (group) {
+      if (!groups[group]) return;
       var item = document.createElement("div");
       item.className = "item";
-      item.innerHTML = '<span class="sw" style="background:var(' + varNameFor(GEM_TYPE_TO_GROUP[type]) + ')"></span>' + escapeHtml(GEM_TYPE_TO_GROUP[type]);
+      item.innerHTML = '<span class="sw" style="background:var(' + varNameFor(group) + ')"></span>' + escapeHtml(group);
       el.appendChild(item);
     });
   }
 
-  function buildGemStatusFilters() {
-    var el = document.getElementById("gem-status-filters");
-    STATUS_BUCKETS.forEach(function (bucket) {
-      var chip = document.createElement("button");
-      chip.className = "chip";
-      chip.type = "button";
-      chip.textContent = bucket.label;
-      chip.setAttribute("aria-pressed", String(activeBuckets.has(bucket.key)));
-      chip.addEventListener("click", function () {
-        if (activeBuckets.has(bucket.key)) activeBuckets.delete(bucket.key);
-        else activeBuckets.add(bucket.key);
-        chip.setAttribute("aria-pressed", String(activeBuckets.has(bucket.key)));
-        renderGemMarkers();
-      });
-      el.appendChild(chip);
-    });
-  }
-
-  function renderGemMarkers() {
+  function renderPlantMarkers() {
     clusterGroup.clearLayers();
     curtailmentRingLayer.clearLayers();
-    gemRows.forEach(function (row) {
-      var bucket = statusToBucket[row.status];
-      if (!activeBuckets.has(bucket)) return;
-      var group = GEM_TYPE_TO_GROUP[row.technology_category] || null;
-      var color = group ? colorFor(group) : cssVar("--series-other");
+    plantRows.forEach(function (row) {
+      var color = colorFor(row.technology_group);
       var radius = Math.max(4, Math.min(16, Math.sqrt(row.mw || 1) * 1.3));
       var marker = L.circleMarker([row.lat, row.lon], {
         radius: radius, color: color, fillColor: color, fillOpacity: 0.7, weight: 1
       });
-      var curtailment = curtailmentByGemKey && curtailmentByGemKey[gemKey(row.plant_name, row.unit_name)];
-      marker.bindPopup(gemPopupHtml(row, curtailment));
+      var curtailment = curtailmentByPlantId && curtailmentByPlantId[row.plant_id];
+      marker.bindPopup(plantPopupHtml(row, curtailment));
       clusterGroup.addLayer(marker);
       if (curtailment) {
         // Purely visual flag, not interactive -- clicks always reach the
-        // marker above, never this ring (see note above renderGemMarkers).
+        // marker above, never this ring (see note above renderPlantMarkers).
         var ringRadius = radius + 4 + Math.min(14, curtailment.curtailment_intensity_pct);
         curtailmentRingLayer.addLayer(L.circleMarker([row.lat, row.lon], {
           radius: ringRadius, color: CURTAILMENT_COLOR, weight: 2.5, fill: false,
@@ -411,26 +371,30 @@
     });
   }
 
-  var LOCATION_ACCURACY_ES = { exact: "exacta", approximate: "aproximada" };
+  var HYDRO_METHOD_ES = {
+    "run-of-the-river": "fluyente (sin embalse)",
+    "water-storage": "embalse",
+    "water-pumped-storage": "bombeo"
+  };
+  var OSM_TYPE_PATH = { node: "node", way: "way", relation: "relation" };
 
-  function gemPopupHtml(row, curtailment) {
-    var name = row.plant_name + (row.unit_name && row.unit_name !== "--" ? " — " + row.unit_name : "");
-    var statusBucket = STATUS_BUCKETS.filter(function (b) { return b.key === statusToBucket[row.status]; })[0];
-    var html = '<div class="gem-popup">';
-    html += '<div class="title">' + escapeHtml(name) + '</div>';
-    var techLine = row.technology_detail === "unknown" ? "" : row.technology_detail;
-    html += escapeHtml(techLine || row.technology_category || "") + " · " +
+  function plantPopupHtml(row, curtailment) {
+    var html = '<div class="info-popup">';
+    html += '<div class="title">' + escapeHtml(row.name || "Central sin nombre") + '</div>';
+    html += escapeHtml(row.technology_group) + " · " +
       (row.mw != null ? row.mw.toLocaleString("es-ES") + " MW" : "MW n/d") + "<br>";
-    html += "Estado: " + escapeHtml(statusBucket ? statusBucket.label : row.status) + "<br>";
-    if (row.owners) html += "Propietario: " + escapeHtml(row.owners) + "<br>";
-    if (row.operators) html += "Operador: " + escapeHtml(row.operators) + "<br>";
-    if (row.province) html += escapeHtml(row.province) + "<br>";
-    html += "Ubicación: " + escapeHtml(LOCATION_ACCURACY_ES[row.location_accuracy] || "desconocida");
-    if (row.gem_wiki_url) {
-      html += '<br><a href="' + encodeURI(row.gem_wiki_url) + '" target="_blank" rel="noopener">Ver fuente en GEM.wiki</a>';
+    if (row.method && HYDRO_METHOD_ES[row.method]) {
+      html += "Tipo: " + escapeHtml(HYDRO_METHOD_ES[row.method]) + "<br>";
     }
-    if (row.cc_by_nc_subset) {
-      html += '<div class="nc-note">Fuente: TransitionZero (CC BY-NC) — solo uso no comercial</div>';
+    if (row.operator) html += "Operador: " + escapeHtml(row.operator) + "<br>";
+    if (row.municipio) {
+      html += escapeHtml(row.municipio) + (row.provincia ? " (" + escapeHtml(row.provincia) + ")" : "") + "<br>";
+    }
+    if (row.source === "OSM" && row.plant_id && OSM_TYPE_PATH[row.osm_type]) {
+      html += '<a href="https://www.openstreetmap.org/' + OSM_TYPE_PATH[row.osm_type] + '/' + row.plant_id.slice(4) +
+        '" target="_blank" rel="noopener">Ver fuente en OpenStreetMap</a><br>';
+    } else if (row.source === "REE") {
+      html += 'Fuente: REE' + (row.minetur_code ? ' (registro ' + escapeHtml(row.minetur_code) + ')' : '') + '<br>';
     }
     if (curtailment) {
       html += '<div class="nc-note" style="color:' + CURTAILMENT_COLOR + '">Restricciones técnicas: ' +
@@ -456,7 +420,7 @@
     return kvs.length ? kvs.join(" / ") + " kV" : String(raw);
   }
 
-  // Gray cluster bubbles, distinct from GEM's colored ones.
+  // Gray cluster bubbles, distinct from the plant layer's colored ones.
   var substationLayer = L.markerClusterGroup({
     maxClusterRadius: 30,
     disableClusteringAtZoom: 14,
@@ -505,7 +469,7 @@
   map.addLayer(substationLayer); // on by default -- ~1.5MB, cheap
 
   function substationPopupHtml(row) {
-    var html = '<div class="gem-popup"><div class="title">' + escapeHtml(row.name || "Subestación sin nombre") + "</div>";
+    var html = '<div class="info-popup"><div class="title">' + escapeHtml(row.name || "Subestación sin nombre") + "</div>";
     var kv = formatVoltage(row.voltage);
     if (kv) html += "Tensión: " + escapeHtml(kv) + "<br>";
     if (row.operator) html += "Operador: " + escapeHtml(row.operator) + "<br>";
@@ -520,7 +484,7 @@
   }
 
   function linePopupHtml(row) {
-    var html = '<div class="gem-popup">';
+    var html = '<div class="info-popup">';
     html += '<div class="title">' + escapeHtml(row.ref || "Línea sin datos") + "</div>";
     var kv = formatVoltage(row.voltage);
     if (kv) html += "Tensión: " + escapeHtml(kv) + "<br>";
@@ -574,7 +538,7 @@
   var layersControl = L.control.layers(
     { "Claro": lightLayer, "Calle": streetLayer, "Satélite": satelliteLayer, "Terreno": terrainLayer },
     {
-      "Centrales (GEM)": clusterGroup,
+      "Centrales": clusterGroup,
       "Subestaciones 220/400 kV (OSM)": substationLayer,
       "Líneas de transporte (OSM)": transmissionLayer,
       "Distribución (OSM, zoom cercano)": distributionLayer
@@ -591,8 +555,8 @@
     if (e.layer === clusterGroup) map.removeLayer(curtailmentRingLayer);
   });
 
-  // ---- Curtailment (ESIOS I90DIA x GEM cross-match), folded into the
-  // EXISTING "Centrales (GEM)" layer rather than a separate toggle.
+  // ---- Curtailment (ESIOS I90DIA x OSM cross-match), folded into the
+  // EXISTING "Centrales" layer rather than a separate toggle.
   // Deliberately NOT attributed to substations -- there's no grid-
   // connection dataset telling us which substation a given UP actually
   // connects to, and guessing via nearest-substation proximity would
@@ -606,24 +570,20 @@
   // avoids that: the ring here is purely visual (non-interactive), and the
   // marker's own popup gets a curtailment line when a match exists.
   var CURTAILMENT_COLOR = "#e34948";
-  var curtailmentByGemKey = null; // null = not loaded yet; {} = loaded, no matches
-
-  function gemKey(plantName, unitName) {
-    return (plantName || "") + "|" + (unitName || "");
-  }
+  var curtailmentByPlantId = null; // null = not loaded yet; {} = loaded, no matches
 
   fetch("../data/processed/curtailment_by_plant.json")
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (rows) {
-      curtailmentByGemKey = {};
+      curtailmentByPlantId = {};
       rows.forEach(function (row) {
-        curtailmentByGemKey[gemKey(row.gem_plant_name, row.gem_unit_name)] = row;
+        curtailmentByPlantId[row.plant_id] = row;
       });
       document.getElementById("curtailment-legend-group").style.display = rows.length ? "" : "none";
-      renderGemMarkers(); // re-render so already-loaded GEM markers pick up the rings/popup lines
+      renderPlantMarkers(); // re-render so already-loaded markers pick up the rings/popup lines
     })
     .catch(function () {
-      curtailmentByGemKey = {}; // no curtailment data generated yet -- not an error, just not run
+      curtailmentByPlantId = {}; // no curtailment data generated yet -- not an error, just not run
     });
 })();
 </script>

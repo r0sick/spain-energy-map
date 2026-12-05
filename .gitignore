@@ -36,3 +36,10 @@ Thumbs.db
 # dashboard actually reads.
 /data/processed/curtailment_by_up.csv
 
+# REE's full gen_spain export at every size (~3MB, 23k+ rows down to
+# rooftop-scale installs) -- regenerable from the cached raw Overpass-style
+# response in data/raw/ree/, not used by anything downstream except ad-hoc
+# QA. The >=5MW filtered version (ree_power_plants.csv/.json) IS committed
+# -- that's what build_power_plants.py actually reads.
+/data/processed/ree_power_plants_all.csv
+

@@ -1,18 +1,18 @@
 """
-Attach coordinates to curtailed UPs for map display, via the SAME GEM
-cross-match already used for the plant layer (gem_up_crossmatch.csv) --
-not a new, unverified link. There is no grid-connection dataset telling us
-which substation a given generation unit actually connects to, so this
-deliberately shows curtailment at the PLANT level, not attributed to any
-substation: inventing a plant-to-substation link via geographic proximity
-would be guessing at electrical topology, which proximity does not
-reliably reflect.
+Attach coordinates to curtailed UPs for map display, via the SAME
+plant cross-match already used for the plant layer
+(power_plants_up_crossmatch.csv) -- not a new, unverified link. There is
+no grid-connection dataset telling us which substation a given generation
+unit actually connects to, so this deliberately shows curtailment at the
+PLANT level, not attributed to any substation: inventing a plant-to-
+substation link via geographic proximity would be guessing at electrical
+topology, which proximity does not reliably reflect.
 
 Must run after fetch_curtailment_by_agent.py (needs its curtailment_by_up.csv,
 even though that file itself isn't committed to git) and after
-crossmatch_gem_up.py (needs gem_up_crossmatch.csv). Only UPs that are BOTH
-curtailed AND GEM-matched show up here -- a small, honest subset, not an
-estimate for all curtailed capacity.
+crossmatch_power_plants_up.py (needs power_plants_up_crossmatch.csv). Only
+UPs that are BOTH curtailed AND plant-matched show up here -- a small,
+honest subset, not an estimate for all curtailed capacity.
 
 Usage: python scripts/curtailment_by_plant.py
 """
@@ -44,15 +44,15 @@ def build() -> pd.DataFrame:
     per_up = curtailed.groupby("up_code")["mwh"].sum().reset_index()
     per_up = per_up.rename(columns={"mwh": "curtailed_mwh"})
 
-    # gem_plant_name/gem_unit_name are carried through so the frontend can
-    # match a curtailment row to the SAME marker gem_spain.json already
-    # renders (by plant_name + unit_name, GEM's own identity fields) --
-    # enriching that marker's existing popup instead of drawing a second,
-    # separately-clickable shape on top of it (which earlier testing showed
-    # is ambiguous: a hollow ring and a filled dot at the same point fight
+    # plant_id is carried through so the frontend can match a curtailment
+    # row to the SAME marker power_plants.json already renders (by that
+    # source's own element id, prefixed REE:/OSM:) -- enriching that
+    # marker's existing popup instead of drawing a second, separately-
+    # clickable shape on top of it (which earlier testing showed is
+    # ambiguous: a hollow ring and a filled dot at the same point fight
     # over which one answers a click).
-    crossmatch = pd.read_csv(PROCESSED_DIR / "gem_up_crossmatch.csv")[
-        ["up_code", "lat", "lon", "location_accuracy", "match_score", "gem_plant_name", "gem_unit_name"]
+    crossmatch = pd.read_csv(PROCESSED_DIR / "power_plants_up_crossmatch.csv")[
+        ["up_code", "lat", "lon", "match_score", "plant_id", "plant_name"]
     ]
     master = pd.read_csv(PROCESSED_DIR / "up_master.csv")[
         ["up_code", "name_long", "agent_name", "technology_group", "mw_max"]
@@ -70,7 +70,7 @@ def build() -> pd.DataFrame:
         json.dumps(plants.to_dict(orient="records"), ensure_ascii=False, default=str),
         encoding="utf-8",
     )
-    print(f"{out_path.name}: {len(plants)} curtailed UPs with a GEM-matched location "
+    print(f"{out_path.name}: {len(plants)} curtailed UPs with a matched location "
           f"(out of {len(per_up)} curtailed UPs total -- the rest have no cross-matched "
           f"coordinates, same caveat as the plant map layer).")
     return plants
