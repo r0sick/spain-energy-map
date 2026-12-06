@@ -46,7 +46,11 @@
   #legend-panel { position: absolute; z-index: 650; }
   .leaflet-control.status-control { width: max-content; max-width: min(80vw, 480px); }
   .leaflet-control.status-control .controls { margin: 0; }
-  #legend-panel { bottom: 12px; left: 12px; max-width: 260px; }
+  /* max-height + overflow-y keep this from growing tall enough, on a short
+     window, to climb all the way up past the map's top edge and collide
+     with the zoom/reset controls up there (found from a screenshot where
+     it did exactly that, covering the "Tecnología" heading). */
+  #legend-panel { bottom: 12px; left: 12px; max-width: 260px; max-height: calc(100% - 100px); overflow-y: auto; }
   #legend-panel h3 { margin: 0 0 6px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text-muted); }
   #legend-panel .group { margin-bottom: 8px; }
   #legend-panel .group:last-child { margin-bottom: 0; }
