@@ -419,6 +419,29 @@ licensed — attribution is in the map's own tile/overlay credits.
   it caches raw responses in `data/raw/osm_grid/` so re-running after a
   processing tweak doesn't re-hit the API.
 
+## Region boundaries: OpenStreetMap (via Nominatim)
+
+The map's layer control also has a **"Comunidades Autónomas"** overlay — the
+17 Comunidades Autónomas plus Ceuta and Melilla, outline-only, as a purely
+visual reference (no data is attached to it, and nothing on the map filters
+by it; hovering a region highlights it and shows its name, that's the extent
+of the interactivity). Source is still OpenStreetMap's own administrative
+boundary relations, but resolved to simplified GeoJSON via the public
+[Nominatim](https://nominatim.org) search API (`polygon_geojson=1`,
+`polygon_threshold=0.01` for ~1km server-side simplification) rather than
+Overpass — that avoids re-implementing OSM's multipolygon ring-assembly
+algorithm from raw way/relation data just to draw 19 outlines. ODbL licensed,
+same as the rest of this project's OSM data.
+
+`scripts/fetch_osm_regions.py` writes `data/processed/regions.geojson`
+(19 features, ~260KB total). Same convention as the grid fetchers: not in
+`run_pipeline.py` or any scheduled job (Nominatim's usage policy caps
+automated use at ~1 request/second — fine for 19 one-off lookups run by
+hand, not something to schedule), and it caches each region's raw response
+in `data/raw/osm_regions/` so re-running after a tweak doesn't re-hit the
+API. Administrative boundaries don't change, so there's no real need to
+re-run this one at all unless the simplification tolerance changes.
+
 ## Curtailment by agent (I90DIA)
 
 `scripts/fetch_curtailment_by_agent.py` pulls ESIOS archive 34 (I90DIA),

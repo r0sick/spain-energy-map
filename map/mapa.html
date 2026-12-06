@@ -148,6 +148,9 @@
       vs. códigos de UP) — el cruce por nombre solo alcanza una parte de las UP; ver README para las tasas
       por tecnología.
       Subestaciones y líneas eléctricas: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL.
+      Límites de Comunidades/Ciudades Autónomas: también OpenStreetMap (sus relaciones de límite administrativo),
+      simplificados y resueltos a GeoJSON vía la API pública de <a href="https://nominatim.org" target="_blank" rel="noopener">Nominatim</a> — capa puramente visual, sin ningún dato ni filtro asociado
+      (ver <code>scripts/fetch_osm_regions.py</code>).
       Mapa base "Claro": &copy; Esri, HERE, Garmin, OpenStreetMap contributors.
     </div>
   </details>
@@ -272,6 +275,7 @@
   // active (switching base layers would otherwise drop it). Plants, grid
   // infrastructure and basemap all ultimately credit OSM now.
   map.attributionControl.addAttribution("Centrales y red eléctrica: &copy; OpenStreetMap contributors, ODbL");
+  map.attributionControl.addAttribution("Límites autonómicos: &copy; OpenStreetMap contributors, ODbL (vía Nominatim)");
 
   L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
 
@@ -565,6 +569,39 @@
   var transmissionLayer = makeLazyLineLayer("../data/processed/osm_transmission_lines.json", false, "líneas de transporte");
   var distributionLayer = makeLazyLineLayer("../data/processed/osm_distribution_lines.json", true, "líneas de distribución");
 
+  // ---- Region boundaries (Comunidades/Ciudades Autónomas): a purely visual
+  // reference layer -- no data is attached to it and nothing on the map
+  // filters by it. Outlines only (fill:false) so it never hides plant/grid
+  // markers underneath, and a dedicated pane below the default overlayPane
+  // keeps it that way regardless of layer add order. Hovering a region
+  // highlights it and shows its name, since a flat outline alone is hard to
+  // read against a busy basemap -- that's the "can be highlighted" part;
+  // there's no click-to-filter behaviour, deliberately, per the request.
+  var REGION_COLOR = "#6b6a66";
+  var REGION_HIGHLIGHT_COLOR = "#2f6fb3";
+  map.createPane("regionsPane").style.zIndex = 350; // overlayPane is 400 -- stay under it
+  function regionDefaultStyle() {
+    return { pane: "regionsPane", color: REGION_COLOR, weight: 1.3, fill: false, dashArray: "4,3" };
+  }
+  var regionsLayer = L.geoJSON(null, {
+    pane: "regionsPane",
+    style: regionDefaultStyle,
+    onEachFeature: function (feature, layer) {
+      layer.bindTooltip(feature.properties.name, { sticky: true });
+      layer.on({
+        mouseover: function (e) {
+          e.target.setStyle({ color: REGION_HIGHLIGHT_COLOR, weight: 2.5, dashArray: null, fill: true, fillColor: REGION_HIGHLIGHT_COLOR, fillOpacity: 0.08 });
+        },
+        mouseout: function (e) { regionsLayer.resetStyle(e.target); }
+      });
+    }
+  });
+  fetch("../data/processed/regions.geojson")
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (geojson) { regionsLayer.addData(geojson); })
+    .catch(function (err) { console.error("No se pudo cargar regions.geojson", err); });
+  map.addLayer(regionsLayer); // on by default -- thin outlines, cheap (~260KB)
+
   // Collapsed by default on narrow screens -- expanded, it's wide enough to
   // sit on top of the zoom/reset buttons and make them unclickable.
   var layersControl = L.control.layers(
@@ -574,7 +611,8 @@
       "Curtailment (anillos)": curtailmentRingLayer,
       "Subestaciones 220/400 kV (OSM)": substationLayer,
       "Líneas de transporte (OSM)": transmissionLayer,
-      "Distribución (OSM, zoom cercano)": distributionLayer
+      "Distribución (OSM, zoom cercano)": distributionLayer,
+      "Comunidades Autónomas": regionsLayer
     },
     { collapsed: window.matchMedia("(max-width: 600px)").matches }
   ).addTo(map);
