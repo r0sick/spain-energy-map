@@ -419,28 +419,53 @@ licensed — attribution is in the map's own tile/overlay credits.
   it caches raw responses in `data/raw/osm_grid/` so re-running after a
   processing tweak doesn't re-hit the API.
 
-## Region boundaries: OpenStreetMap (via Nominatim)
+## Region and province boundaries
 
-The map's layer control also has a **"Comunidades Autónomas"** overlay — the
-17 Comunidades Autónomas plus Ceuta and Melilla, outline-only, as a purely
-visual reference (no data is attached to it, and nothing on the map filters
-by it; hovering a region highlights it and shows its name, that's the extent
-of the interactivity). Source is still OpenStreetMap's own administrative
-boundary relations, but resolved to simplified GeoJSON via the public
-[Nominatim](https://nominatim.org) search API (`polygon_geojson=1`,
-`polygon_threshold=0.01` for ~1km server-side simplification) rather than
-Overpass — that avoids re-implementing OSM's multipolygon ring-assembly
-algorithm from raw way/relation data just to draw 19 outlines. ODbL licensed,
-same as the rest of this project's OSM data.
+The map's layer control also has **"Comunidades Autónomas"** (on by default)
+and **"Provincias"** (off by default — the two outline sets would otherwise
+double-draw the same line, in two different styles, along every
+single-province region's border: Madrid, Asturias, Cantabria, Murcia,
+Navarra, La Rioja) overlays. Both are outline-only, purely visual reference
+layers: no data is attached to either, and nothing on the map filters by
+them. Hovering a region/province highlights it and shows its name; that's
+the extent of the interactivity, deliberately — no click-to-filter.
 
-`scripts/fetch_osm_regions.py` writes `data/processed/regions.geojson`
-(19 features, ~260KB total). Same convention as the grid fetchers: not in
-`run_pipeline.py` or any scheduled job (Nominatim's usage policy caps
-automated use at ~1 request/second — fine for 19 one-off lookups run by
-hand, not something to schedule), and it caches each region's raw response
-in `data/raw/osm_regions/` so re-running after a tweak doesn't re-hit the
-API. Administrative boundaries don't change, so there's no real need to
-re-run this one at all unless the simplification tolerance changes.
+- **Comunidades Autónomas** (17 + Ceuta + Melilla, `scripts/fetch_osm_regions.py`
+  → `data/processed/regions.geojson`, ~260KB): OpenStreetMap's own
+  administrative boundary relations, resolved to simplified GeoJSON via the
+  public [Nominatim](https://nominatim.org) search API (`polygon_geojson=1`,
+  `polygon_threshold=0.01` for ~1km server-side simplification) rather than
+  Overpass — avoids re-implementing OSM's multipolygon ring-assembly
+  algorithm from raw way/relation data just to draw 19 outlines. ODbL
+  licensed, same as the rest of this project's OSM data. Not in
+  `run_pipeline.py` or any scheduled job (Nominatim's usage policy caps
+  automated use at ~1 request/second — fine for 19 one-off lookups run by
+  hand), and it caches each region's raw response in `data/raw/osm_regions/`.
+- **Provincias** (50 provinces + Ceuta + Melilla, `scripts/fetch_provinces.py`
+  → `data/processed/provinces.geojson`, ~320KB): sourced from
+  [Natural Earth](https://www.naturalearthdata.com)'s admin-1 dataset
+  instead — public domain, no permission needed, and already ships Spain's
+  52 provincial polygons pre-assembled at a reasonable file size, so there
+  was no reason to make 52 sequential Nominatim requests (slower, more
+  points of failure) for the same visual-reference purpose. Needs the 10m
+  resolution file specifically — the 50m/110m versions only subdivide a
+  handful of large countries and drop Spain's provinces entirely (checked
+  directly).
+
+Administrative boundaries don't change, so neither script needs re-running
+unless the simplification tolerance changes.
+
+**Hover implementation note:** both layers sit in their own Leaflet pane,
+below the default `overlayPane` the plant/grid canvas uses, specifically so
+they never visually cover plant markers. That also means Leaflet's own
+per-path hover events never fire on them — a pane below another never
+receives pointer events at all, because the canvas above is a single
+rectangle that's opaque to hit-testing across its whole area regardless of
+what's actually painted on it (confirmed by testing: dispatching a
+`mouseover` event directly worked fine, real mouse movement never triggered
+it). Fixed by driving hover from the map's own `mousemove` instead, with a
+plain point-in-polygon test — see `pointInGeometry`/`makeBoundaryLayer` in
+`map/mapa.html`.
 
 ## Curtailment by agent (I90DIA)
 

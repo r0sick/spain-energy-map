@@ -150,7 +150,9 @@
       Subestaciones y líneas eléctricas: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL.
       Límites de Comunidades/Ciudades Autónomas: también OpenStreetMap (sus relaciones de límite administrativo),
       simplificados y resueltos a GeoJSON vía la API pública de <a href="https://nominatim.org" target="_blank" rel="noopener">Nominatim</a> — capa puramente visual, sin ningún dato ni filtro asociado
-      (ver <code>scripts/fetch_osm_regions.py</code>).
+      (ver <code>scripts/fetch_osm_regions.py</code>). Límites de provincias: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>
+      (dominio público), un nivel administrativo más detallado para la misma capa de referencia visual
+      (ver <code>scripts/fetch_provinces.py</code>).
       Mapa base "Claro": &copy; Esri, HERE, Garmin, OpenStreetMap contributors.
     </div>
   </details>
@@ -569,38 +571,99 @@
   var transmissionLayer = makeLazyLineLayer("../data/processed/osm_transmission_lines.json", false, "líneas de transporte");
   var distributionLayer = makeLazyLineLayer("../data/processed/osm_distribution_lines.json", true, "líneas de distribución");
 
-  // ---- Region boundaries (Comunidades/Ciudades Autónomas): a purely visual
-  // reference layer -- no data is attached to it and nothing on the map
-  // filters by it. Outlines only (fill:false) so it never hides plant/grid
-  // markers underneath, and a dedicated pane below the default overlayPane
-  // keeps it that way regardless of layer add order. Hovering a region
-  // highlights it and shows its name, since a flat outline alone is hard to
-  // read against a busy basemap -- that's the "can be highlighted" part;
-  // there's no click-to-filter behaviour, deliberately, per the request.
-  var REGION_COLOR = "#6b6a66";
-  var REGION_HIGHLIGHT_COLOR = "#2f6fb3";
-  map.createPane("regionsPane").style.zIndex = 350; // overlayPane is 400 -- stay under it
-  function regionDefaultStyle() {
-    return { pane: "regionsPane", color: REGION_COLOR, weight: 1.3, fill: false, dashArray: "4,3" };
-  }
-  var regionsLayer = L.geoJSON(null, {
-    pane: "regionsPane",
-    style: regionDefaultStyle,
-    onEachFeature: function (feature, layer) {
-      layer.bindTooltip(feature.properties.name, { sticky: true });
-      layer.on({
-        mouseover: function (e) {
-          e.target.setStyle({ color: REGION_HIGHLIGHT_COLOR, weight: 2.5, dashArray: null, fill: true, fillColor: REGION_HIGHLIGHT_COLOR, fillOpacity: 0.08 });
-        },
-        mouseout: function (e) { regionsLayer.resetStyle(e.target); }
-      });
+  // ---- Boundary reference layers (Comunidades Autónomas, Provincias): purely
+  // visual -- no data is attached to them and nothing on the map filters by
+  // them. Outlines only so they never hide plant/grid markers underneath.
+  //
+  // Hover is NOT done via Leaflet's native per-path mouseover: both layers
+  // sit in their own pane below the default overlayPane (so the plant/grid
+  // canvas drawn there stays visually on top), but a pane *below* another
+  // never receives pointer events at all -- the canvas above it is a single
+  // opaque-to-hit-testing rectangle covering the whole map regardless of
+  // what's actually painted on it, so every mouse event over the map hits
+  // that canvas first and the boundary paths underneath never see it
+  // (confirmed by testing: direct mouseover dispatch highlighted a region
+  // fine, but no real mouse movement ever did). Fixed by driving hover from
+  // the map's own mousemove instead, with a plain point-in-polygon test --
+  // that works regardless of which pane is visually on top.
+  function pointInRing(lat, lon, ring) {
+    var inside = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+      var intersect = ((yi > lat) !== (yj > lat)) &&
+        (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi);
+      if (intersect) inside = !inside;
     }
-  });
-  fetch("../data/processed/regions.geojson")
-    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(function (geojson) { regionsLayer.addData(geojson); })
-    .catch(function (err) { console.error("No se pudo cargar regions.geojson", err); });
+    return inside;
+  }
+  function pointInGeometry(lat, lon, geometry) {
+    if (geometry.type === "Polygon") return pointInRing(lat, lon, geometry.coordinates[0]);
+    if (geometry.type === "MultiPolygon") {
+      return geometry.coordinates.some(function (poly) { return pointInRing(lat, lon, poly[0]); });
+    }
+    return false;
+  }
+
+  function makeBoundaryLayer(url, paneName, paneZIndex, defaultStyle, highlightStyle) {
+    map.createPane(paneName).style.zIndex = paneZIndex; // overlayPane is 400 -- stay under it
+    var layer = L.geoJSON(null, {
+      pane: paneName,
+      interactive: false, // hover is driven manually below, not by Leaflet's own hit-testing
+      style: function () { return defaultStyle; }
+    });
+    var hovered = null;
+    layer.boundaryHitTest = function (latlng) {
+      var found = null;
+      layer.eachLayer(function (fl) {
+        if (found || !fl.getBounds().contains(latlng)) return;
+        if (pointInGeometry(latlng.lat, latlng.lng, fl.feature.geometry)) found = fl;
+      });
+      if (found !== hovered) {
+        if (hovered) { layer.resetStyle(hovered); hovered.closeTooltip(); }
+        if (found) { found.setStyle(highlightStyle); found.openTooltip(latlng); }
+        hovered = found;
+      } else if (found) {
+        found.openTooltip(latlng);
+      }
+    };
+    layer.boundaryClear = function () {
+      if (hovered) { layer.resetStyle(hovered); hovered.closeTooltip(); hovered = null; }
+    };
+    fetch(url)
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (geojson) {
+        layer.addData(geojson);
+        layer.eachLayer(function (fl) { fl.bindTooltip(fl.feature.properties.name, { sticky: true }); });
+      })
+      .catch(function (err) { console.error("No se pudo cargar " + url, err); });
+    return layer;
+  }
+
+  var regionsLayer = makeBoundaryLayer(
+    "../data/processed/regions.geojson", "regionsPane", 350,
+    { color: "#6b6a66", weight: 1.3, fill: true, fillOpacity: 0, dashArray: "4,3" },
+    { color: "#2f6fb3", weight: 2.5, dashArray: null, fill: true, fillColor: "#2f6fb3", fillOpacity: 0.08 }
+  );
+  var provincesLayer = makeBoundaryLayer(
+    "../data/processed/provinces.geojson", "provincesPane", 345,
+    { color: "#8a8a66", weight: 1, fill: true, fillOpacity: 0 },
+    { color: "#b3822f", weight: 2, fill: true, fillColor: "#b3822f", fillOpacity: 0.08 }
+  );
   map.addLayer(regionsLayer); // on by default -- thin outlines, cheap (~260KB)
+  // Provincias starts OFF: shown together with Comunidades Autónomas by
+  // default, the two outline sets would double-draw the same line (in two
+  // different styles) along every single-province region's border (Madrid,
+  // Asturias, Cantabria, Murcia, Navarra, La Rioja) -- an avoidable visual
+  // artifact, not a reason to not offer the layer at all.
+
+  map.on("mousemove", L.Util.throttle(function (e) {
+    if (map.hasLayer(regionsLayer)) regionsLayer.boundaryHitTest(e.latlng);
+    if (map.hasLayer(provincesLayer)) provincesLayer.boundaryHitTest(e.latlng);
+  }, 40, null));
+  map.on("mouseout", function () {
+    regionsLayer.boundaryClear();
+    provincesLayer.boundaryClear();
+  });
 
   // Collapsed by default on narrow screens -- expanded, it's wide enough to
   // sit on top of the zoom/reset buttons and make them unclickable.
@@ -612,7 +675,8 @@
       "Subestaciones 220/400 kV (OSM)": substationLayer,
       "Líneas de transporte (OSM)": transmissionLayer,
       "Distribución (OSM, zoom cercano)": distributionLayer,
-      "Comunidades Autónomas": regionsLayer
+      "Comunidades Autónomas": regionsLayer,
+      "Provincias": provincesLayer
     },
     { collapsed: window.matchMedia("(max-width: 600px)").matches }
   ).addTo(map);
