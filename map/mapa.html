@@ -614,8 +614,13 @@
       document.getElementById("curtailment-legend-group").style.display = rows.length ? "" : "none";
       renderPlantMarkers(); // re-render so already-loaded markers pick up the rings/popup lines
     })
-    .catch(function () {
-      curtailmentByPlantId = {}; // no curtailment data generated yet -- not an error, just not run
+    .catch(function (err) {
+      // Logged (not before: a bad JSON payload failed silently here once and
+      // was mistaken for the feature being broken, when the fetch/parse
+      // itself was throwing) -- but still non-fatal: no curtailment data is
+      // a legitimate state (file not generated yet), not just a parse error.
+      console.error("No se pudo cargar curtailment_by_plant.json:", err);
+      curtailmentByPlantId = {};
     });
 })();
 </script>

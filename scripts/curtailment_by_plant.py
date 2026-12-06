@@ -66,8 +66,17 @@ def build() -> pd.DataFrame:
     plants = plants.sort_values("curtailment_intensity_pct", ascending=False)
 
     out_path = PROCESSED_DIR / "curtailment_by_plant.json"
+    # Some UPs in up_master.csv genuinely have no agent_name (e.g. cross-border
+    # balancing actions) -- a real, legitimate NaN, not a join bug. But
+    # pandas' NaN survives into to_dict() as float('nan'), and json.dumps
+    # writes that as a bare `NaN` token by default: valid for Python's own
+    # reader, but not valid JSON, so a browser's strict JSON.parse throws and
+    # silently kills the whole curtailment layer (found by testing in a real
+    # browser -- the page's own .catch swallowed the error with no rings ever
+    # drawn and no console output). Converting to None first makes it `null`.
+    records = plants.where(pd.notnull(plants), None).to_dict(orient="records")
     out_path.write_text(
-        json.dumps(plants.to_dict(orient="records"), ensure_ascii=False, default=str),
+        json.dumps(records, ensure_ascii=False, default=str),
         encoding="utf-8",
     )
     print(f"{out_path.name}: {len(plants)} curtailed UPs with a matched location "
