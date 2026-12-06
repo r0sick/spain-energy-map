@@ -571,6 +571,7 @@
     { "Claro": lightLayer, "Calle": streetLayer, "Satélite": satelliteLayer, "Terreno": terrainLayer },
     {
       "Centrales": clusterGroup,
+      "Curtailment (anillos)": curtailmentRingLayer,
       "Subestaciones 220/400 kV (OSM)": substationLayer,
       "Líneas de transporte (OSM)": transmissionLayer,
       "Distribución (OSM, zoom cercano)": distributionLayer
@@ -578,13 +579,14 @@
     { collapsed: window.matchMedia("(max-width: 600px)").matches }
   ).addTo(map);
 
+  // Curtailment rings get their own checkbox, independent of "Centrales" --
+  // they're non-interactive and anchored to the same coordinates either way,
+  // so turning the plant dots off and leaving just the rings on (to see
+  // where curtailment happens without the clutter of every other plant) is
+  // a legitimate thing to want, not just an inconsistency to prevent.
   map.on("overlayadd", function (e) {
     if (e.layer === transmissionLayer) transmissionLayer.ensureLoaded();
     if (e.layer === distributionLayer) distributionLayer.ensureLoaded();
-    if (e.layer === clusterGroup) map.addLayer(curtailmentRingLayer);
-  });
-  map.on("overlayremove", function (e) {
-    if (e.layer === clusterGroup) map.removeLayer(curtailmentRingLayer);
   });
 
   // ---- Curtailment (ESIOS I90DIA x OSM cross-match), folded into the
