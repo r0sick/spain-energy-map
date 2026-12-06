@@ -81,6 +81,11 @@
   }
   #map .load-error { background: var(--surface-1); margin: 8px; padding: 8px 12px; border-radius: 8px; }
 
+  /* Lay topleft's controls (zoom bar, reset button) out side by side
+     instead of Leaflet's default vertical stack, so the whole cluster
+     stays only as tall as the zoom buttons -- a taller stack was
+     crowding the Tecnología legend panel below it. */
+  .leaflet-top.leaflet-left { display: flex; flex-direction: row; align-items: flex-start; }
   .reset-view-btn { font-size: 15px; }
   .leaflet-bar a { background: var(--surface-1); color: var(--text-primary); border-color: var(--border); }
   .leaflet-bar a:hover { background: var(--page-plane); }
@@ -282,19 +287,29 @@
   map.addLayer(curtailmentRingLayer);
   var plantRows = [];
 
-  // Appended into the default zoom control's own container (rather than a
-  // separate L.Control) so it joins the same leaflet-bar as the +/- buttons
-  // instead of floating as its own detached button below them.
-  var zoomBar = map.zoomControl.getContainer();
-  var resetBtn = L.DomUtil.create("a", "reset-view-btn", zoomBar);
-  resetBtn.href = "#";
-  resetBtn.title = "Restablecer vista";
-  resetBtn.setAttribute("role", "button");
-  resetBtn.setAttribute("aria-label", "Restablecer vista");
-  resetBtn.innerHTML = "⟲";
-  L.DomEvent.disableClickPropagation(resetBtn);
-  L.DomEvent.on(resetBtn, "click", L.DomEvent.stop);
-  L.DomEvent.on(resetBtn, "click", function () { map.setView(INITIAL_CENTER, INITIAL_ZOOM); });
+  // A separate control, added right after the default zoom control so it's
+  // next in DOM order within the same topleft corner -- the corner's own
+  // flex-row CSS (see shared.css) then lays it out to the RIGHT of the
+  // zoom bar instead of stacking it below, keeping the whole cluster only
+  // as tall as the zoom buttons (it was crowding the Tecnología panel
+  // below it when the reset button added a third row to a vertical bar).
+  var ResetViewControl = L.Control.extend({
+    options: { position: "topleft" },
+    onAdd: function () {
+      var bar = L.DomUtil.create("div", "leaflet-bar");
+      var btn = L.DomUtil.create("a", "reset-view-btn", bar);
+      btn.href = "#";
+      btn.title = "Restablecer vista";
+      btn.setAttribute("role", "button");
+      btn.setAttribute("aria-label", "Restablecer vista");
+      btn.innerHTML = "⟲";
+      L.DomEvent.disableClickPropagation(bar);
+      L.DomEvent.on(btn, "click", L.DomEvent.stop);
+      L.DomEvent.on(btn, "click", function () { map.setView(INITIAL_CENTER, INITIAL_ZOOM); });
+      return bar;
+    }
+  });
+  map.addControl(new ResetViewControl());
 
   // ---- Bubble-size legend: explains that marker radius encodes MW, with
   // the same sqrt scaling used for the real markers (renderPlantMarkers below).
