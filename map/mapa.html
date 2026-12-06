@@ -333,10 +333,11 @@
       console.error(err);
     });
 
-  var activePlantFilter = null; // null = show all; else a technology_group name, isolated
+  var activePlantFilters = new Set(); // empty = show all; else show only the selected technology_group(s)
 
   function togglePlantFilter(group) {
-    activePlantFilter = (activePlantFilter === group) ? null : group;
+    if (activePlantFilters.has(group)) activePlantFilters.delete(group);
+    else activePlantFilters.add(group);
     buildPlantLegend();
     renderPlantMarkers();
   }
@@ -350,11 +351,11 @@
       if (!groups[group]) return;
       var item = document.createElement("button");
       item.type = "button";
-      var isActive = activePlantFilter === group;
-      var isDim = activePlantFilter !== null && !isActive;
+      var isActive = activePlantFilters.has(group);
+      var isDim = activePlantFilters.size > 0 && !isActive;
       item.className = "item" + (isActive ? " active" : "") + (isDim ? " dim" : "");
       item.setAttribute("aria-pressed", String(isActive));
-      item.title = isActive ? "Clic para mostrar todas las tecnologías" : "Clic para mostrar solo " + group;
+      item.title = isActive ? "Clic para quitar " + group + " de la selección" : "Clic para añadir " + group + " a la selección";
       item.innerHTML = '<span class="sw" style="background:var(' + varNameFor(group) + ')"></span>' + escapeHtml(group);
       item.addEventListener("click", function () { togglePlantFilter(group); });
       el.appendChild(item);
@@ -364,9 +365,9 @@
   function renderPlantMarkers() {
     clusterGroup.clearLayers();
     curtailmentRingLayer.clearLayers();
-    var rows = activePlantFilter === null
+    var rows = activePlantFilters.size === 0
       ? plantRows
-      : plantRows.filter(function (r) { return r.technology_group === activePlantFilter; });
+      : plantRows.filter(function (r) { return activePlantFilters.has(r.technology_group); });
     rows.forEach(function (row) {
       var color = colorFor(row.technology_group);
       var radius = Math.max(4, Math.min(16, Math.sqrt(row.mw || 1) * 1.3));
