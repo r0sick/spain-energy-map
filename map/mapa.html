@@ -81,11 +81,7 @@
   }
   #map .load-error { background: var(--surface-1); margin: 8px; padding: 8px 12px; border-radius: 8px; }
 
-  .reset-view-btn {
-    width: 30px; height: 30px; font-size: 16px; line-height: 30px; text-align: center;
-    background: var(--surface-1); color: var(--text-primary); border: none; cursor: pointer; display: block;
-  }
-  .reset-view-btn:hover { background: var(--page-plane); }
+  .reset-view-btn { font-size: 15px; }
   .leaflet-bar a { background: var(--surface-1); color: var(--text-primary); border-color: var(--border); }
   .leaflet-bar a:hover { background: var(--page-plane); }
   .leaflet-control-layers { background: var(--surface-1); color: var(--text-primary); }
@@ -286,20 +282,19 @@
   map.addLayer(curtailmentRingLayer);
   var plantRows = [];
 
-  var ResetViewControl = L.Control.extend({
-    options: { position: "topleft" },
-    onAdd: function () {
-      var btn = L.DomUtil.create("button", "leaflet-bar reset-view-btn");
-      btn.type = "button";
-      btn.title = "Restablecer vista";
-      btn.setAttribute("aria-label", "Restablecer vista");
-      btn.innerHTML = "⟲";
-      L.DomEvent.disableClickPropagation(btn);
-      btn.addEventListener("click", function () { map.setView(INITIAL_CENTER, INITIAL_ZOOM); });
-      return btn;
-    }
-  });
-  map.addControl(new ResetViewControl());
+  // Appended into the default zoom control's own container (rather than a
+  // separate L.Control) so it joins the same leaflet-bar as the +/- buttons
+  // instead of floating as its own detached button below them.
+  var zoomBar = map.zoomControl.getContainer();
+  var resetBtn = L.DomUtil.create("a", "reset-view-btn", zoomBar);
+  resetBtn.href = "#";
+  resetBtn.title = "Restablecer vista";
+  resetBtn.setAttribute("role", "button");
+  resetBtn.setAttribute("aria-label", "Restablecer vista");
+  resetBtn.innerHTML = "⟲";
+  L.DomEvent.disableClickPropagation(resetBtn);
+  L.DomEvent.on(resetBtn, "click", L.DomEvent.stop);
+  L.DomEvent.on(resetBtn, "click", function () { map.setView(INITIAL_CENTER, INITIAL_ZOOM); });
 
   // ---- Bubble-size legend: explains that marker radius encodes MW, with
   // the same sqrt scaling used for the real markers (renderPlantMarkers below).
@@ -416,7 +411,7 @@
     }
     if (curtailment) {
       html += '<div class="nc-note" style="color:' + CURTAILMENT_COLOR + '">Restricciones técnicas: ' +
-        Math.round(curtailment.curtailed_mwh).toLocaleString('es-ES') + ' MWh curtailados, intensidad ' +
+        Math.round(curtailment.curtailed_mwh).toLocaleString('es-ES') + ' MWh curtailed, intensidad ' +
         curtailment.curtailment_intensity_pct.toLocaleString('es-ES', { maximumFractionDigits: 2 }) +
         '% de su capacidad instalada (no de su producción real; ver UP ' + escapeHtml(curtailment.up_code) + ')</div>';
     }
