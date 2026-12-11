@@ -507,20 +507,20 @@ this pipeline (spot-checked at 96% overlap against `up_master.csv`).
   "% of actual output" figure would need a real-generation dataset (e.g.
   P48 schedules), which isn't fetched here. The UI labels it as
   "intensidad", not "% de producción", on purpose.
-- **Not attributed to substations/nodes.** There's no grid-connection
-  dataset in this project telling us which substation or grid-access node a
-  given UP actually connects to -- REE's `gen_spain` layer doesn't carry
-  that either, it's plant locations, not connection points, and the
-  grid-access nodes (now integrated, see "Grid-access nodes: REE" above)
-  are shown as a plain visual layer, not name-matched against plants/UPs.
-  Guessing via nearest-node/substation proximity would misrepresent real
-  electrical topology, so curtailment is shown at the **plant** level
-  instead: on
-  the map, a curtailed UP that also has a matched location gets a red
-  ring around its existing marker (radius = intensity) and an extra line
-  in its popup — it doesn't get a second, separately-clickable marker (an
-  earlier version did; testing showed a hollow ring and a filled dot at
-  the same point fight over which one answers a click).
+- **Not attributed to substations/nodes on the map itself.** There's no
+  grid-connection dataset in this project telling us which substation or
+  grid-access node a given UP actually connects to -- REE's `gen_spain`
+  layer doesn't carry that either, it's plant locations, not connection
+  points. On the map, curtailment stays at the **plant** level: a curtailed
+  UP that also has a matched location gets a red ring around its existing
+  marker (radius = intensity) and an extra line in its popup — it doesn't
+  get a second, separately-clickable marker (an earlier version did;
+  testing showed a hollow ring and a filled dot at the same point fight
+  over which one answers a click). The dashboard's month-by-month "top 15
+  nodes" table (below) *does* roll curtailment up to the nearest grid node
+  — clearly labeled there as a proximity estimate, not a verified
+  connection, same caveat as everywhere else this project guesses at
+  topology by distance.
 - **Two output files, different fates.** `curtailment_by_agent.csv/.json`
   (small, one row per agent) is committed — it's what the dashboard reads.
   `curtailment_by_up.csv` (the full per-UP, per-quarter-hour detail, ~45MB
@@ -532,6 +532,59 @@ this pipeline (spot-checked at 96% overlap against `up_master.csv`).
   matched location — the other ~1,100 curtailed UPs have no cross-matched
   coordinates, same caveat as the plant map layer generally).
 - **Automated monthly** via `.github/workflows/fetch-curtailment-by-agent.yml`.
+
+## Curtailment history by month, per grid node (I90DIA, full year)
+
+`scripts/build_curtailment_history.py` is the multi-month version of the
+two scripts above, built to answer "which node looked saturated in month
+X" rather than just "right now": for every full calendar month safely past
+I90DIA's ~90-day settlement lag, it fetches that month, attributes curtailed
+MWh to plants (same join as `curtailment_by_plant.py`), then groups those
+plants by their nearest REE grid-access node — reusing the already-committed,
+precomputed `plant_nearest_node.csv` (straight-line distance, **not** a
+verified electrical connection; see "Grid-access nodes" above) rather than
+recomputing distances every run, since plant and node locations don't change
+month to month. Rows with a nearest-node distance over 20km are flagged
+(`weak_count`) but still included, not dropped.
+
+```bash
+python scripts/build_curtailment_history.py --year 2026
+```
+
+Powers the "Top 15 nodos de red más curtailados, por mes" table on
+`index.html`, with a month selector — output is
+`data/processed/curtailment_history.json`, one entry per confirmed month
+(`period_days` is the number of days actually fetched that month, not the
+calendar length, so a partial month's figures aren't diluted against days
+that aren't in the data; `days_failed` says how many were excluded).
+
+Fetches day-by-day rather than as one range call, which surfaced two real
+bugs in the shared I90DIA pipeline (both fixed in
+`fetch_curtailment_by_agent.py`, so the single-period scripts above benefit
+too):
+
+- **ESIOS changed the I90DIA03 CSV's encoding mid-2026, without notice.**
+  January's files are UTF-8 with a BOM; September's are plain Latin-1 — same
+  columns, different bytes (confirmed by inspecting the raw bytes of both).
+  A hardcoded `encoding="latin-1"` doesn't raise on the wrong encoding, it
+  just mangles accented column names like "Unidad de Programación" into
+  something that no longer matches, so the UP-code column silently
+  disappears and every row from an affected month gets dropped.
+  `_parse_one_day` now tries `latin-1` then `utf-8-sig`, keeping whichever
+  one actually produces the `up_code` column.
+- **One bad day crashed a whole month's fetch.** `archives.download()`'s own
+  date-range loop only catches a failure at the request/configure step; a
+  day that downloads but isn't a valid zip raises uncaught and kills the
+  rest of the range (hit for real on 2026-08-24, which otherwise would have
+  cost all of August 24–31, not just the one bad day).
+  `fetch_month_resilient()` fetches one day at a time with its own
+  try/except, so a single bad day is skipped and logged, not fatal.
+
+A full-year run makes ~350 individual day requests (lightweight metadata
+calls for already-cached days, full downloads otherwise) and can take
+several minutes; the raw per-day cache under `data/raw/i90dia/` can reach
+several GB for a full year — **gitignored**, same treatment as `/data/raw/`
+generally, regenerable from ESIOS rather than meant to accumulate in git.
 
 ## Known gaps
 

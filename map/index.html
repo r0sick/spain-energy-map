@@ -145,6 +145,19 @@
     </div>
     <div id="curtailment-list"></div>
   </section>
+
+  <section class="card" id="curtailment-history-card" style="display:none;">
+    <h2>Top 15 nodos de red más curtailados, por mes</h2>
+    <p class="chart-caption">Cada central curtailada se atribuye a su nodo de acceso de REE (220/400&nbsp;kV) más cercano —
+      <strong>estimación por proximidad, no conexión eléctrica verificada</strong> (ver "Nodos de acceso" en el mapa y el README).
+      Las filas marcadas ⚠ incluyen al menos una planta a más de 20&nbsp;km del nodo, una asignación débil.</p>
+    <div class="controls">
+      <label class="rank-label" for="history-month">Mes</label>
+      <select id="history-month" class="select-control"></select>
+    </div>
+    <p id="history-caption" class="chart-caption"></p>
+    <div id="history-table"></div>
+  </section>
 </main>
 
 <div id="tooltip"></div>
@@ -608,6 +621,78 @@
         '<div class="rank-value">' + valueText + '</div>';
       el.appendChild(row);
     });
+  }
+
+  // ---- Curtailment history by month (ESIOS I90DIA, one entry per
+  // confirmed month -- see scripts/build_curtailment_history.py). Optional:
+  // the card stays hidden if curtailment_history.json hasn't been built yet.
+  var historyData = [];
+  var MONTH_NAMES_ES_FULL = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+  function monthLabel(yearMonth) {
+    var parts = yearMonth.split("-");
+    return MONTH_NAMES_ES_FULL[parseInt(parts[1], 10) - 1] + " de " + parts[0];
+  }
+
+  fetch("../data/processed/curtailment_history.json")
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (months) {
+      if (!Array.isArray(months) || !months.length) return;
+      historyData = months.slice().sort(function (a, b) { return a.year_month < b.year_month ? 1 : -1; });
+      document.getElementById("curtailment-history-card").style.display = "";
+      var sel = document.getElementById("history-month");
+      sel.innerHTML = "";
+      historyData.forEach(function (m) {
+        var opt = document.createElement("option");
+        opt.value = m.year_month;
+        opt.textContent = monthLabel(m.year_month);
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", function () { renderHistory(sel.value); });
+      renderHistory(historyData[0].year_month);
+    })
+    .catch(function () {
+      // Not built yet -- not an error, just not run (python scripts/build_curtailment_history.py).
+    });
+
+  function renderHistory(yearMonth) {
+    var month = historyData.find(function (m) { return m.year_month === yearMonth; });
+    var caption = document.getElementById("history-caption");
+    var el = document.getElementById("history-table");
+    if (!month) { el.innerHTML = ""; caption.textContent = ""; return; }
+
+    caption.textContent = "Del " + formatDateEs(month.period_start) + " al " + formatDateEs(month.period_end) +
+      ": " + month.plant_count + " plantas curtailadas (con ubicación cruzada), " +
+      Math.round(month.curtailed_mwh_total).toLocaleString("es-ES") + " MWh en total ese mes.";
+
+    if (!month.top_nodes || !month.top_nodes.length) {
+      el.innerHTML = '<div class="empty-state">Sin datos de curtailment para este mes.</div>';
+      return;
+    }
+
+    var table = document.createElement("table");
+    var thead = document.createElement("thead");
+    thead.innerHTML = "<tr><th>#</th><th>Nodo (REE)</th><th class=\"num\">kV</th>" +
+      "<th class=\"num\">MWh curtailados</th><th class=\"num\">Plantas</th><th class=\"num\">Distancia (km)</th></tr>";
+    table.appendChild(thead);
+    var tbody = document.createElement("tbody");
+    month.top_nodes.forEach(function (n, i) {
+      var tr = document.createElement("tr");
+      var weak = n.weak_count > 0;
+      var distRange = n.min_distance_km.toLocaleString("es-ES", { maximumFractionDigits: 1 }) +
+        (n.max_distance_km > n.min_distance_km ? "–" + n.max_distance_km.toLocaleString("es-ES", { maximumFractionDigits: 1 }) : "");
+      tr.innerHTML =
+        "<td>" + (i + 1) + "</td>" +
+        "<td>" + escapeHtml(n.nearest_node_name) + (weak ? ' <span title="Al menos una planta asignada a más de 20km -- estimación débil">⚠</span>' : "") + "</td>" +
+        '<td class="num">' + escapeHtml(String(n.nearest_node_voltage_kv)) + "</td>" +
+        '<td class="num">' + Math.round(n.curtailed_mwh).toLocaleString("es-ES") + "</td>" +
+        '<td class="num">' + n.plant_count + "</td>" +
+        '<td class="num">' + distRange + "</td>";
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    el.innerHTML = "";
+    el.appendChild(table);
   }
 })();
 </script>

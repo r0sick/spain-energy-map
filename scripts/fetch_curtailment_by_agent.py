@@ -63,8 +63,23 @@ COLUMN_MAP = {
 
 
 def _parse_one_day(path: Path) -> pd.DataFrame:
-    df = pd.read_csv(path, sep=";", header=2, encoding="latin-1", decimal=",")
-    df = df.rename(columns=COLUMN_MAP)
+    # ESIOS has changed this report's file encoding mid-year without notice:
+    # files from early 2026 are UTF-8 with a BOM, files from September 2026
+    # are plain Latin-1 (confirmed by inspecting the raw bytes of both) --
+    # same column layout, different encoding. Try both rather than assume
+    # one: a wrong encoding doesn't raise here, it just mangles accented
+    # column names (e.g. "Unidad de Programación" -> garbage), so
+    # COLUMN_MAP's rename silently matches nothing and up_code goes missing
+    # three steps later instead of failing where the real cause is visible.
+    df = None
+    for encoding in ("latin-1", "utf-8-sig"):
+        candidate = pd.read_csv(path, sep=";", header=2, encoding=encoding, decimal=",")
+        candidate = candidate.rename(columns=COLUMN_MAP)
+        if "up_code" in candidate.columns:
+            df = candidate
+            break
+    if df is None:
+        raise ValueError(f"{path}: could not find 'Unidad de Programación' column under latin-1 or utf-8-sig")
     quarter_cols = [str(i) for i in range(1, QUARTER_HOURS + 1) if str(i) in df.columns]
 
     long = df.melt(
