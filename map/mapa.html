@@ -54,6 +54,20 @@
   #legend-panel h3 { margin: 0 0 6px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text-muted); }
   #legend-panel .group { margin-bottom: 8px; }
   #legend-panel .group:last-child { margin-bottom: 0; }
+  #legend-panel .legend-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  #legend-panel .legend-header h2 { margin: 0; font-size: 0.82rem; color: var(--text-primary); }
+  #legend-panel .legend-close {
+    background: none; border: none; color: var(--text-muted); cursor: pointer;
+    font-size: 0.85rem; line-height: 1; padding: 2px 4px; border-radius: 4px;
+  }
+  #legend-panel .legend-close:hover { color: var(--text-primary); background: var(--page-plane); }
+  #legend-panel .legend-note { margin: 4px 0 0; font-size: 0.74rem; color: var(--text-muted); }
+  .legend-fab {
+    position: absolute; z-index: 650; bottom: 12px; left: 12px;
+    display: inline-flex; align-items: center; gap: 6px;
+    cursor: pointer; font-size: 0.82rem; color: var(--text-primary);
+  }
+  .legend-fab:hover { background: var(--page-plane); }
 
   .bubble-scale { display: flex; align-items: flex-end; gap: 10px; margin-top: 4px; }
   .bubble-scale .b { display: flex; flex-direction: column; align-items: center; gap: 3px; }
@@ -105,7 +119,6 @@
 
   @media (max-width: 640px) {
     #status-panel { right: 12px; max-width: none; }
-    #legend-panel { display: none; } /* keep the map itself usable on small screens; legend is secondary */
   }
 </style>
 </head>
@@ -160,6 +173,13 @@
       proximidad (≤1km) contra las subestaciones de OSM para distinguir los nodos sin subestación cercana
       (posibles puntos de interconexión de generación) — ver <code>scripts/fetch_ree_grid_nodes.py</code> /
       <code>scripts/crossmatch_ree_grid_nodes.py</code> y el README para más detalle.
+      Interconexiones internacionales: las 9 líneas/enlaces (Francia, Portugal, Marruecos) vienen de material
+      público de <a href="https://www.ree.es" target="_blank" rel="noopener">REE</a> (notas de prensa y
+      páginas de proyecto, enlazadas en cada ventana emergente), que nombra las subestaciones de cada extremo;
+      la ubicación de cada una se busca después por nombre en OpenStreetMap (8 de 9 enlaces con ambos extremos
+      localizados — el lado marroquí de Tarifa-Fardioua no aparece en OSM). La línea dibujada entre dos
+      subestaciones es un trazado recto esquemático, no la ruta real del cable o línea — ver
+      <code>scripts/fetch_interconnections.py</code> y el README para el detalle de cada enlace y sus fuentes.
       Mapa base "Claro": &copy; Esri, HERE, Garmin, OpenStreetMap contributors.
     </div>
   </details>
@@ -167,13 +187,17 @@
   <div id="map-wrap">
     <div id="loading-toast"><span class="spinner"></span><span id="loading-toast-text"></span></div>
 
-    <div id="legend-panel" class="floating-panel">
+    <div id="legend-panel" class="floating-panel" hidden>
+      <div class="legend-header">
+        <h2>Leyenda</h2>
+        <button type="button" class="legend-close" id="legend-close" aria-label="Ocultar leyenda">Ocultar ✕</button>
+      </div>
       <div class="group">
         <h3>Tecnología</h3>
         <div id="plant-legend"></div>
       </div>
       <div class="group">
-        <h3>Tamaño = potencia (MW)</h3>
+        <h3>Tamaño del punto</h3>
         <div class="bubble-scale" id="bubble-scale"></div>
       </div>
       <div class="group">
@@ -191,6 +215,14 @@
           <div class="row"><span class="dot-sw" style="background:#b3822f"></span> Sin subestación OSM cercana</div>
         </div>
       </div>
+      <div class="group">
+        <h3>Interconexiones internacionales</h3>
+        <div class="grid-key">
+          <div class="row"><span class="line-sw" style="border-color:#0f8a8a;border-top-style:dashed"></span> Enlace (trazado esquemático)</div>
+          <div class="row"><span class="dot-sw" style="background:#0f8a8a"></span> Subestación de interconexión</div>
+        </div>
+        <p class="legend-note">Línea recta entre subestaciones, no la ruta real del cable/línea. Un extremo (Marruecos: Fardioua) no se localizó en OpenStreetMap.</p>
+      </div>
       <div class="group" id="curtailment-legend-group" style="display:none;">
         <h3>Restricciones técnicas</h3>
         <div class="grid-key">
@@ -198,6 +230,7 @@
         </div>
       </div>
     </div>
+    <button type="button" class="floating-panel legend-fab" id="legend-open" aria-label="Mostrar leyenda">☰ Leyenda</button>
 
     <div id="map"></div>
   </div>
@@ -236,6 +269,18 @@
   }
 
   document.documentElement.addEventListener("themechange", function () { renderPlantMarkers(); });
+
+  // ---- Legend: hidden by default, toggled via a small floating button ----
+  var legendPanel = document.getElementById("legend-panel");
+  var legendOpenBtn = document.getElementById("legend-open");
+  document.getElementById("legend-close").addEventListener("click", function () {
+    legendPanel.hidden = true;
+    legendOpenBtn.hidden = false;
+  });
+  legendOpenBtn.addEventListener("click", function () {
+    legendPanel.hidden = false;
+    legendOpenBtn.hidden = true;
+  });
 
   // ---- Headline stats (same source as the summary page, for consistency) ----
   fetch("../data/processed/up_master.json")
@@ -296,18 +341,18 @@
 
   L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
 
-  // Clustered at the national view (readable), but every plant shows
-  // individually and is separately clickable as soon as you zoom into a
-  // region -- same pattern substationLayer already uses, just at a lower
-  // zoom threshold since there are far fewer plants than substations.
-  var clusterGroup = L.markerClusterGroup({ maxClusterRadius: 40, disableClusteringAtZoom: 10 });
-  map.addLayer(clusterGroup);
-  // Curtailment rings live in their own plain (non-clustering) layer, kept
-  // in sync with clusterGroup's own on/off state below. Adding them to
-  // clusterGroup itself would make Leaflet.markercluster treat each
-  // dot+ring pair as two co-located points and always cluster them into a
-  // "2" bubble -- found by testing: clicking a flagged plant triggered a
-  // cluster zoom/spiderfy instead of opening its popup.
+  // Every plant is its own small, always-visible dot -- no clustering.
+  // This used to be an L.markerClusterGroup (bubbles that only resolved
+  // into individual plants once zoomed past level 10), which hid most of
+  // the ~2000 plants behind a handful of count bubbles at the national
+  // view. A plain L.layerGroup of small circleMarkers on the shared canvas
+  // renderer (set as the map's default renderer above) handles all ~2000
+  // at once without the clustering library.
+  var plantLayer = L.layerGroup();
+  map.addLayer(plantLayer);
+  // Curtailment rings live in their own plain layer, kept in sync with
+  // plantLayer's own on/off state below -- separate so a ring is never
+  // mistaken for its own clickable marker (see note on renderPlantMarkers).
   var curtailmentRingLayer = L.layerGroup();
   map.addLayer(curtailmentRingLayer);
   var plantRows = [];
@@ -336,16 +381,25 @@
   });
   map.addControl(new ResetViewControl());
 
-  // ---- Bubble-size legend: explains that marker radius encodes MW, with
-  // the same sqrt scaling used for the real markers (renderPlantMarkers below).
-  (function buildBubbleScale() {
+  // Plants render as small, fixed-radius dots (color = technology) rather
+  // than MW-sized bubbles, since a bullet-style marker doesn't have room
+  // to encode size meaningfully -- see PLANT_DOT_RADIUS* below. A small
+  // step up for the handful of very large plants (>=500 MW: the nuclear
+  // and biggest hydro/CCGT stations) is the only size signal kept.
+  var PLANT_DOT_RADIUS = 3;
+  var PLANT_DOT_RADIUS_LARGE = 5;
+  var PLANT_DOT_RADIUS_LARGE_MW = 500;
+  function plantRadius(mw) {
+    return (mw && mw >= PLANT_DOT_RADIUS_LARGE_MW) ? PLANT_DOT_RADIUS_LARGE : PLANT_DOT_RADIUS;
+  }
+
+  (function buildSizeLegend() {
     var el = document.getElementById("bubble-scale");
-    [10, 100, 500].forEach(function (mw) {
-      var radius = Math.max(4, Math.min(16, Math.sqrt(mw) * 1.3));
+    [[PLANT_DOT_RADIUS, "< " + PLANT_DOT_RADIUS_LARGE_MW + " MW"], [PLANT_DOT_RADIUS_LARGE, "≥ " + PLANT_DOT_RADIUS_LARGE_MW + " MW"]].forEach(function (pair) {
       var b = document.createElement("div");
       b.className = "b";
-      b.innerHTML = '<div class="circle" style="width:' + (radius * 2) + 'px;height:' + (radius * 2) + 'px"></div>' +
-        '<div class="cap">' + mw + ' MW</div>';
+      b.innerHTML = '<div class="circle" style="width:' + (pair[0] * 2) + 'px;height:' + (pair[0] * 2) + 'px"></div>' +
+        '<div class="cap">' + pair[1] + '</div>';
       el.appendChild(b);
     });
   })();
@@ -398,20 +452,20 @@
   }
 
   function renderPlantMarkers() {
-    clusterGroup.clearLayers();
+    plantLayer.clearLayers();
     curtailmentRingLayer.clearLayers();
     var rows = activePlantFilters.size === 0
       ? plantRows
       : plantRows.filter(function (r) { return activePlantFilters.has(r.technology_group); });
     rows.forEach(function (row) {
       var color = colorFor(row.technology_group);
-      var radius = Math.max(4, Math.min(16, Math.sqrt(row.mw || 1) * 1.3));
+      var radius = plantRadius(row.mw);
       var marker = L.circleMarker([row.lat, row.lon], {
-        radius: radius, color: color, fillColor: color, fillOpacity: 0.7, weight: 1
+        radius: radius, color: color, fillColor: color, fillOpacity: 0.85, weight: 1
       });
       var curtailment = curtailmentByPlantId && curtailmentByPlantId[row.plant_id];
       marker.bindPopup(plantPopupHtml(row, curtailment));
-      clusterGroup.addLayer(marker);
+      plantLayer.addLayer(marker);
       if (curtailment) {
         // Purely visual flag, not interactive -- clicks always reach the
         // marker above, never this ring (see note above renderPlantMarkers).
@@ -572,6 +626,59 @@
       console.error("No se pudo cargar ree_grid_nodes.json", err);
     });
 
+  // ---- International interconnections (Spain-France, Spain-Portugal,
+  // Spain-Morocco) -- see scripts/fetch_interconnections.py and the README
+  // for how each substation name was sourced from REE's own press/project
+  // material and matched against OSM. The line drawn is a STRAIGHT
+  // schematic segment between the two substations, not the real cable/line
+  // route -- never implied otherwise in the popup copy below.
+  var INTERCONNECTION_COLOR = "#0f8a8a";
+  var interconnectionLayer = L.layerGroup();
+
+  function interconnectionPopupHtml(conn, isLine) {
+    var html = '<div class="info-popup"><div class="title">' + escapeHtml(conn.label) + "</div>";
+    html += escapeHtml(conn.kind) + " · " + conn.voltage_kv + " kV · " + escapeHtml(conn.status) + "<br>";
+    html += escapeHtml(conn.note) + "<br>";
+    var unmatched = conn.ends.filter(function (e) { return !e.osm_matched; });
+    if (unmatched.length) {
+      html += '<div class="nc-note" style="color:var(--text-muted)">Extremo no localizado en OpenStreetMap: ' +
+        escapeHtml(unmatched.map(function (e) { return e.name; }).join(", ")) + '.' +
+        (isLine ? '' : ' Trazado esquemático, no la ruta real.') + '</div>';
+    } else if (isLine) {
+      html += '<div class="nc-note" style="color:var(--text-muted)">Trazado esquemático (línea recta entre subestaciones), no la ruta real del cable/línea.</div>';
+    }
+    html += '<a href="' + escapeHtml(conn.source_url) + '" target="_blank" rel="noopener">Fuente (REE) ↗</a></div>';
+    return html;
+  }
+
+  fetch("../data/processed/interconnections.json")
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (conns) {
+      conns.forEach(function (conn) {
+        var matchedEnds = conn.ends.filter(function (e) { return e.osm_matched; });
+        matchedEnds.forEach(function (end) {
+          var marker = L.circleMarker([end.lat, end.lon], {
+            radius: 6, color: INTERCONNECTION_COLOR, fillColor: INTERCONNECTION_COLOR,
+            fillOpacity: 0.55, weight: 1.5
+          });
+          marker.bindPopup(interconnectionPopupHtml(conn, false));
+          interconnectionLayer.addLayer(marker);
+        });
+        if (matchedEnds.length === 2) {
+          var line = L.polyline(matchedEnds.map(function (e) { return [e.lat, e.lon]; }), {
+            color: INTERCONNECTION_COLOR, weight: 2, dashArray: "6,6", opacity: 0.85, renderer: sharedRenderer
+          });
+          line.bindPopup(interconnectionPopupHtml(conn, true));
+          interconnectionLayer.addLayer(line);
+        }
+      });
+    })
+    .catch(function (err) {
+      console.error("No se pudo cargar interconnections.json", err);
+    });
+  map.addLayer(interconnectionLayer); // on by default -- 9 entries, cheap
+  map.attributionControl.addAttribution("Interconexiones: subestaciones nombradas por REE, ubicación vía OpenStreetMap, ODbL");
+
   function lineStyle(voltage, thin) {
     var kv = parseInt(voltage, 10) || 0;
     var color = kv >= 220000 ? "#e34948" : kv >= 66000 ? "#eda100" : "#898781";
@@ -727,10 +834,11 @@
   var layersControl = L.control.layers(
     { "Claro": lightLayer, "Calle": streetLayer, "Satélite": satelliteLayer, "Terreno": terrainLayer },
     {
-      "Centrales": clusterGroup,
+      "Centrales": plantLayer,
       "Curtailment (anillos)": curtailmentRingLayer,
       "Subestaciones 220/400 kV (OSM)": substationLayer,
       "Nodos de acceso 220/400 kV (REE)": reeNodeLayer,
+      "Interconexiones internacionales": interconnectionLayer,
       "Líneas de transporte (OSM)": transmissionLayer,
       "Distribución (OSM, zoom cercano)": distributionLayer,
       "Comunidades Autónomas": regionsLayer,

@@ -437,6 +437,64 @@ names aren't matched against plant/UP names (that would need its own fuzzy
 cross-match, like the plant↔UP one), so curtailment is not attributed to
 these nodes; see "Known gaps" below.
 
+## International interconnections (France, Portugal, Morocco)
+
+The map's layer control also has an **"Interconexiones internacionales"**
+overlay, on by default (just 9 entries, cheap). Unlike every other grid
+layer in this project, there is no single dataset to fetch for this —
+neither OSM nor REE tags "this is an international interconnection" as one
+coherent feature. `scripts/fetch_interconnections.py` instead:
+
+1. Hardcodes the list of known interconnections, each naming the
+   substation at both ends, sourced from REE's own press releases and
+   project pages (one `source_url` per entry — see the script or any
+   interconnection's map popup). No single REE page lists every
+   interconnection with substation names; this list was assembled from
+   several separate REE announcements (found via web search, 2026-12-11):
+   - **France** (4 AC lines + 1 underground DC): Vic–Baixas, Arkale–Argia,
+     Hernani–Argia, Biescas–Pragnères (all from a 2011 REE document on
+     north-eastern Catalonia's supply), plus the INELFE HVDC underground
+     link Santa Llogaia–Baixas (2015, 320kV, 64.5km, converter stations at
+     each end — the straight line this map draws between them is nowhere
+     near the real underground route).
+   - **Portugal** (2 AC lines): Cartelle–Lindoso (400kV double circuit,
+     1,400MW), and the new 2026 Fontefría–Viana do Castelo line (raises
+     total exchange capacity to 4,200MW ES→PT / 3,500MW PT→ES). Also
+     included: the Guillena–Puebla de Guzmán 400kV segment (2014) — this
+     is the **Spanish-only** internal reinforcement that feeds the
+     crossing toward Tavira, Portugal; the Portuguese-side substation
+     for that specific crossing wasn't confirmed in the sources checked,
+     so only the Spanish segment is drawn, with a note.
+   - **Morocco** (1 submarine AC link, 2 cables): Tarifa–Fardioua (1997 +
+     2006), capacity per REE's own exchange table: 900MW ES→MA / 600MW
+     MA→ES (an older source cites 700MW for the first cable alone —
+     discrepancy not resolved; REE's own table is used).
+2. Queries Overpass once for every `power=substation` in a bounding box
+   covering Spain, the French side of the Pyrenees/Basque border, northern
+   Portugal/the Algarve, and northern Morocco, then matches each hardcoded
+   substation name against the result.
+3. Writes `data/processed/interconnections.json`: one entry per
+   interconnection, each end's matched OSM coordinates (or `null` if no
+   matching substation was found — true for Fardioua, Morocco: OSM's
+   substation coverage there is much thinner than Spain's).
+
+**A plain substring match on these names is unreliable by itself** — an
+early version of this script matched "Vic" (the Spanish town/substation
+near Barcelona) to a French street-furniture pole named "VICTOR HUGO",
+just because "vic" is a substring of "victor". Fixed by stripping known
+OSM substation-name prefixes first (`Subestación de `, `Subestació de `,
+`Subestação do/da `, `Poste électrique de `, `SET `, etc.) and requiring
+an **exact** match on what's left; where several substations share a core
+name (e.g. Guillena has one generic "Subestación de Guillena" plus three
+solar-plant-specific ones also named after the town), the shortest/most
+generic original name wins. Every match is still just "an OSM substation
+with this name exists nearby" — not independent proof that's the real
+interconnection point — so each entry carries a `verified_by` field:
+`"ree_named + osm_matched"` (8 of 9) or `"ree_named_only"` (Tarifa–Fardioua,
+Moroccan end unmatched). The map never draws a line for a one-sided match,
+and every line/marker popup says plainly that the route shown is a
+straight schematic segment, not the real cable/line path.
+
 ## Region and province boundaries
 
 The map's layer control also has **"Comunidades Autónomas"** (on by default)
