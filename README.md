@@ -437,13 +437,13 @@ names aren't matched against plant/UP names (that would need its own fuzzy
 cross-match, like the plant↔UP one), so curtailment is not attributed to
 these nodes; see "Known gaps" below.
 
-## International interconnections (France, Portugal, Morocco)
+## Interconnections (international borders, islands, Ceuta)
 
-The map's layer control also has an **"Interconexiones internacionales"**
-overlay, on by default (just 9 entries, cheap). Unlike every other grid
-layer in this project, there is no single dataset to fetch for this —
-neither OSM nor REE tags "this is an international interconnection" as one
-coherent feature. `scripts/fetch_interconnections.py` instead:
+The map's layer control also has an **"Interconexiones (fronteras, islas,
+Ceuta)"** overlay, on by default (17 entries, cheap). Unlike every other
+grid layer in this project, there is no single dataset to fetch for this —
+neither OSM nor REE tags "this is an interconnection" as one coherent
+feature. `scripts/fetch_interconnections.py` instead:
 
 1. Hardcodes the list of known interconnections, each naming the
    substation at both ends, sourced from REE's own press releases and
@@ -469,31 +469,104 @@ coherent feature. `scripts/fetch_interconnections.py` instead:
      2006), capacity per REE's own exchange table: 900MW ES→MA / 600MW
      MA→ES (an older source cites 700MW for the first cable alone —
      discrepancy not resolved; REE's own table is used).
-2. Queries Overpass once for every `power=substation` in a bounding box
-   covering Spain, the French side of the Pyrenees/Basque border, northern
-   Portugal/the Algarve, and northern Morocco, then matches each hardcoded
-   substation name against the result.
-3. Writes `data/processed/interconnections.json`: one entry per
-   interconnection, each end's matched OSM coordinates (or `null` if no
-   matching substation was found — true for Fardioua, Morocco: OSM's
-   substation coverage there is much thinner than Spain's).
+   - **Mainland–Balearics** (1 HVDC link): the **Rómulo** project,
+     Morvedre (Sagunto, Valencia, 400kV)–Santa Ponça (Calvià, Mallorca,
+     220kV), ±250kV, 400MW, in service since 2011. Note: this is
+     sometimes assumed to land near Dénia — it doesn't; REE's own project
+     page names Morvedre/Sagunto as the peninsular converter station.
+   - **Balearics, internal** (4 links): Santa Ponça–Torrent (Mallorca↔
+     Ibiza, 132kV AC, in service ~2015, the world's longest AC submarine
+     link of its kind); Torrent–Formentera (Ibiza↔Formentera, 132kV AC,
+     2024–2025, Formentera now covers 100% of its demand through this
+     link per REE); Ciutadella–Cala Mesquida (Mallorca↔Menorca, 132kV AC,
+     in service since 2020, replacing a 1978–2017 cable); and a second,
+     **planned, not-yet-built** Mallorca↔Menorca link, Sant Martí (new,
+     Alcúdia)–Lithica (new, Ciutadella), in public consultation since
+     Feb 2026 — included so the map distinguishes "built" from
+     "proposed," not to imply it already exists.
+   - **Mainland–Ceuta** (1 link): Algeciras–Virgen de África, 132kV AC,
+     energized Aug 2026, Ceuta's first transmission-grid substation
+     (previously diesel-only). Independently corroborated as live: an
+     October 2026 Ceuta blackout was traced to a fault at the Algeciras
+     end.
+   - **Canary Islands, internal** (2 links): Playa Blanca–La Oliva
+     (Lanzarote↔Fuerteventura, 132kV, 2022 — a separate, older 66kV
+     cable between the same two islands, 2005, also exists and isn't
+     drawn separately); Chío–El Palmar (Tenerife↔La Gomera, 66kV,
+     submarine tendido completed Feb 2026 — **no source found confirms
+     the link has actually entered commercial service yet**, so its
+     `status` field says exactly that rather than assuming either way).
+   - **Checked and confirmed NOT to exist** (so not in the dataset, as a
+     deliberate negative finding rather than a silent omission): a
+     **Melilla** link, to either the peninsula or Morocco (Melilla runs
+     an isolated, largely diesel-fueled grid); and a **mainland↔Canarias**
+     link (Spain's own submissions to the EU cite distance and cost as
+     prohibitive — each Canary island's grid is isolated from the
+     peninsula, even though several, as above, now have links to their
+     island neighbors).
+2. Queries Overpass separately per region in `REGIONS` — `border`
+   (Spain + the French side of the Pyrenees/Basque border + northern
+   Portugal/the Algarve + northern Morocco), `baleares`, and `canarias` —
+   for every `power=substation`, caching each region's raw response
+   separately under `data/raw/interconnections/`, then matches each
+   hardcoded substation name **only against its own declared region's**
+   results.
+3. For any end that still has no OSM match, falls back to geocoding the
+   place name via the public Nominatim API (same pattern as
+   `scripts/fetch_osm_regions.py`) — e.g. there's no OSM substation
+   tagged "El Palmar" on La Gomera, so that end instead gets the
+   geocoded location of El Palmar itself. This is explicitly
+   lower-confidence ("the town is roughly here", not "the substation is
+   exactly here") and is marked as such: `location_source` is
+   `"osm_substation"` or `"nominatim_place"` per end, the map draws the
+   geocoded ones with a hollow/dashed marker instead of a solid dot, and
+   every popup says so in words.
+4. Writes `data/processed/interconnections.json`: one entry per
+   interconnection, with each end's coordinates (`null` if neither OSM
+   nor Nominatim found anything — true only for Fardioua, Morocco).
 
-**A plain substring match on these names is unreliable by itself** — an
-early version of this script matched "Vic" (the Spanish town/substation
-near Barcelona) to a French street-furniture pole named "VICTOR HUGO",
-just because "vic" is a substring of "victor". Fixed by stripping known
-OSM substation-name prefixes first (`Subestación de `, `Subestació de `,
-`Subestação do/da `, `Poste électrique de `, `SET `, etc.) and requiring
-an **exact** match on what's left; where several substations share a core
-name (e.g. Guillena has one generic "Subestación de Guillena" plus three
-solar-plant-specific ones also named after the town), the shortest/most
-generic original name wins. Every match is still just "an OSM substation
-with this name exists nearby" — not independent proof that's the real
-interconnection point — so each entry carries a `verified_by` field:
-`"ree_named + osm_matched"` (8 of 9) or `"ree_named_only"` (Tarifa–Fardioua,
-Moroccan end unmatched). The map never draws a line for a one-sided match,
-and every line/marker popup says plainly that the route shown is a
-straight schematic segment, not the real cable/line path.
+**A plain substring match on substation names is unreliable by itself** —
+an early version of this script matched "Vic" (the Spanish town/
+substation near Barcelona) to a French street-furniture pole named
+"VICTOR HUGO", just because "vic" is a substring of "victor". Fixed by
+stripping known OSM substation-name prefixes first (`Subestación de `,
+`Subestació de `, `Subestação do/da `, `Poste électrique de `, `SET `,
+etc. — including **bare** variants with no trailing "de/do/da", needed
+for names like "Subestación Formentera") and requiring an **exact** match
+on what's left, trying the longest/most-specific prefix first so a bare
+prefix never gets stripped before a more specific one that also matches
+(see `core_name` in the script); where several substations still share a
+core name (e.g. Guillena has one generic "Subestación de Guillena" plus
+three solar-plant-specific ones also named after the town), the shortest/
+most generic original name wins.
+
+**A single wide search box isn't enough disambiguation either**, once
+Baleares/Canarias were added — "Sant Martí" matches a real substation
+near Alcúdia, Mallorca, *and* a real, unrelated one near Barcelona, ~250km
+away; whichever the shortest-name tiebreak preferred would've been a
+coin-flip. Fixed by splitting Overpass into three separate regional
+queries (`REGIONS`: `border`/`baleares`/`canarias`) and having each
+interconnection end declare which one to search, so a same-named feature
+in the wrong region is excluded by construction rather than by a
+heuristic.
+
+Every match is still just "an OSM substation (or geocoded place) with
+this name exists" — not independent proof that's the real interconnection
+point — so each entry carries a `verified_by` field:
+`"ree_named + osm_matched"` (9 of 17), `"ree_named + place_geocoded"` (7 of
+17 — at least one end is a Nominatim fallback), or `"ree_named_only"`
+(1 of 17 — Tarifa–Fardioua, Moroccan end unmatched by either method; no
+source found even gives it consistent coordinates, let alone a
+consistent spelling — "Ferdjioua" in French-language material). The map
+never draws a line for a one-sided match, and every line/marker popup
+says plainly that the route shown is a straight schematic segment, not
+the real cable/line path.
+
+Note on the map's default view: the Canary Islands (~27–29°N, 13–18°W)
+sit well outside the default view centered on `[40.3, -3.7]` at zoom 6 —
+the legend's "Interconexiones" note says so explicitly, rather than
+leaving those three links to render silently off-screen with no
+indication they exist.
 
 ## Region and province boundaries
 
