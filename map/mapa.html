@@ -259,6 +259,12 @@
     "Almacenamiento / Híbridas"
   ];
   var SERIES_VARS = ["--series-1","--series-2","--series-3","--series-4","--series-5","--series-6","--series-7","--series-8"];
+  var TECH_ICON = {
+    "Solar": "☀️", "Eólica": "🌬️", "Hidráulica": "💧", "Gas / Ciclo Combinado": "🔥",
+    "Nuclear": "☢️", "Carbón y derivados": "⚫", "Cogeneración / Biomasa / Residuos": "♻️",
+    "Almacenamiento / Híbridas": "🔋", "Otros": "❔"
+  };
+  function iconFor(group) { return TECH_ICON[group] || TECH_ICON["Otros"]; }
 
   function cssVar(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -453,7 +459,7 @@
       item.className = "item" + (isActive ? " active" : "") + (isDim ? " dim" : "");
       item.setAttribute("aria-pressed", String(isActive));
       item.title = isActive ? "Clic para quitar " + group + " de la selección" : "Clic para añadir " + group + " a la selección";
-      item.innerHTML = '<span class="sw" style="background:var(' + varNameFor(group) + ')"></span>' + escapeHtml(group);
+      item.innerHTML = '<span class="tech-icon">' + iconFor(group) + '</span><span class="sw" style="background:var(' + varNameFor(group) + ')"></span>' + escapeHtml(group);
       item.addEventListener("click", function () { togglePlantFilter(group); });
       el.appendChild(item);
     });
@@ -496,7 +502,7 @@
   function plantPopupHtml(row, curtailment) {
     var html = '<div class="info-popup">';
     html += '<div class="title">' + escapeHtml(row.name || "Central sin nombre") + '</div>';
-    html += escapeHtml(row.technology_group) + " · " +
+    html += iconFor(row.technology_group) + " " + escapeHtml(row.technology_group) + " · " +
       (row.mw != null ? row.mw.toLocaleString("es-ES") + " MW" : "MW n/d") + "<br>";
     if (row.method && HYDRO_METHOD_ES[row.method]) {
       html += "Tipo: " + escapeHtml(HYDRO_METHOD_ES[row.method]) + "<br>";
