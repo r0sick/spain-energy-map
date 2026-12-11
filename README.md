@@ -368,18 +368,6 @@ use only for those specific records.
   remains useful only as an independent aggregate-capacity cross-check
   (71,727 installations, ~162,674 MW active peninsular, in kW in the raw
   file -- caught before reporting the wrong units, see commit history).
-- REE's grid-access node endpoints
-  (`ree.es/es/access_grid/getnodes?vol={220,400}&group=GI`) — clean,
-  unauthenticated JSON (427 nodes @220kV, 161 @400kV), geographically
-  cross-checked against our OSM substations (~85% mutual overlap within
-  1km). The ~10% of REE nodes with no nearby OSM substation are
-  interesting (several are named after specific plants, e.g. "SAUCELLE
-  220" for the Saucelle hydro plant, suggesting these are
-  generation-interconnection points rather than general substations) but,
-  unlike the ArcGIS `gen_spain` layer, no written authorization has been
-  sought for this specific endpoint, and it's still served from `ree.es`'s
-  domain under REE's general Aviso Legal, which requires authorization for
-  reuse/extraction. Not integrated pending that.
 - `tendido.org/centrales` — a well-presented independent map, but its own
   plant pages state the per-plant data (name, capacity, operator) comes
   from OpenStreetMap, not an independent source, and it only lists plants
@@ -418,6 +406,36 @@ licensed — attribution is in the map's own tile/overlay credits.
   every few months — the grid doesn't change fast enough to need more, and
   it caches raw responses in `data/raw/osm_grid/` so re-running after a
   processing tweak doesn't re-hit the API.
+
+## Grid-access nodes: REE (`access_grid/getnodes`)
+
+The map's layer control also has a **"Nodos de acceso 220/400 kV (REE)"**
+overlay, off by default. Source is REE's own `access_grid/getnodes` endpoint
+(`ree.es/es/access_grid/getnodes?vol={220,400}&group=GI`) — clean,
+unauthenticated JSON (427 nodes @220kV, 161 @400kV), fetched by
+`scripts/fetch_ree_grid_nodes.py` into `data/processed/ree_grid_nodes.csv`/
+`.json`. Used here under a **written authorization from REE obtained by the
+project owner** — same arrangement as the `gen_spain` plant registry above,
+but for this specific endpoint: unlike the ArcGIS geoportal, this one is
+served from `ree.es` itself, under REE's general Aviso Legal, which
+requires authorization for reuse/extraction. If that authorization is ever
+withdrawn, this source needs to come out again, same caveat as `gen_spain`.
+This was logged as "evaluated, not integrated" before that authorization
+was in place; see git history for the old revision of this section.
+
+`scripts/crossmatch_ree_grid_nodes.py` cross-checks every node against OSM's
+substations by proximity (≤1km, same Haversine helper the plant-merge
+duplicate checks use) — **93.7% matched** (checked directly; an earlier,
+pre-integration spot-check had estimated ~85%, a smaller/rougher sample).
+The unmatched ~6% are the actually interesting ones, so the map flags them
+with a distinct color/ring rather than hiding them: several are named after
+a specific plant (e.g. "BARRANCO TIRAJANA 220", "SAUCELLE 220") rather than
+a general substation name, suggesting these are
+generation-interconnection points OSM contributors wouldn't separately map
+as a substation. This is **still a purely visual reference layer** — node
+names aren't matched against plant/UP names (that would need its own fuzzy
+cross-match, like the plant↔UP one), so curtailment is not attributed to
+these nodes; see "Known gaps" below.
 
 ## Region and province boundaries
 
@@ -489,14 +507,15 @@ this pipeline (spot-checked at 96% overlap against `up_master.csv`).
   "% of actual output" figure would need a real-generation dataset (e.g.
   P48 schedules), which isn't fetched here. The UI labels it as
   "intensidad", not "% de producción", on purpose.
-- **Not attributed to substations.** There's no grid-connection dataset
-  in this project telling us which substation a given UP actually connects
-  to -- REE's `gen_spain` layer (now integrated, see "Coordinates" above)
-  doesn't carry that either, it's plant locations, not connection points;
-  the separately-evaluated grid-access node endpoints might, but aren't
-  integrated (see "Also evaluated, not integrated"). Guessing via
-  nearest-substation proximity would misrepresent real electrical
-  topology, so curtailment is shown at the **plant** level instead: on
+- **Not attributed to substations/nodes.** There's no grid-connection
+  dataset in this project telling us which substation or grid-access node a
+  given UP actually connects to -- REE's `gen_spain` layer doesn't carry
+  that either, it's plant locations, not connection points, and the
+  grid-access nodes (now integrated, see "Grid-access nodes: REE" above)
+  are shown as a plain visual layer, not name-matched against plants/UPs.
+  Guessing via nearest-node/substation proximity would misrepresent real
+  electrical topology, so curtailment is shown at the **plant** level
+  instead: on
   the map, a curtailed UP that also has a matched location gets a red
   ring around its existing marker (radius = intensity) and an extra line
   in its popup — it doesn't get a second, separately-clickable marker (an

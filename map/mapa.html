@@ -153,6 +153,13 @@
       (ver <code>scripts/fetch_osm_regions.py</code>). Límites de provincias: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>
       (dominio público), un nivel administrativo más detallado para la misma capa de referencia visual
       (ver <code>scripts/fetch_provinces.py</code>).
+      Nodos de acceso a la red (220/400 kV): <a href="https://www.ree.es" target="_blank" rel="noopener">REE</a>
+      (endpoint <code>access_grid/getnodes</code>), usado bajo autorización escrita de REE — este endpoint, a
+      diferencia del registro <code>gen_spain</code>, se sirve desde <code>ree.es</code> bajo su aviso legal
+      general, no bajo los términos propios del geoportal ArcGIS; capa puramente visual, cruzada por
+      proximidad (≤1km) contra las subestaciones de OSM para distinguir los nodos sin subestación cercana
+      (posibles puntos de interconexión de generación) — ver <code>scripts/fetch_ree_grid_nodes.py</code> /
+      <code>scripts/crossmatch_ree_grid_nodes.py</code> y el README para más detalle.
       Mapa base "Claro": &copy; Esri, HERE, Garmin, OpenStreetMap contributors.
     </div>
   </details>
@@ -175,6 +182,13 @@
           <div class="row"><span class="dot-sw" style="background:#898781"></span> Subestación 220/400 kV</div>
           <div class="row"><span class="line-sw" style="border-color:#e34948"></span> Línea ≥ 220 kV</div>
           <div class="row"><span class="line-sw" style="border-color:#eda100"></span> Línea 66–132 kV</div>
+        </div>
+      </div>
+      <div class="group">
+        <h3>Nodos de acceso (REE)</h3>
+        <div class="grid-key">
+          <div class="row"><span class="dot-sw" style="background:#2f6fb3"></span> Cerca de subestación OSM</div>
+          <div class="row"><span class="dot-sw" style="background:#b3822f"></span> Sin subestación OSM cercana</div>
         </div>
       </div>
       <div class="group" id="curtailment-legend-group" style="display:none;">
@@ -278,6 +292,7 @@
   // infrastructure and basemap all ultimately credit OSM now.
   map.attributionControl.addAttribution("Centrales y red eléctrica: &copy; OpenStreetMap contributors, ODbL");
   map.attributionControl.addAttribution("Límites autonómicos: &copy; OpenStreetMap contributors, ODbL (vía Nominatim)");
+  map.attributionControl.addAttribution("Nodos de acceso: &copy; REE (uso bajo autorización escrita)");
 
   L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
 
@@ -515,6 +530,48 @@
     return html;
   }
 
+  // ---- REE's own grid-access nodes (nudos de acceso) -- a separate source
+  // from OSM's substations above, used under a written authorization (same
+  // arrangement as the gen_spain plant registry, but for this ree.es
+  // endpoint specifically -- see README). Off by default: ~94% of these
+  // nodes sit within 1km of an OSM substation already shown by default, so
+  // showing both at once would mostly double up; this layer earns its
+  // keep for the unmatched ~6%, which read as generation-interconnection
+  // points rather than general substations (e.g. "SAUCELLE 220" next to
+  // the Saucelle hydro plant) -- flagged with a distinct color/ring rather
+  // than filtered out, since that's the actually interesting subset.
+  var REE_NODE_MATCHED_COLOR = "#2f6fb3";
+  var REE_NODE_UNMATCHED_COLOR = "#b3822f";
+  var reeNodeLayer = L.layerGroup();
+
+  function reeNodePopupHtml(row) {
+    var html = '<div class="info-popup"><div class="title">' + escapeHtml(row.name) + "</div>";
+    html += "Tensión: " + row.voltage_kv + " kV<br>";
+    html += row.matched_osm_substation
+      ? "Cerca de una subestación OSM (&lt;1km)<br>"
+      : "Sin subestación OSM cercana — posible punto de interconexión de generación<br>";
+    html += '<div class="nc-note" style="color:var(--text-muted)">Fuente: REE (access_grid/getnodes, autorización escrita)</div></div>';
+    return html;
+  }
+
+  fetch("../data/processed/ree_grid_nodes.json")
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (rows) {
+      rows.forEach(function (row) {
+        var matched = row.matched_osm_substation === true;
+        var color = matched ? REE_NODE_MATCHED_COLOR : REE_NODE_UNMATCHED_COLOR;
+        var marker = L.circleMarker([row.lat, row.lon], {
+          radius: matched ? 4 : 6, color: color, fillColor: color,
+          fillOpacity: matched ? 0.7 : 0.35, weight: matched ? 1 : 2
+        });
+        marker.bindPopup(reeNodePopupHtml(row));
+        reeNodeLayer.addLayer(marker);
+      });
+    })
+    .catch(function (err) {
+      console.error("No se pudo cargar ree_grid_nodes.json", err);
+    });
+
   function lineStyle(voltage, thin) {
     var kv = parseInt(voltage, 10) || 0;
     var color = kv >= 220000 ? "#e34948" : kv >= 66000 ? "#eda100" : "#898781";
@@ -673,6 +730,7 @@
       "Centrales": clusterGroup,
       "Curtailment (anillos)": curtailmentRingLayer,
       "Subestaciones 220/400 kV (OSM)": substationLayer,
+      "Nodos de acceso 220/400 kV (REE)": reeNodeLayer,
       "Líneas de transporte (OSM)": transmissionLayer,
       "Distribución (OSM, zoom cercano)": distributionLayer,
       "Comunidades Autónomas": regionsLayer,
