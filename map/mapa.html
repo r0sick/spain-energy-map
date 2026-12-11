@@ -117,6 +117,18 @@
   .info-popup .title { font-weight: 600; margin-bottom: 2px; }
   .info-popup .nc-note { color: #a85a00; font-size: 0.75rem; margin-top: 4px; }
 
+  /* Plant markers: a divIcon per plant (icon = technology), not a plain
+     circleMarker -- leaflet.css's default .leaflet-div-icon box/border is
+     overridden here so only our own icon paints. */
+  .leaflet-div-icon.plant-icon { background: transparent; border: none; }
+  .plant-icon-inner {
+    width: 100%; height: 100%; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    filter: drop-shadow(0 0 1.5px rgba(0,0,0,0.6)) drop-shadow(0 0 1.5px rgba(0,0,0,0.6));
+    cursor: pointer;
+  }
+  .tech-svg { width: 1em; height: 1em; display: inline-block; vertical-align: -0.15em; }
+
   @media (max-width: 640px) {
     #status-panel { right: 12px; max-width: none; }
   }
@@ -259,8 +271,16 @@
     "Almacenamiento / Híbridas"
   ];
   var SERIES_VARS = ["--series-1","--series-2","--series-3","--series-4","--series-5","--series-6","--series-7","--series-8"];
+  var WIND_TURBINE_SVG = '<svg class="tech-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<line x1="12" y1="22" x2="12" y2="9"></line>' +
+    '<circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none"></circle>' +
+    '<line x1="12" y1="8" x2="12.5" y2="2"></line>' +
+    '<line x1="12" y1="8" x2="17.5" y2="11.5"></line>' +
+    '<line x1="12" y1="8" x2="6.8" y2="12.8"></line>' +
+    '</svg>';
   var TECH_ICON = {
-    "Solar": "☀️", "Eólica": "🌬️", "Hidráulica": "💧", "Gas / Ciclo Combinado": "🔥",
+    "Solar": "☀️", "Eólica": WIND_TURBINE_SVG, "Hidráulica": "💧", "Gas / Ciclo Combinado": "🔥",
     "Nuclear": "☢️", "Carbón y derivados": "⚫", "Cogeneración / Biomasa / Residuos": "♻️",
     "Almacenamiento / Híbridas": "🔋", "Otros": "❔"
   };
@@ -355,13 +375,17 @@
 
   L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
 
-  // Every plant is its own small, always-visible dot -- no clustering.
+  // Every plant is its own small, always-visible icon -- no clustering.
   // This used to be an L.markerClusterGroup (bubbles that only resolved
   // into individual plants once zoomed past level 10), which hid most of
   // the ~2000 plants behind a handful of count bubbles at the national
-  // view. A plain L.layerGroup of small circleMarkers on the shared canvas
-  // renderer (set as the map's default renderer above) handles all ~2000
-  // at once without the clustering library.
+  // view. A later pass flattened that into plain canvas circleMarkers
+  // (cheap, but just a color dot). This is a further, EXPERIMENTAL step:
+  // each plant is now an L.marker with a divIcon (technology icon, see
+  // plantDivIcon below) so the icon is visible on the map itself, not just
+  // on click -- at the cost of ~2000 real DOM nodes instead of circles on
+  // one shared canvas. Revert to the canvas circleMarker version (see git
+  // history just before this comment changed) if that's too slow or busy.
   var plantLayer = L.layerGroup();
   map.addLayer(plantLayer);
   // Curtailment rings live in their own plain layer, kept in sync with
@@ -395,16 +419,24 @@
   });
   map.addControl(new ResetViewControl());
 
-  // Plants render as small, fixed-radius dots (color = technology) rather
-  // than MW-sized bubbles, since a bullet-style marker doesn't have room
-  // to encode size meaningfully -- see PLANT_DOT_RADIUS* below. A small
-  // step up for the handful of very large plants (>=500 MW: the nuclear
-  // and biggest hydro/CCGT stations) is the only size signal kept.
-  var PLANT_DOT_RADIUS = 3;
-  var PLANT_DOT_RADIUS_LARGE = 5;
+  // Plants render as small technology icons (sun/turbine/flame/etc., color =
+  // technology) directly on the map -- not just on click -- rather than
+  // plain dots. A small step up for the handful of very large plants
+  // (>=500 MW: the nuclear and biggest hydro/CCGT stations) is the only
+  // size signal kept; see PLANT_DOT_RADIUS* below (half the icon's pixel
+  // size -- the name predates the icon switch, kept to minimize the diff
+  // while this is still an experiment).
+  var PLANT_DOT_RADIUS = 7;
+  var PLANT_DOT_RADIUS_LARGE = 10;
   var PLANT_DOT_RADIUS_LARGE_MW = 500;
   function plantRadius(mw) {
     return (mw && mw >= PLANT_DOT_RADIUS_LARGE_MW) ? PLANT_DOT_RADIUS_LARGE : PLANT_DOT_RADIUS;
+  }
+  function plantDivIcon(group, mw) {
+    var size = plantRadius(mw) * 2;
+    var html = '<div class="plant-icon-inner" style="font-size:' + size + 'px;color:' + colorFor(group) + '">' +
+      iconFor(group) + '</div>';
+    return L.divIcon({ className: "plant-icon", html: html, iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
   }
 
   (function buildSizeLegend() {
@@ -472,11 +504,8 @@
       ? plantRows
       : plantRows.filter(function (r) { return activePlantFilters.has(r.technology_group); });
     rows.forEach(function (row) {
-      var color = colorFor(row.technology_group);
       var radius = plantRadius(row.mw);
-      var marker = L.circleMarker([row.lat, row.lon], {
-        radius: radius, color: color, fillColor: color, fillOpacity: 0.85, weight: 1
-      });
+      var marker = L.marker([row.lat, row.lon], { icon: plantDivIcon(row.technology_group, row.mw) });
       var curtailment = curtailmentByPlantId && curtailmentByPlantId[row.plant_id];
       marker.bindPopup(plantPopupHtml(row, curtailment));
       plantLayer.addLayer(marker);
