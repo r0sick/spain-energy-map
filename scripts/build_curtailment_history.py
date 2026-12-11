@@ -122,15 +122,22 @@ def attribute_to_plants(long_df: pd.DataFrame, period_days: int) -> pd.DataFrame
     return plants
 
 
-def attribute_to_nodes(plants: pd.DataFrame) -> pd.DataFrame:
-    """Group plants' curtailed_mwh by nearest REE grid node (precomputed,
-    proximity-based -- NOT verified electrical topology)."""
+def join_nearest_node(plants: pd.DataFrame) -> pd.DataFrame:
+    """Attach each plant's nearest REE grid node (precomputed, proximity-
+    based -- NOT verified electrical topology) -- kept as its own step so
+    the per-PLANT rows (for drill-down) and the per-NODE rollup both come
+    from exactly the same join, instead of two separate ones drifting."""
     nearest = pd.read_csv(PROCESSED_DIR / "plant_nearest_node.csv")[
         ["plant_id", "nearest_node_id", "nearest_node_name", "nearest_node_voltage_kv",
          "nearest_node_matched_osm", "distance_km"]
     ]
     joined = plants.merge(nearest, how="left", on="plant_id")
     joined["weak_assignment"] = joined["distance_km"] > 20
+    return joined
+
+
+def attribute_to_nodes(joined: pd.DataFrame) -> pd.DataFrame:
+    """Group plants' curtailed_mwh by nearest REE grid node."""
     grouped = joined.groupby(
         ["nearest_node_id", "nearest_node_name", "nearest_node_voltage_kv", "nearest_node_matched_osm"],
         dropna=False,
@@ -142,6 +149,29 @@ def attribute_to_nodes(plants: pd.DataFrame) -> pd.DataFrame:
         max_distance_km=("distance_km", "max"),
     ).reset_index()
     return grouped.sort_values("curtailed_mwh", ascending=False)
+
+
+PLANT_EXPORT_COLUMNS = [
+    "plant_id", "name_long", "agent_name", "technology_group", "mw_max",
+    "curtailed_mwh", "curtailment_intensity_pct",
+    "nearest_node_id", "nearest_node_name", "nearest_node_voltage_kv",
+    "distance_km", "weak_assignment",
+]
+
+
+def plants_for_export(joined: pd.DataFrame) -> list[dict]:
+    """Per-plant rows for the dashboard's node -> plant drill-down. NaN must
+    become a real None before json.dumps: a bare NaN token is valid for
+    Python's own reader but not valid JSON, and silently breaks a
+    browser's JSON.parse (the exact bug fixed in curtailment_by_plant.py).
+    Plain `.where(pd.notnull(df), None)` does NOT do this on a float
+    column -- pandas coerces the replacement back to NaN to keep the
+    column numeric (confirmed: it's a no-op there). Casting to object
+    dtype first is what actually makes None stick instead of a dtype
+    putting it back."""
+    subset = joined[PLANT_EXPORT_COLUMNS].sort_values("curtailed_mwh", ascending=False)
+    subset = subset.astype(object).where(pd.notnull(subset), None)
+    return subset.to_dict(orient="records")
 
 
 def build(year: int) -> list[dict]:
@@ -164,7 +194,8 @@ def build(year: int) -> list[dict]:
         # (a partial month's curtailment_intensity_pct would otherwise be
         # diluted against calendar days that aren't actually in the data).
         plants = attribute_to_plants(long_df, period_days=days_ok)
-        nodes = attribute_to_nodes(plants)
+        joined = join_nearest_node(plants)
+        nodes = attribute_to_nodes(joined)
         history.append({
             "year_month": label,
             "period_start": str(start),
@@ -174,6 +205,7 @@ def build(year: int) -> list[dict]:
             "plant_count": int(plants["plant_id"].nunique()),
             "curtailed_mwh_total": round(float(plants["curtailed_mwh"].sum()), 2),
             "top_nodes": nodes.head(15).to_dict(orient="records"),
+            "plants": plants_for_export(joined),
         })
         print(f"  {label}: {len(plants)} plants, {plants['curtailed_mwh'].sum():.1f} MWh curtailed total "
               f"({days_ok} day(s) ok, {days_failed} failed)")

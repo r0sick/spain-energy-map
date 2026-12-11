@@ -58,6 +58,39 @@
   }
   .map-cta h2 { margin: 0 0 4px; font-size: 1.05rem; }
   .map-cta p { margin: 0; color: var(--text-secondary); font-size: 0.88rem; max-width: 56ch; }
+  #history-table table tbody tr { cursor: pointer; }
+  #history-table table tbody tr:hover { background: var(--page-plane); }
+  #history-table table tbody tr.selected { background: color-mix(in srgb, var(--series-8) 12%, transparent); }
+  #history-table .drill-hint { color: var(--text-muted); font-size: 0.78rem; }
+
+  #history-drilldown {
+    margin-top: 14px;
+    border-top: 1px solid var(--gridline);
+    padding-top: 14px;
+  }
+  #history-drilldown h3 {
+    font-size: 0.92rem;
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #history-drilldown .close-drill {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.78rem;
+    text-decoration: underline;
+  }
+  #history-drilldown .drill-sub { color: var(--text-secondary); font-size: 0.82rem; margin: 0 0 10px; }
+  #history-drilldown .tech-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+
+  #history-trend rect.bar { cursor: pointer; }
+  #history-trend rect.bar.selected { stroke: var(--text-primary); stroke-width: 1.5; }
+  #history-trend text.bar-month { font-size: 10px; fill: var(--text-muted); }
+
   .map-cta a.btn {
     display: inline-flex;
     align-items: center;
@@ -147,16 +180,19 @@
   </section>
 
   <section class="card" id="curtailment-history-card" style="display:none;">
-    <h2>Top 15 nodos de red más curtailados, por mes</h2>
+    <h2>Curtailment por nodo de red, mes a mes</h2>
     <p class="chart-caption">Cada central curtailada se atribuye a su nodo de acceso de REE (220/400&nbsp;kV) más cercano —
       <strong>estimación por proximidad, no conexión eléctrica verificada</strong> (ver "Nodos de acceso" en el mapa y el README).
-      Las filas marcadas ⚠ incluyen al menos una planta a más de 20&nbsp;km del nodo, una asignación débil.</p>
+      Las filas marcadas ⚠ incluyen al menos una planta a más de 20&nbsp;km del nodo, una asignación débil.
+      Haz clic en un nodo para ver qué plantas se le atribuyen ese mes.</p>
+    <svg id="history-trend" width="100%" height="90" role="img" aria-label="MWh curtailados por mes"></svg>
     <div class="controls">
       <label class="rank-label" for="history-month">Mes</label>
       <select id="history-month" class="select-control"></select>
     </div>
     <p id="history-caption" class="chart-caption"></p>
     <div id="history-table"></div>
+    <div id="history-drilldown" style="display:none;"></div>
   </section>
 </main>
 
@@ -628,6 +664,9 @@
   // the card stays hidden if curtailment_history.json hasn't been built yet.
   var historyData = [];
   var MONTH_NAMES_ES_FULL = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var MONTH_NAMES_ES_SHORT = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  var historySort = { key: "curtailed_mwh", dir: -1 };
+  var selectedNodeId = null; // which node's plant list is expanded, or null
 
   function monthLabel(yearMonth) {
     var parts = yearMonth.split("-");
@@ -648,18 +687,74 @@
         opt.textContent = monthLabel(m.year_month);
         sel.appendChild(opt);
       });
-      sel.addEventListener("change", function () { renderHistory(sel.value); });
+      sel.addEventListener("change", function () { selectedNodeId = null; renderHistory(sel.value); });
       renderHistory(historyData[0].year_month);
     })
     .catch(function () {
       // Not built yet -- not an error, just not run (python scripts/build_curtailment_history.py).
     });
 
+  function renderTrendChart(selectedYearMonth) {
+    var svg = document.getElementById("history-trend");
+    svg.innerHTML = "";
+    var chrono = historyData.slice().sort(function (a, b) { return a.year_month < b.year_month ? -1 : 1; });
+    var width = svg.getBoundingClientRect().width || svg.parentElement.clientWidth || 800;
+    var height = 90, topPad = 6, bottomPad = 18, gap = 6;
+    svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+    var barW = Math.max((width - gap * (chrono.length - 1)) / chrono.length, 8);
+    var maxVal = Math.max.apply(null, chrono.map(function (m) { return m.curtailed_mwh_total; }).concat([1]));
+    var plotH = height - topPad - bottomPad;
+
+    chrono.forEach(function (m, i) {
+      var x = i * (barW + gap);
+      var h = Math.max((m.curtailed_mwh_total / maxVal) * plotH, 2);
+      var y = topPad + (plotH - h);
+      var rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", x);
+      rect.setAttribute("y", y);
+      rect.setAttribute("width", barW);
+      rect.setAttribute("height", h);
+      rect.setAttribute("rx", 3);
+      rect.setAttribute("class", "bar" + (m.year_month === selectedYearMonth ? " selected" : ""));
+      rect.setAttribute("fill", cssVar("--series-8"));
+      rect.addEventListener("click", function () {
+        selectedNodeId = null;
+        document.getElementById("history-month").value = m.year_month;
+        renderHistory(m.year_month);
+      });
+      rect.addEventListener("mousemove", function (evt) {
+        showTooltip(evt, "<strong>" + monthLabel(m.year_month) + "</strong><br>" +
+          Math.round(m.curtailed_mwh_total).toLocaleString("es-ES") + " MWh curtailados");
+      });
+      rect.addEventListener("mouseleave", hideTooltip);
+      svg.appendChild(rect);
+
+      var label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      label.setAttribute("x", x + barW / 2);
+      label.setAttribute("y", height - 4);
+      label.setAttribute("text-anchor", "middle");
+      label.setAttribute("class", "bar-month");
+      label.textContent = MONTH_NAMES_ES_SHORT[parseInt(m.year_month.split("-")[1], 10) - 1];
+      svg.appendChild(label);
+    });
+  }
+
+  function sortNodes(nodes) {
+    var key = historySort.key, dir = historySort.dir;
+    return nodes.slice().sort(function (a, b) {
+      var av = key === "nearest_node_name" ? a[key] : (a[key] || 0);
+      var bv = key === "nearest_node_name" ? b[key] : (b[key] || 0);
+      if (key === "nearest_node_name") return dir * String(av).localeCompare(String(bv), "es");
+      return dir * (av - bv);
+    });
+  }
+
   function renderHistory(yearMonth) {
     var month = historyData.find(function (m) { return m.year_month === yearMonth; });
     var caption = document.getElementById("history-caption");
     var el = document.getElementById("history-table");
-    if (!month) { el.innerHTML = ""; caption.textContent = ""; return; }
+    renderTrendChart(yearMonth);
+    if (!month) { el.innerHTML = ""; caption.textContent = ""; renderDrilldown(null, null); return; }
 
     caption.textContent = "Del " + formatDateEs(month.period_start) + " al " + formatDateEs(month.period_end) +
       ": " + month.plant_count + " plantas curtailadas (con ubicación cruzada), " +
@@ -667,32 +762,118 @@
 
     if (!month.top_nodes || !month.top_nodes.length) {
       el.innerHTML = '<div class="empty-state">Sin datos de curtailment para este mes.</div>';
+      renderDrilldown(null, null);
       return;
     }
 
+    var columns = [
+      { key: "nearest_node_name", label: "Nodo (REE)" },
+      { key: "nearest_node_voltage_kv", label: "kV" },
+      { key: "curtailed_mwh", label: "MWh curtailados" },
+      { key: "plant_count", label: "Plantas" },
+      { key: "min_distance_km", label: "Distancia (km)" },
+    ];
     var table = document.createElement("table");
     var thead = document.createElement("thead");
-    thead.innerHTML = "<tr><th>#</th><th>Nodo (REE)</th><th class=\"num\">kV</th>" +
-      "<th class=\"num\">MWh curtailados</th><th class=\"num\">Plantas</th><th class=\"num\">Distancia (km)</th></tr>";
+    var headRow = document.createElement("tr");
+    columns.forEach(function (col) {
+      var th = document.createElement("th");
+      th.textContent = col.label;
+      if (col.key !== "nearest_node_name") th.className = "num";
+      if (historySort.key === col.key) th.className = (th.className + " sorted").trim();
+      th.addEventListener("click", function () {
+        if (historySort.key === col.key) historySort.dir *= -1;
+        else { historySort.key = col.key; historySort.dir = col.key === "nearest_node_name" ? 1 : -1; }
+        renderHistory(yearMonth);
+      });
+      headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
     table.appendChild(thead);
+
     var tbody = document.createElement("tbody");
-    month.top_nodes.forEach(function (n, i) {
+    sortNodes(month.top_nodes).forEach(function (n) {
       var tr = document.createElement("tr");
+      tr.className = n.nearest_node_id === selectedNodeId ? "selected" : "";
       var weak = n.weak_count > 0;
       var distRange = n.min_distance_km.toLocaleString("es-ES", { maximumFractionDigits: 1 }) +
         (n.max_distance_km > n.min_distance_km ? "–" + n.max_distance_km.toLocaleString("es-ES", { maximumFractionDigits: 1 }) : "");
       tr.innerHTML =
-        "<td>" + (i + 1) + "</td>" +
         "<td>" + escapeHtml(n.nearest_node_name) + (weak ? ' <span title="Al menos una planta asignada a más de 20km -- estimación débil">⚠</span>' : "") + "</td>" +
         '<td class="num">' + escapeHtml(String(n.nearest_node_voltage_kv)) + "</td>" +
         '<td class="num">' + Math.round(n.curtailed_mwh).toLocaleString("es-ES") + "</td>" +
         '<td class="num">' + n.plant_count + "</td>" +
         '<td class="num">' + distRange + "</td>";
+      tr.addEventListener("click", function () {
+        selectedNodeId = selectedNodeId === n.nearest_node_id ? null : n.nearest_node_id;
+        renderHistory(yearMonth);
+      });
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
     el.innerHTML = "";
     el.appendChild(table);
+    var hint = document.createElement("p");
+    hint.className = "drill-hint";
+    hint.textContent = "Haz clic en una fila para ver sus plantas.";
+    el.appendChild(hint);
+
+    var selectedNode = month.top_nodes.find(function (n) { return n.nearest_node_id === selectedNodeId; });
+    renderDrilldown(month, selectedNode || null);
+  }
+
+  function renderDrilldown(month, node) {
+    var box = document.getElementById("history-drilldown");
+    if (!month || !node) { box.style.display = "none"; box.innerHTML = ""; return; }
+    box.style.display = "";
+
+    var plants = (month.plants || []).filter(function (p) { return p.nearest_node_id === node.nearest_node_id; })
+      .sort(function (a, b) { return b.curtailed_mwh - a.curtailed_mwh; });
+
+    var header = document.createElement("h3");
+    header.innerHTML = escapeHtml(node.nearest_node_name) + " (" + escapeHtml(String(node.nearest_node_voltage_kv)) + " kV)";
+    var closeBtn = document.createElement("button");
+    closeBtn.className = "close-drill";
+    closeBtn.type = "button";
+    closeBtn.textContent = "Cerrar ✕";
+    closeBtn.addEventListener("click", function () { selectedNodeId = null; renderHistory(month.year_month); });
+    header.appendChild(closeBtn);
+
+    var sub = document.createElement("p");
+    sub.className = "drill-sub";
+    sub.textContent = plants.length + " planta" + (plants.length === 1 ? "" : "s") + " atribuida" +
+      (plants.length === 1 ? "" : "s") + " a este nodo por proximidad, " +
+      monthLabel(month.year_month) + " -- no implica conexión eléctrica verificada.";
+
+    box.innerHTML = "";
+    box.appendChild(header);
+    box.appendChild(sub);
+
+    if (!plants.length) {
+      var empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "Sin plantas para este nodo.";
+      box.appendChild(empty);
+      return;
+    }
+
+    var table = document.createElement("table");
+    table.innerHTML = "<thead><tr><th>Planta</th><th>Tecnología</th><th class=\"num\">MW</th>" +
+      "<th class=\"num\">MWh curtailados</th><th class=\"num\">Intensidad</th><th class=\"num\">Distancia (km)</th></tr></thead>";
+    var tbody = document.createElement("tbody");
+    plants.forEach(function (p) {
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>" + escapeHtml(p.name_long || "") + "</td>" +
+        '<td><span class="tech-dot" style="background:' + colorFor(p.technology_group) + '"></span>' + escapeHtml(p.technology_group || "") + "</td>" +
+        '<td class="num">' + (p.mw_max != null ? p.mw_max.toLocaleString("es-ES", NUMFMT) : "–") + "</td>" +
+        '<td class="num">' + Math.round(p.curtailed_mwh).toLocaleString("es-ES") + "</td>" +
+        '<td class="num">' + (p.curtailment_intensity_pct != null ? p.curtailment_intensity_pct.toLocaleString("es-ES", { maximumFractionDigits: 2 }) + "%" : "–") + "</td>" +
+        '<td class="num">' + (p.distance_km != null ? p.distance_km.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + (p.weak_assignment ? " ⚠" : "") : "–") + "</td>";
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    box.appendChild(table);
   }
 })();
 </script>

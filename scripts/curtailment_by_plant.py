@@ -73,8 +73,12 @@ def build() -> pd.DataFrame:
     # reader, but not valid JSON, so a browser's strict JSON.parse throws and
     # silently kills the whole curtailment layer (found by testing in a real
     # browser -- the page's own .catch swallowed the error with no rings ever
-    # drawn and no console output). Converting to None first makes it `null`.
-    records = plants.where(pd.notnull(plants), None).to_dict(orient="records")
+    # drawn and no console output). `.where(pd.notnull(df), None)` alone does
+    # NOT fix this -- pandas coerces the replacement back to NaN to keep a
+    # float column numeric (confirmed separately while building the monthly
+    # history script). Casting to object dtype first is what actually makes
+    # None stick, which is what becomes JSON `null`.
+    records = plants.astype(object).where(pd.notnull(plants), None).to_dict(orient="records")
     out_path.write_text(
         json.dumps(records, ensure_ascii=False, default=str),
         encoding="utf-8",
