@@ -731,7 +731,7 @@
   function showToast(text) { toastText.textContent = text; toast.classList.add("visible"); }
   function hideToast() { toast.classList.remove("visible"); }
 
-  function makeLazyLineLayer(url, thin, label) {
+  function makeLazyLineLayer(url, thin, label, requireVoltage) {
     var group = L.layerGroup();
     var loaded = false;
     group.ensureLoaded = function () {
@@ -742,6 +742,10 @@
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (rows) {
           rows.forEach(function (row) {
+            // "Línea sin datos" (no voltage tag, or an unparseable one like
+            // "medium") -- excluded here rather than drawn as an unlabeled
+            // gray line, for layers where a known voltage is required.
+            if (requireVoltage && !(parseInt(row.voltage, 10) > 0)) return;
             var line = L.polyline(row.coords, lineStyle(row.voltage, thin));
             line.bindPopup(linePopupHtml(row));
             group.addLayer(line);
@@ -763,8 +767,8 @@
   // but we don't fight the layer-control checkbox over it -- the shared
   // canvas renderer (above) handles the full set reasonably, it's just
   // busiest at a national zoom.
-  var transmissionLayer = makeLazyLineLayer("../data/processed/osm_transmission_lines.json", false, "líneas de transporte");
-  var distributionLayer = makeLazyLineLayer("../data/processed/osm_distribution_lines.json", true, "líneas de distribución");
+  var transmissionLayer = makeLazyLineLayer("../data/processed/osm_transmission_lines.json", false, "líneas de transporte", true);
+  var distributionLayer = makeLazyLineLayer("../data/processed/osm_distribution_lines.json", true, "líneas de distribución", false);
 
   // ---- Boundary reference layers (Comunidades Autónomas, Provincias): purely
   // visual -- no data is attached to them and nothing on the map filters by
