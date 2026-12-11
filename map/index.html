@@ -91,6 +91,22 @@
   #history-trend rect.bar.selected { stroke: var(--text-primary); stroke-width: 1.5; }
   #history-trend text.bar-month { font-size: 10px; fill: var(--text-muted); }
 
+  #lookup-mode { display: flex; gap: 8px; }
+  #lookup-search { flex: 1; min-width: 220px; }
+  .verified-badge, .estimate-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 0.74rem; font-weight: 600; border-radius: 6px; padding: 1px 7px; white-space: nowrap;
+  }
+  .verified-badge { color: #1a7f37; background: rgba(26,127,55,0.12); }
+  .estimate-badge { color: var(--text-muted); background: var(--page-plane); border: 1px solid var(--border); font-weight: 500; }
+  :root[data-theme="dark"] .verified-badge { color: #4fd87a; background: rgba(79,216,122,0.14); }
+  #lookup-results .lookup-detail { padding: 12px 0; border-top: 1px solid var(--gridline); }
+  #lookup-results .lookup-detail:first-child { border-top: none; padding-top: 4px; }
+  #lookup-results .lookup-head { font-size: 0.95rem; color: var(--text-primary); margin: 0 0 4px; }
+  #lookup-results .lookup-note { margin: 4px 0; font-size: 0.85rem; color: var(--text-secondary); }
+  #lookup-results .lookup-source { font-size: 0.8rem; }
+  #lookup-results table { margin-top: 6px; }
+
   .map-cta a.btn {
     display: inline-flex;
     align-items: center;
@@ -193,6 +209,22 @@
     <p id="history-caption" class="chart-caption"></p>
     <div id="history-table"></div>
     <div id="history-drilldown" style="display:none;"></div>
+  </section>
+
+  <section class="card" id="connection-lookup-card">
+    <h2>Buscar conexión planta ↔ nodo de red</h2>
+    <p class="chart-caption">Busca una planta para ver a qué nodo de acceso de REE conecta, o busca un nodo/subestación
+      (p. ej. "San Serván 220") para ver qué plantas tiene asignadas. La mayoría de asignaciones son
+      <strong>estimaciones por proximidad</strong> (nodo REE más cercano por distancia, no conexión eléctrica confirmada) —
+      las marcadas <span class="verified-badge">✓ verificado</span> están comprobadas con documentación pública (CNMC, DOE).
+      Para añadir nuevas verificaciones: <a href="https://claude.ai/artifact/L91UxbfvRukxBdYVboLfTu" target="_blank" rel="noopener">herramienta de verificación ↗</a> (privada).</p>
+    <div class="controls">
+      <div id="lookup-mode" role="group" aria-label="Buscar por"></div>
+      <input id="lookup-search" type="search" list="lookup-datalist-plant" placeholder="Nombre de planta…" aria-label="Buscar planta o nodo">
+    </div>
+    <datalist id="lookup-datalist-plant"></datalist>
+    <datalist id="lookup-datalist-node"></datalist>
+    <div id="lookup-results"></div>
   </section>
 </main>
 
@@ -875,6 +907,185 @@
     table.appendChild(tbody);
     box.appendChild(table);
   }
+
+  // ---- Plant <-> grid node connection lookup (data/processed/plant_nearest_node.json) ----
+  // Proximity-based nearest REE access node, productionized from the manual Claude-artifact
+  // lookup tool. A few entries are independently verified against public CNMC/DOE filings.
+  var VERIFIED_CONNECTIONS = {
+    "OSM:788718935": {
+      substation: "Bienvenida", voltage_kv: "400",
+      note: "Confirmado por una resolución de la CNMC: línea aérea de evacuación a 400kV hasta Bienvenida (Badajoz), compartida con la planta Calzadilla B.",
+      source_url: "https://cnmc.es/sites/default/files/2190303_1.pdf"
+    },
+    "OSM:15810209": {
+      substation: "Arañuelo", voltage_kv: "400",
+      note: "Confirmado por un acuerdo de la CNMC sobre la autorización de PSF Talayuela (Genia Extremadura Solar): permiso de acceso y conexión a Arañuelo 400kV.",
+      source_url: "https://www.cnmc.es/sites/default/files/2239520_2.pdf"
+    },
+    "OSM:1494044924": {
+      substation: "SET Renopool → San Serván (REE)", voltage_kv: "220/30 → 220",
+      note: "Caso de dos pasos (DOE Extremadura, expte. IA24/1903): evacúa a la subestación privada SET Renopool (220/30kV, compartida con CS Badajoz 2 y 4); el punto de conexión a la red de transporte de ese clúster, según la planta hermana CS Badajoz 4, es San Serván (REE) -- inferido, no del expediente propio de esta planta.",
+      source_url: "https://doe.juntaex.es/pdfs/doe/2026/1540o/26062096.pdf"
+    }
+  };
+
+  var lookupPlants = [];
+  var lookupNodesByKey = new Map();
+  var lookupMode = "plant";
+
+  function normalizeSearch(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+
+  function buildLookupModeToggle() {
+    var el = document.getElementById("lookup-mode");
+    el.innerHTML = "";
+    [["plant", "Planta"], ["node", "Nodo de red (subestación)"]].forEach(function (pair) {
+      var chip = document.createElement("button");
+      chip.className = "chip";
+      chip.type = "button";
+      chip.setAttribute("aria-pressed", String(lookupMode === pair[0]));
+      chip.textContent = pair[1];
+      chip.addEventListener("click", function () {
+        if (lookupMode === pair[0]) return;
+        lookupMode = pair[0];
+        var input = document.getElementById("lookup-search");
+        input.value = "";
+        input.placeholder = lookupMode === "plant" ? "Nombre de planta…" : 'Nombre de nodo, p. ej. "San Serván 220"…';
+        input.setAttribute("list", lookupMode === "plant" ? "lookup-datalist-plant" : "lookup-datalist-node");
+        buildLookupModeToggle();
+        renderLookupResults("");
+      });
+      el.appendChild(chip);
+    });
+  }
+
+  function verifiedBadge(plantId) {
+    return VERIFIED_CONNECTIONS[plantId]
+      ? '<span class="verified-badge" title="Verificado con documentación pública">✓ verificado</span>'
+      : '<span class="estimate-badge" title="Nodo REE más cercano por distancia -- no es conexión eléctrica confirmada">≈ estimado</span>';
+  }
+
+  function renderPlantDetail(p) {
+    var v = VERIFIED_CONNECTIONS[p.plant_id];
+    var box = document.createElement("div");
+    box.className = "lookup-detail";
+    box.innerHTML =
+      '<p class="lookup-head"><strong>' + escapeHtml(p.name) + '</strong> &nbsp;' +
+        '<span class="tech-dot" style="background:' + colorFor(p.technology_group) + '"></span>' + escapeHtml(p.technology_group || "") +
+        (isFinite(p.mw) ? ' · ' + p.mw.toLocaleString("es-ES", NUMFMT) + ' MW' : '') +
+      '</p>' +
+      '<p class="lookup-note">Nodo de red: <strong>' + escapeHtml(v ? v.substation : p.nearest_node_name) + '</strong>' +
+        ' (' + escapeHtml(String(v ? v.voltage_kv : p.nearest_node_voltage_kv)) + ' kV)' +
+        (v ? '' : ', a ' + p.distance_km.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + ' km') +
+        ' &nbsp;' + verifiedBadge(p.plant_id) +
+      '</p>' +
+      (v ? '<p class="lookup-note">' + escapeHtml(v.note) + ' <a class="lookup-source" href="' + escapeHtml(v.source_url) + '" target="_blank" rel="noopener">Fuente ↗</a></p>' : '');
+    return box;
+  }
+
+  function renderNodeDetail(n) {
+    var box = document.createElement("div");
+    box.className = "lookup-detail";
+    var header = document.createElement("p");
+    header.className = "lookup-head";
+    header.innerHTML = '<strong>' + escapeHtml(n.name) + '</strong> (' + escapeHtml(String(n.voltage_kv)) + ' kV) — ' +
+      n.plants.length + ' planta' + (n.plants.length === 1 ? '' : 's') + ' asignada' + (n.plants.length === 1 ? '' : 's') + ' por proximidad';
+    box.appendChild(header);
+
+    var table = document.createElement("table");
+    table.innerHTML = '<thead><tr><th>Planta</th><th>Tecnología</th><th class="num">MW</th><th class="num">Distancia (km)</th><th>Estado</th></tr></thead>';
+    var tbody = document.createElement("tbody");
+    n.plants.slice().sort(function (a, b) { return (b.mw || 0) - (a.mw || 0); }).forEach(function (p) {
+      var v = VERIFIED_CONNECTIONS[p.plant_id];
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>" + escapeHtml(p.name) + "</td>" +
+        '<td><span class="tech-dot" style="background:' + colorFor(p.technology_group) + '"></span>' + escapeHtml(p.technology_group || "") + "</td>" +
+        '<td class="num">' + (isFinite(p.mw) ? p.mw.toLocaleString("es-ES", NUMFMT) : "–") + "</td>" +
+        '<td class="num">' + (v ? "–" : p.distance_km.toLocaleString("es-ES", { maximumFractionDigits: 1 })) + "</td>" +
+        "<td>" + verifiedBadge(p.plant_id) + "</td>";
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    box.appendChild(table);
+    return box;
+  }
+
+  function renderLookupResults(query) {
+    var el = document.getElementById("lookup-results");
+    if (!lookupPlants.length) {
+      el.innerHTML = '<div class="load-error">No se pudo cargar plant_nearest_node.json. Ejecuta scripts/nearest_grid_node.py (ver README).</div>';
+      return;
+    }
+    var q = normalizeSearch(query.trim());
+    if (!q) {
+      el.innerHTML = '<div class="empty-state">' +
+        (lookupMode === "plant" ? "Escribe el nombre de una planta." : 'Escribe el nombre de un nodo, p. ej. "San Serván 220".') +
+        '</div>';
+      return;
+    }
+    el.innerHTML = "";
+    if (lookupMode === "plant") {
+      var matches = lookupPlants.filter(function (p) { return normalizeSearch(p.name).indexOf(q) !== -1; }).slice(0, 25);
+      if (!matches.length) { el.innerHTML = '<div class="empty-state">Sin resultados para "' + escapeHtml(query) + '".</div>'; return; }
+      matches.forEach(function (p) { el.appendChild(renderPlantDetail(p)); });
+    } else {
+      var nodes = Array.from(lookupNodesByKey.values()).filter(function (n) { return normalizeSearch(n.name).indexOf(q) !== -1; }).slice(0, 15);
+      if (!nodes.length) { el.innerHTML = '<div class="empty-state">Sin resultados para "' + escapeHtml(query) + '".</div>'; return; }
+      nodes.forEach(function (n) { el.appendChild(renderNodeDetail(n)); });
+    }
+  }
+
+  fetch("../data/processed/plant_nearest_node.json")
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (rows) {
+      lookupPlants = rows.map(function (p) {
+        return {
+          plant_id: p.plant_id, name: p.name, technology_group: p.technology_group,
+          mw: parseFloat(p.mw), nearest_node_id: p.nearest_node_id,
+          nearest_node_name: p.nearest_node_name, nearest_node_voltage_kv: p.nearest_node_voltage_kv,
+          distance_km: p.distance_km
+        };
+      });
+      lookupPlants.forEach(function (p) {
+        if (!lookupNodesByKey.has(p.nearest_node_id)) {
+          lookupNodesByKey.set(p.nearest_node_id, { id: p.nearest_node_id, name: p.nearest_node_name, voltage_kv: p.nearest_node_voltage_kv, plants: [] });
+        }
+        lookupNodesByKey.get(p.nearest_node_id).plants.push(p);
+      });
+
+      var plantList = document.getElementById("lookup-datalist-plant");
+      var plantFrag = document.createDocumentFragment();
+      lookupPlants.forEach(function (p) {
+        var opt = document.createElement("option");
+        opt.value = p.name;
+        plantFrag.appendChild(opt);
+      });
+      plantList.appendChild(plantFrag);
+
+      var nodeList = document.getElementById("lookup-datalist-node");
+      var nodeFrag = document.createDocumentFragment();
+      Array.from(lookupNodesByKey.values())
+        .sort(function (a, b) { return a.name.localeCompare(b.name, "es"); })
+        .forEach(function (n) {
+          var opt = document.createElement("option");
+          opt.value = n.name;
+          nodeFrag.appendChild(opt);
+        });
+      nodeList.appendChild(nodeFrag);
+
+      buildLookupModeToggle();
+      renderLookupResults("");
+    })
+    .catch(function () {
+      document.getElementById("lookup-results").innerHTML =
+        '<div class="load-error">No se pudo cargar plant_nearest_node.json. Ejecuta scripts/nearest_grid_node.py (ver README).</div>';
+    });
+
+  document.getElementById("lookup-search").addEventListener("input", function (e) {
+    renderLookupResults(e.target.value);
+  });
 })();
 </script>
 </body>
