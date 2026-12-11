@@ -117,16 +117,10 @@
   .info-popup .title { font-weight: 600; margin-bottom: 2px; }
   .info-popup .nc-note { color: #a85a00; font-size: 0.75rem; margin-top: 4px; }
 
-  /* Plant markers: a divIcon per plant (icon = technology), not a plain
-     circleMarker -- leaflet.css's default .leaflet-div-icon box/border is
-     overridden here so only our own icon paints. */
-  .leaflet-div-icon.plant-icon { background: transparent; border: none; }
-  .plant-icon-inner {
-    width: 100%; height: 100%; line-height: 1;
-    display: flex; align-items: center; justify-content: center;
-    filter: drop-shadow(0 0 1.5px rgba(0,0,0,0.6)) drop-shadow(0 0 1.5px rgba(0,0,0,0.6));
-    cursor: pointer;
-  }
+  /* .tech-svg: sizes the wind-turbine glyph (the one technology icon that's
+     real SVG, not emoji text) wherever it's inlined -- legend, popups. The
+     on-map markers draw their icon straight onto the shared canvas instead
+     (see PlantMarker/buildIconCache), not through this class. */
   .tech-svg { width: 1em; height: 1em; display: inline-block; vertical-align: -0.15em; }
 
   @media (max-width: 640px) {
@@ -302,7 +296,7 @@
     });
   }
 
-  document.documentElement.addEventListener("themechange", function () { renderPlantMarkers(); });
+  document.documentElement.addEventListener("themechange", function () { buildIconCache(); renderPlantMarkers(); });
 
   // ---- Legend: hidden by default, toggled via a small floating button ----
   var legendPanel = document.getElementById("legend-panel");
@@ -390,12 +384,16 @@
   // into individual plants once zoomed past level 10), which hid most of
   // the ~2000 plants behind a handful of count bubbles at the national
   // view. A later pass flattened that into plain canvas circleMarkers
-  // (cheap, but just a color dot). This is a further, EXPERIMENTAL step:
-  // each plant is now an L.marker with a divIcon (technology icon, see
-  // plantDivIcon below) so the icon is visible on the map itself, not just
-  // on click -- at the cost of ~2000 real DOM nodes instead of circles on
-  // one shared canvas. Revert to the canvas circleMarker version (see git
-  // history just before this comment changed) if that's too slow or busy.
+  // (cheap, but just a color dot), then a divIcon-per-plant experiment put
+  // a real technology icon on every marker -- at the cost of ~2000 real DOM
+  // nodes, which turned out too heavy. This is the fix: icons are back to
+  // being canvas-drawn (see PlantMarker/buildIconCache below), same cost
+  // class as the plain-dot version, by pre-rendering each technology's icon
+  // to a small offscreen canvas ONCE and blitting that cached bitmap onto
+  // the shared renderer for every plant, instead of building a DOM element
+  // per plant. This is the same general idea vector map libraries use
+  // (MapLibre etc.) to draw thousands of point icons cheaply via a small
+  // shared sprite/texture rather than one DOM node per point.
   var plantLayer = L.layerGroup();
   map.addLayer(plantLayer);
   // Curtailment rings live in their own plain layer, kept in sync with
@@ -433,21 +431,77 @@
   // technology) directly on the map -- not just on click -- rather than
   // plain dots. A small step up for the handful of very large plants
   // (>=500 MW: the nuclear and biggest hydro/CCGT stations) is the only
-  // size signal kept; see PLANT_DOT_RADIUS* below (half the icon's pixel
-  // size -- the name predates the icon switch, kept to minimize the diff
-  // while this is still an experiment).
+  // size signal kept.
   var PLANT_DOT_RADIUS = 7;
   var PLANT_DOT_RADIUS_LARGE = 10;
   var PLANT_DOT_RADIUS_LARGE_MW = 500;
   function plantRadius(mw) {
     return (mw && mw >= PLANT_DOT_RADIUS_LARGE_MW) ? PLANT_DOT_RADIUS_LARGE : PLANT_DOT_RADIUS;
   }
-  function plantDivIcon(group, mw) {
-    var size = plantRadius(mw) * 2;
-    var html = '<div class="plant-icon-inner" style="font-size:' + size + 'px;color:' + colorFor(group) + '">' +
-      iconFor(group) + '</div>';
-    return L.divIcon({ className: "plant-icon", html: html, iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+
+  // One small offscreen canvas per technology, drawn once and reused as a
+  // drawImage() source for every plant of that technology -- the actual
+  // "sprite" here. Rebuilt on theme change too, since colorFor() reads
+  // --series-* custom properties that differ between light/dark.
+  var ICON_CANVAS_SIZE = 32; // rasterized bigger than it's ever drawn, for crisp downscaling
+  var ICON_CANVAS_CACHE = {};
+  function renderIconCanvas(group) {
+    var c = document.createElement("canvas");
+    c.width = c.height = ICON_CANVAS_SIZE;
+    var ctx = c.getContext("2d");
+    var mid = ICON_CANVAS_SIZE / 2;
+    var color = colorFor(group);
+    if (group === "Eólica") {
+      // Same tower+nacelle+3-blade shape as WIND_TURBINE_SVG above, drawn
+      // with canvas path commands instead of SVG so it can be cached as a
+      // bitmap and blitted cheaply, scaled from the SVG's 24x24 viewBox.
+      var s = ICON_CANVAS_SIZE / 24;
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2 * s;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(12 * s, 22 * s); ctx.lineTo(12 * s, 9 * s);
+      ctx.moveTo(12 * s, 8 * s); ctx.lineTo(12.5 * s, 2 * s);
+      ctx.moveTo(12 * s, 8 * s); ctx.lineTo(17.5 * s, 11.5 * s);
+      ctx.moveTo(12 * s, 8 * s); ctx.lineTo(6.8 * s, 12.8 * s);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(12 * s, 8 * s, 1.1 * s, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // Emoji glyphs are already colorful (pre-rendered by the font) --
+      // fillStyle has no effect on them, same tradeoff as the legend/popup
+      // icons elsewhere on this page.
+      ctx.font = (ICON_CANVAS_SIZE * 0.82) + "px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(iconFor(group), mid, mid * 1.05);
+    }
+    return c;
   }
+  function buildIconCache() {
+    SERIES_ORDER.concat(["Otros"]).forEach(function (group) { ICON_CANVAS_CACHE[group] = renderIconCanvas(group); });
+  }
+  buildIconCache();
+
+  // A plain L.CircleMarker, so hit-testing/click/popup behave exactly as
+  // the canvas-dot version did -- _updatePath still draws the circle via
+  // the normal code path, this just also blits the cached icon on top of
+  // it, straight onto the same shared canvas, no extra DOM/layer per plant.
+  var PlantMarker = L.CircleMarker.extend({
+    _updatePath: function () {
+      L.CircleMarker.prototype._updatePath.call(this);
+      var icon = ICON_CANVAS_CACHE[this.options.techGroup] || ICON_CANVAS_CACHE["Otros"];
+      if (!icon || !this._point) return;
+      var ctx = this._renderer._ctx;
+      var p = this._point;
+      var s = this._radius * 2.2;
+      ctx.globalAlpha = 1; // icon stays fully opaque regardless of the circle's own fillOpacity
+      ctx.drawImage(icon, p.x - s / 2, p.y - s / 2, s, s);
+    }
+  });
 
   (function buildSizeLegend() {
     var el = document.getElementById("bubble-scale");
@@ -515,7 +569,11 @@
       : plantRows.filter(function (r) { return activePlantFilters.has(r.technology_group); });
     rows.forEach(function (row) {
       var radius = plantRadius(row.mw);
-      var marker = L.marker([row.lat, row.lon], { icon: plantDivIcon(row.technology_group, row.mw) });
+      var color = colorFor(row.technology_group);
+      var marker = new PlantMarker([row.lat, row.lon], {
+        radius: radius, color: color, fillColor: color, fillOpacity: 0.85, weight: 1,
+        techGroup: row.technology_group
+      });
       var curtailment = curtailmentByPlantId && curtailmentByPlantId[row.plant_id];
       marker.bindPopup(plantPopupHtml(row, curtailment));
       plantLayer.addLayer(marker);
