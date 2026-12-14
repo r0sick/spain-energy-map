@@ -182,7 +182,7 @@
       <label class="rank-label" for="curtailment-metric">Ranking por</label>
       <select id="curtailment-metric" class="select-control">
         <option value="curtailment_intensity_pct" selected>Intensidad (% de capacidad instalada)</option>
-        <option value="curtailed_mwh">MWh curtailados (total)</option>
+        <option value="curtailed_mwh">MWh curtailed (total)</option>
       </select>
       <label class="rank-label" for="curtailment-count">Mostrar</label>
       <select id="curtailment-count" class="select-control">
@@ -201,7 +201,7 @@
       <strong>estimación por proximidad, no conexión eléctrica verificada</strong> (ver "Nodos de acceso" en el mapa y el README).
       Las filas marcadas ⚠ incluyen al menos una planta a más de 20&nbsp;km del nodo, una asignación débil.
       Haz clic en un nodo para ver qué plantas se le atribuyen ese mes.</p>
-    <svg id="history-trend" width="100%" height="90" role="img" aria-label="MWh curtailados por mes"></svg>
+    <svg id="history-trend" width="100%" height="90" role="img" aria-label="MWh curtailed por mes"></svg>
     <div class="controls">
       <label class="rank-label" for="history-month">Mes</label>
       <select id="history-month" class="select-control"></select>
@@ -662,8 +662,8 @@
     caption.textContent = "Del " + formatDateEs(curtailmentData.period_start) + " al " +
       formatDateEs(curtailmentData.period_end) + " (ESIOS I90DIA, datos definitivos con ~90 días de retraso). " +
       (isIntensity
-        ? "Intensidad = MWh curtailados ÷ (capacidad instalada × horas del periodo) -- una aproximación, no el % real de producción perdida."
-        : "MWh totales curtailados (instrucciones de reducción por restricciones técnicas) en el periodo.");
+        ? "Intensidad = MWh curtailed ÷ (capacidad instalada × horas del periodo) -- una aproximación, no el % real de producción perdida."
+        : "MWh totales curtailed (instrucciones de reducción por restricciones técnicas) en el periodo.");
 
     var rows = curtailmentData.agents.slice().sort(function (a, b) { return b[metric] - a[metric]; });
     var n = curtailmentState.count > 0 ? curtailmentState.count : rows.length;
@@ -758,7 +758,7 @@
       });
       rect.addEventListener("mousemove", function (evt) {
         showTooltip(evt, "<strong>" + monthLabel(m.year_month) + "</strong><br>" +
-          Math.round(m.curtailed_mwh_total).toLocaleString("es-ES") + " MWh curtailados");
+          Math.round(m.curtailed_mwh_total).toLocaleString("es-ES") + " MWh curtailed");
       });
       rect.addEventListener("mouseleave", hideTooltip);
       svg.appendChild(rect);
@@ -803,7 +803,7 @@
     var columns = [
       { key: "nearest_node_name", label: "Nodo (REE)" },
       { key: "nearest_node_voltage_kv", label: "kV" },
-      { key: "curtailed_mwh", label: "MWh curtailados" },
+      { key: "curtailed_mwh", label: "MWh curtailed" },
       { key: "plant_count", label: "Plantas" },
       { key: "min_distance_km", label: "Distancia (km)" },
     ];
@@ -893,7 +893,7 @@
 
     var table = document.createElement("table");
     table.innerHTML = "<thead><tr><th>Planta</th><th>Tecnología</th><th class=\"num\">MW</th>" +
-      "<th class=\"num\">MWh curtailados</th><th class=\"num\">Intensidad</th><th class=\"num\">Distancia (km)</th></tr></thead>";
+      "<th class=\"num\">MWh curtailed</th><th class=\"num\">Intensidad</th><th class=\"num\">Distancia (km)</th></tr></thead>";
     var tbody = document.createElement("tbody");
     plants.forEach(function (p) {
       var tr = document.createElement("tr");
