@@ -713,13 +713,15 @@
       document.getElementById("curtailment-history-card").style.display = "";
       var sel = document.getElementById("history-month");
       sel.innerHTML = "";
-      historyData.forEach(function (m) {
-        var opt = document.createElement("option");
-        opt.value = m.year_month;
-        opt.textContent = monthLabel(m.year_month);
-        sel.appendChild(opt);
-      });
+      months.slice().sort(function (a, b) { return a.year_month < b.year_month ? -1 : 1; })
+        .forEach(function (m) {
+          var opt = document.createElement("option");
+          opt.value = m.year_month;
+          opt.textContent = monthLabel(m.year_month);
+          sel.appendChild(opt);
+        });
       sel.addEventListener("change", function () { selectedNodeId = null; renderHistory(sel.value); });
+      sel.value = historyData[0].year_month;
       renderHistory(historyData[0].year_month);
     })
     .catch(function () {
