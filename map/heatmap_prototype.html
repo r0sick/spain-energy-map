@@ -241,13 +241,6 @@
     var daysInMonth = matrix.length;
     grid.innerHTML = "";
     grid.style.gridTemplateColumns = "34px repeat(" + daysInMonth + ", minmax(20px, 28px))";
-    grid.appendChild(document.createElement("div")).className = "hm-corner";
-    for (var d = 0; d < daysInMonth; d++) {
-      var dl = document.createElement("div");
-      dl.className = "hm-col-label";
-      dl.textContent = d + 1;
-      grid.appendChild(dl);
-    }
     var hours = [];
     for (var hh = 0; hh < 24; hh++) hours.push(hh);
     hours.forEach(function (hour) {
@@ -276,6 +269,15 @@
         grid.appendChild(cell);
       });
     });
+    // X-axis (day) ticks go along the bottom, not the top, matching conventional
+    // chart-axis placement.
+    grid.appendChild(document.createElement("div")).className = "hm-corner";
+    for (var d = 0; d < daysInMonth; d++) {
+      var dl = document.createElement("div");
+      dl.className = "hm-col-label";
+      dl.textContent = d + 1;
+      grid.appendChild(dl);
+    }
 
     scaleBar.style.background = "linear-gradient(to right, var(--gridline), color-mix(in srgb, var(" + varName + ") 100%, var(--gridline)))";
     scaleMax.textContent = Math.round(max).toLocaleString("es-ES") + " MWh (celda máx.)";
@@ -333,13 +335,6 @@
       " El color es el MWh/día medio curtailado en esa hora durante ese mes, para poder comparar meses de distinta duración.";
 
     yearGrid.innerHTML = "";
-    yearGrid.appendChild(document.createElement("div")).className = "hm-corner";
-    for (var h = 0; h < 24; h++) {
-      var hl = document.createElement("div");
-      hl.className = "hm-col-label";
-      hl.textContent = h;
-      yearGrid.appendChild(hl);
-    }
     rows.forEach(function (r) {
       var ml = document.createElement("div");
       ml.className = "hm-row-label";
@@ -361,6 +356,15 @@
         yearGrid.appendChild(cell);
       });
     });
+    // X-axis (hour) ticks go along the bottom, not the top, matching conventional
+    // chart-axis placement.
+    yearGrid.appendChild(document.createElement("div")).className = "hm-corner";
+    for (var h = 0; h < 24; h++) {
+      var hl = document.createElement("div");
+      hl.className = "hm-col-label";
+      hl.textContent = h;
+      yearGrid.appendChild(hl);
+    }
 
     yearScaleBar.style.background = "linear-gradient(to right, var(--gridline), color-mix(in srgb, var(" + varName + ") 100%, var(--gridline)))";
     yearScaleMax.textContent = Math.round(max).toLocaleString("es-ES") + " MWh/día (celda máx.)";
