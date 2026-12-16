@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
-<title>Prototipo — Heatmap de curtailment</title>
+<title>Curtailment por hora — Spain Energy Map</title>
 <link rel="stylesheet" href="shared.css">
 <style>
   :root { --heat-all: #3a7ca5; } /* distinct from every --series-N (shared.css) so
     "Todas" doesn't read as the same grey as Carbón y derivados (--series-6) */
 
-  .proto-banner {
+  .scope-banner {
     background: var(--surface-1);
     border: 1px dashed var(--border);
     border-radius: 10px;
@@ -19,7 +18,7 @@
     color: var(--text-secondary);
     font-size: 0.85rem;
   }
-  .proto-banner strong { color: var(--text-primary); }
+  .scope-banner strong { color: var(--text-primary); }
 
   .select-control {
     background: var(--page-plane);
@@ -56,6 +55,19 @@
     cursor: default;
   }
   .hm-cell:hover { outline: 1.5px solid var(--text-primary); outline-offset: -1.5px; }
+  .hm-row-clickable { cursor: pointer; }
+  .hm-row-clickable.hm-row-label:hover { text-decoration: underline; color: var(--text-primary); }
+
+  .back-link {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 5px 2px;
+    text-decoration: underline;
+  }
+  .back-link:hover { color: var(--text-primary); }
 
   .heatmap-scale {
     display: flex;
@@ -76,52 +88,41 @@
 
 <header>
   <div>
-    <h1>Prototipo — Heatmap de curtailment por día y hora</h1>
-    <p>No enlazado desde el dashboard todavía. Fuente: ESIOS I90DIA (archivo 34, tabla I90DIA03), sentido "Bajar" (instrucción de reducir producción por restricciones técnicas).</p>
+    <h1>Curtailment por día, hora y mes</h1>
+    <p>Fuente: ESIOS I90DIA (archivo 34, tabla I90DIA03), sentido "Bajar" (instrucción de reducir producción por restricciones técnicas).</p>
   </div>
   <div class="header-actions">
+    <nav class="page-nav" aria-label="Navegación">
+      <a href="index.html">Resumen</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="heatmap.html" aria-current="page">Heatmap</a>
+    </nav>
     <button id="theme-toggle" type="button" aria-label="Cambiar tema">🌓 Auto</button>
   </div>
 </header>
 
 <main>
-  <div class="proto-banner">
+  <div class="scope-banner">
     <strong>Nota de alcance:</strong> este heatmap agrega <strong>todas</strong> las Unidades de Programación de tipo Generación con tecnología conocida (2.972 de 2.972 en el registro), no solo las que tienen una planta geolocalizada. Por eso sus totales mensuales son bastante más altos que los de "Curtailment por nodo de red" en el dashboard principal, que sí se limita a las ~205 UP con planta cruzada — son dos alcances distintos a propósito, no una inconsistencia. Datos definitivos con ~90 días de retraso, igual que el resto del sitio.
   </div>
 
   <section class="card">
-    <h2>MWh curtailed por día y hora</h2>
+    <h2 id="hm-heading" tabindex="-1">Curtailment por hora</h2>
     <div class="controls">
-      <label class="rank-label" for="hm-month">Mes</label>
-      <select id="hm-month" class="select-control"></select>
       <label class="rank-label" for="hm-tech">Tecnología</label>
       <select id="hm-tech" class="select-control"></select>
+      <label class="rank-label" for="hm-month">Vista</label>
+      <select id="hm-month" class="select-control"></select>
+      <button id="hm-back" type="button" class="back-link" style="display:none">← Todos los meses</button>
     </div>
     <p id="hm-caption" class="chart-caption"></p>
     <div id="heatmap-wrap" class="heatmap-scroll">
       <div id="heatmap-grid" class="heatmap-grid"></div>
     </div>
     <div class="heatmap-scale">
-      <span>0 MWh</span>
+      <span id="hm-scale-min">0 MWh</span>
       <span class="bar" id="hm-scale-bar"></span>
       <span id="hm-scale-max"></span>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>MWh curtailed por mes y hora (visión anual)</h2>
-    <div class="controls">
-      <label class="rank-label" for="hm-year-tech">Tecnología</label>
-      <select id="hm-year-tech" class="select-control"></select>
-    </div>
-    <p id="hm-year-caption" class="chart-caption"></p>
-    <div id="heatmap-year-wrap" class="heatmap-scroll">
-      <div id="heatmap-year-grid" class="heatmap-grid"></div>
-    </div>
-    <div class="heatmap-scale">
-      <span>0 MWh/día</span>
-      <span class="bar" id="hm-year-scale-bar"></span>
-      <span id="hm-year-scale-max"></span>
     </div>
   </section>
 </main>
@@ -186,44 +187,69 @@
   }
   function hideTooltip() { tooltip.style.opacity = "0"; }
 
-  var monthSel = document.getElementById("hm-month");
   var techSel = document.getElementById("hm-tech");
+  var monthSel = document.getElementById("hm-month");
+  var backBtn = document.getElementById("hm-back");
+  var heading = document.getElementById("hm-heading");
   var caption = document.getElementById("hm-caption");
   var grid = document.getElementById("heatmap-grid");
+  var scaleMin = document.getElementById("hm-scale-min");
   var scaleBar = document.getElementById("hm-scale-bar");
   var scaleMax = document.getElementById("hm-scale-max");
 
-  var yearTechSel = document.getElementById("hm-year-tech");
-  var yearCaption = document.getElementById("hm-year-caption");
-  var yearGrid = document.getElementById("heatmap-year-grid");
-  var yearScaleBar = document.getElementById("hm-year-scale-bar");
-  var yearScaleMax = document.getElementById("hm-year-scale-max");
-
   var history = [];
 
-  function currentMonth() {
-    return history.find(function (m) { return m.year_month === monthSel.value; });
-  }
-
-  function populateTechSelect(month) {
+  function populateTechSelect() {
     var prev = techSel.value;
+    var set = {};
+    history.forEach(function (m) { m.technologies.forEach(function (t) { set[t] = true; }); });
+    var all = sortTechs(Object.keys(set));
     techSel.innerHTML = "";
-    var sorted = sortTechs(month.technologies);
-    sorted.forEach(function (t) {
+    all.forEach(function (t) {
       var opt = document.createElement("option");
       opt.value = t;
       opt.textContent = t;
       techSel.appendChild(opt);
     });
-    techSel.value = month.technologies.indexOf(prev) !== -1 ? prev : "Todas";
+    techSel.value = all.indexOf(prev) !== -1 ? prev : "Todas";
+  }
+
+  // The month select doubles as the view state: "" means the annual (month x
+  // hour) view, a year_month value means the drill-down (day x hour) view for
+  // that month. Clicking a month row in the annual grid just sets this select
+  // and re-renders, so there is one source of truth for which view is showing.
+  function goToMonth(yearMonth) {
+    monthSel.value = yearMonth;
+    render();
+    // The clicked row label/cell is removed on render (grid.innerHTML reset), which
+    // would otherwise drop keyboard focus to <body> -- move it to the heading instead.
+    heading.focus();
   }
 
   function render() {
-    var month = currentMonth();
-    if (!month) return;
-    populateTechSelect(month);
+    if (!history.length) return;
+    if (monthSel.value === "") {
+      renderYearView();
+    } else {
+      var month = history.find(function (m) { return m.year_month === monthSel.value; });
+      if (!month) { monthSel.value = ""; renderYearView(); return; }
+      renderMonthView(month);
+    }
+  }
+
+  function renderMonthView(month) {
+    backBtn.style.display = "";
+    heading.textContent = "Curtailment por hora — " + monthLabel(month.year_month);
     var tech = techSel.value;
+    var daysInMonth = month.days_in_month;
+    // A technology can be entirely absent from a given month's data (zero
+    // curtailment, not missing data) -- fall back to an all-zero matrix of the
+    // right shape instead of leaving the grid stale from the previous render.
     var matrix = month.matrix[tech];
+    if (!matrix) {
+      matrix = [];
+      for (var i = 0; i < daysInMonth; i++) matrix.push(new Array(24).fill(0));
+    }
     var varName = tech === "Todas" ? "--heat-all" : varNameFor(tech);
 
     var max = 0;
@@ -238,7 +264,6 @@
     // Días en el eje X (columnas), horas en el eje Y (filas) -- se lee mejor la curva
     // de un día concreto bajando por una columna. El nº de columnas depende del mes
     // (28-31 días), así que el grid-template-columns se fija aquí, no en el CSS.
-    var daysInMonth = matrix.length;
     grid.innerHTML = "";
     grid.style.gridTemplateColumns = "34px repeat(" + daysInMonth + ", minmax(20px, 28px))";
     var hours = [];
@@ -279,29 +304,15 @@
       grid.appendChild(dl);
     }
 
+    scaleMin.textContent = "0 MWh";
     scaleBar.style.background = "linear-gradient(to right, var(--gridline), color-mix(in srgb, var(" + varName + ") 100%, var(--gridline)))";
     scaleMax.textContent = Math.round(max).toLocaleString("es-ES") + " MWh (celda máx.)";
   }
 
-  function populateYearTechSelect() {
-    var prev = yearTechSel.value;
-    var set = {};
-    history.forEach(function (m) { m.technologies.forEach(function (t) { set[t] = true; }); });
-    var all = Object.keys(set);
-    yearTechSel.innerHTML = "";
-    sortTechs(all).forEach(function (t) {
-      var opt = document.createElement("option");
-      opt.value = t;
-      opt.textContent = t;
-      yearTechSel.appendChild(opt);
-    });
-    yearTechSel.value = all.indexOf(prev) !== -1 ? prev : "Todas";
-  }
-
-  function renderYear() {
-    if (!history.length) return;
-    populateYearTechSelect();
-    var tech = yearTechSel.value;
+  function renderYearView() {
+    backBtn.style.display = "none";
+    heading.textContent = "Curtailment por hora — todos los meses";
+    var tech = techSel.value;
     var varName = tech === "Todas" ? "--heat-all" : varNameFor(tech);
     var chronological = history.slice().sort(function (a, b) { return a.year_month < b.year_month ? -1 : 1; });
 
@@ -329,45 +340,57 @@
     var yearTotal = rows.reduce(function (sum, r) { return sum + r.monthTotal; }, 0);
     var span = rows.length === 1 ? monthLabel(rows[0].month.year_month)
       : monthLabel(rows[0].month.year_month) + " a " + monthLabel(rows[rows.length - 1].month.year_month);
-    yearCaption.textContent = "De " + span + ". " +
+    caption.textContent = "De " + span + ". " +
       Math.round(yearTotal).toLocaleString("es-ES") + " MWh curtailed" +
       (tech === "Todas" ? " en total." : " en " + tech + ".") +
-      " El color es el MWh/día medio curtailado en esa hora durante ese mes, para poder comparar meses de distinta duración.";
+      " El color es el MWh/día medio curtailado en esa hora durante ese mes. Haz clic en un mes para ver el detalle por día.";
 
-    yearGrid.innerHTML = "";
+    grid.innerHTML = "";
+    grid.style.gridTemplateColumns = "34px repeat(24, minmax(20px, 28px))";
     rows.forEach(function (r) {
+      var yearMonth = r.month.year_month;
       var ml = document.createElement("div");
-      ml.className = "hm-row-label";
-      ml.textContent = MONTH_NAMES_ES_SHORT[parseInt(r.month.year_month.split("-")[1], 10) - 1];
-      yearGrid.appendChild(ml);
+      ml.className = "hm-row-label hm-row-clickable";
+      ml.textContent = MONTH_NAMES_ES_SHORT[parseInt(yearMonth.split("-")[1], 10) - 1];
+      ml.setAttribute("role", "button");
+      ml.setAttribute("tabindex", "0");
+      ml.title = "Ver " + monthLabel(yearMonth) + " por día y hora";
+      ml.addEventListener("click", function () { goToMonth(yearMonth); });
+      ml.addEventListener("keydown", function (evt) {
+        if (evt.key === "Enter" || evt.key === " ") { evt.preventDefault(); goToMonth(yearMonth); }
+      });
+      grid.appendChild(ml);
       r.perHourAvg.forEach(function (avg, hour) {
         var cell = document.createElement("div");
-        cell.className = "hm-cell";
+        cell.className = "hm-cell hm-row-clickable";
         var pct = avg > 0 ? Math.max(8, max > 0 ? Math.round((avg / max) * 100) : 0) : 0;
         cell.style.background = pct === 0
           ? "var(--gridline)"
           : "color-mix(in srgb, var(" + varName + ") " + pct + "%, var(--gridline))";
+        cell.title = "Ver " + monthLabel(yearMonth) + " por día y hora";
         cell.addEventListener("mousemove", function (evt) {
-          showTooltip(evt, "<strong>" + monthLabel(r.month.year_month) + ", " + hour + ":00–" + hour + ":59</strong><br>" +
+          showTooltip(evt, "<strong>" + monthLabel(yearMonth) + ", " + hour + ":00–" + hour + ":59</strong><br>" +
             avg.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " MWh/día curtailed" +
             (tech === "Todas" ? "" : " (" + escapeHtml(tech) + ")"));
         });
         cell.addEventListener("mouseleave", hideTooltip);
-        yearGrid.appendChild(cell);
+        cell.addEventListener("click", function () { goToMonth(yearMonth); });
+        grid.appendChild(cell);
       });
     });
     // X-axis (hour) ticks go along the bottom, not the top, matching conventional
     // chart-axis placement.
-    yearGrid.appendChild(document.createElement("div")).className = "hm-corner";
+    grid.appendChild(document.createElement("div")).className = "hm-corner";
     for (var h = 0; h < 24; h++) {
       var hl = document.createElement("div");
       hl.className = "hm-col-label";
       hl.textContent = h;
-      yearGrid.appendChild(hl);
+      grid.appendChild(hl);
     }
 
-    yearScaleBar.style.background = "linear-gradient(to right, var(--gridline), color-mix(in srgb, var(" + varName + ") 100%, var(--gridline)))";
-    yearScaleMax.textContent = Math.round(max).toLocaleString("es-ES") + " MWh/día (celda máx.)";
+    scaleMin.textContent = "0 MWh/día";
+    scaleBar.style.background = "linear-gradient(to right, var(--gridline), color-mix(in srgb, var(" + varName + ") 100%, var(--gridline)))";
+    scaleMax.textContent = Math.round(max).toLocaleString("es-ES") + " MWh/día (celda máx.)";
   }
 
   fetch("../data/processed/curtailment_heatmap.json")
@@ -375,6 +398,12 @@
     .then(function (months) {
       if (!Array.isArray(months) || !months.length) return;
       history = months;
+      populateTechSelect();
+
+      var allOpt = document.createElement("option");
+      allOpt.value = "";
+      allOpt.textContent = "Vista anual (todos los meses)";
+      monthSel.appendChild(allOpt);
       var chronological = months.slice().sort(function (a, b) { return a.year_month < b.year_month ? -1 : 1; });
       chronological.forEach(function (m) {
         var opt = document.createElement("option");
@@ -382,24 +411,22 @@
         opt.textContent = monthLabel(m.year_month);
         monthSel.appendChild(opt);
       });
-      var mostRecent = months.slice().sort(function (a, b) { return a.year_month < b.year_month ? 1 : -1; })[0];
-      monthSel.value = mostRecent.year_month;
+      monthSel.value = "";
       render();
-      renderYear();
     })
     .catch(function (err) {
       caption.textContent = "No se pudo cargar curtailment_heatmap.json -- ¿se ha ejecutado scripts/build_curtailment_heatmap.py?";
-      yearCaption.textContent = caption.textContent;
       console.error(err);
     });
 
   monthSel.addEventListener("change", render);
   techSel.addEventListener("change", render);
-  yearTechSel.addEventListener("change", renderYear);
-  document.documentElement.addEventListener("themechange", function () {
+  backBtn.addEventListener("click", function () {
+    monthSel.value = "";
     render();
-    renderYear();
+    heading.focus();
   });
+  document.documentElement.addEventListener("themechange", render);
 })();
 </script>
 </body>
