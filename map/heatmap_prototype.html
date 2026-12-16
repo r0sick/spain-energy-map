@@ -32,7 +32,7 @@
   .rank-label { color: var(--text-secondary); font-size: 0.85rem; }
   .chart-caption { margin: -4px 0 14px; color: var(--text-secondary); font-size: 0.85rem; }
 
-  #heatmap-wrap { overflow-x: auto; }
+  .heatmap-scroll { overflow-x: auto; }
   .heatmap-grid {
     display: grid;
     grid-template-columns: 34px repeat(24, minmax(20px, 28px));
@@ -98,13 +98,30 @@
       <select id="hm-tech" class="select-control"></select>
     </div>
     <p id="hm-caption" class="chart-caption"></p>
-    <div id="heatmap-wrap">
+    <div id="heatmap-wrap" class="heatmap-scroll">
       <div id="heatmap-grid" class="heatmap-grid"></div>
     </div>
     <div class="heatmap-scale">
       <span>0 MWh</span>
       <span class="bar" id="hm-scale-bar"></span>
       <span id="hm-scale-max"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>MWh curtailed por mes y hora (visión anual)</h2>
+    <div class="controls">
+      <label class="rank-label" for="hm-year-tech">Tecnología</label>
+      <select id="hm-year-tech" class="select-control"></select>
+    </div>
+    <p id="hm-year-caption" class="chart-caption"></p>
+    <div id="heatmap-year-wrap" class="heatmap-scroll">
+      <div id="heatmap-year-grid" class="heatmap-grid"></div>
+    </div>
+    <div class="heatmap-scale">
+      <span>0 MWh/día</span>
+      <span class="bar" id="hm-year-scale-bar"></span>
+      <span id="hm-year-scale-max"></span>
     </div>
   </section>
 </main>
@@ -123,6 +140,22 @@
   ];
   var SERIES_VARS = ["--series-1","--series-2","--series-3","--series-4","--series-5","--series-6","--series-7","--series-8"];
   var MONTH_NAMES_ES_FULL = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var MONTH_NAMES_ES_SHORT = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+
+  // Match the series-color order (shared.css/SERIES_ORDER) instead of alphabetical,
+  // so technology dropdowns read the same way the rest of the dashboard's legends do;
+  // "Todas" always first, anything not in SERIES_ORDER (e.g. "Otros") sorts last.
+  function sortTechs(list) {
+    return list.slice().sort(function (a, b) {
+      if (a === "Todas") return -1;
+      if (b === "Todas") return 1;
+      var ia = SERIES_ORDER.indexOf(a), ib = SERIES_ORDER.indexOf(b);
+      if (ia === -1 && ib === -1) return a < b ? -1 : 1;
+      if (ia === -1) return 1;
+      if (ib === -1) return -1;
+      return ia - ib;
+    });
+  }
 
   function varNameFor(tech) {
     var idx = SERIES_ORDER.indexOf(tech);
@@ -160,6 +193,12 @@
   var scaleBar = document.getElementById("hm-scale-bar");
   var scaleMax = document.getElementById("hm-scale-max");
 
+  var yearTechSel = document.getElementById("hm-year-tech");
+  var yearCaption = document.getElementById("hm-year-caption");
+  var yearGrid = document.getElementById("heatmap-year-grid");
+  var yearScaleBar = document.getElementById("hm-year-scale-bar");
+  var yearScaleMax = document.getElementById("hm-year-scale-max");
+
   var history = [];
 
   function currentMonth() {
@@ -169,18 +208,7 @@
   function populateTechSelect(month) {
     var prev = techSel.value;
     techSel.innerHTML = "";
-    // Match the series-color order (shared.css/SERIES_ORDER) instead of the JSON's
-    // alphabetical order, so the dropdown reads the same way the rest of the
-    // dashboard's legends do; anything not in SERIES_ORDER (e.g. "Otros") sorts last.
-    var sorted = month.technologies.slice().sort(function (a, b) {
-      if (a === "Todas") return -1;
-      if (b === "Todas") return 1;
-      var ia = SERIES_ORDER.indexOf(a), ib = SERIES_ORDER.indexOf(b);
-      if (ia === -1 && ib === -1) return a < b ? -1 : 1;
-      if (ia === -1) return 1;
-      if (ib === -1) return -1;
-      return ia - ib;
-    });
+    var sorted = sortTechs(month.technologies);
     sorted.forEach(function (t) {
       var opt = document.createElement("option");
       opt.value = t;
@@ -245,6 +273,91 @@
     scaleMax.textContent = Math.round(max).toLocaleString("es-ES") + " MWh (celda máx.)";
   }
 
+  function populateYearTechSelect() {
+    var prev = yearTechSel.value;
+    var set = {};
+    history.forEach(function (m) { m.technologies.forEach(function (t) { set[t] = true; }); });
+    var all = Object.keys(set);
+    yearTechSel.innerHTML = "";
+    sortTechs(all).forEach(function (t) {
+      var opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      yearTechSel.appendChild(opt);
+    });
+    yearTechSel.value = all.indexOf(prev) !== -1 ? prev : "Todas";
+  }
+
+  function renderYear() {
+    if (!history.length) return;
+    populateYearTechSelect();
+    var tech = yearTechSel.value;
+    var varName = tech === "Todas" ? "--heat-all" : varNameFor(tech);
+    var chronological = history.slice().sort(function (a, b) { return a.year_month < b.year_month ? -1 : 1; });
+
+    // One row per month: sum the day x hour matrix down to a per-hour total for that
+    // month, then divide by days_ok (not days_in_month) so a month with gaps isn't
+    // read as quieter than it really was -- then months of different lengths (28-31
+    // days) are still comparable on an MWh/día basis.
+    var rows = chronological.map(function (month) {
+      var matrix = month.matrix[tech];
+      var perHourTotal = new Array(24).fill(0);
+      if (matrix) {
+        matrix.forEach(function (day) {
+          day.forEach(function (mwh, h) { perHourTotal[h] += mwh; });
+        });
+      }
+      var days = month.days_ok > 0 ? month.days_ok : month.days_in_month;
+      var perHourAvg = perHourTotal.map(function (v) { return v / days; });
+      var monthTotal = perHourTotal.reduce(function (a, b) { return a + b; }, 0);
+      return { month: month, perHourAvg: perHourAvg, monthTotal: monthTotal };
+    });
+
+    var max = 0;
+    rows.forEach(function (r) { r.perHourAvg.forEach(function (v) { if (v > max) max = v; }); });
+
+    var yearTotal = rows.reduce(function (sum, r) { return sum + r.monthTotal; }, 0);
+    var span = rows.length === 1 ? monthLabel(rows[0].month.year_month)
+      : monthLabel(rows[0].month.year_month) + " a " + monthLabel(rows[rows.length - 1].month.year_month);
+    yearCaption.textContent = "De " + span + ". " +
+      Math.round(yearTotal).toLocaleString("es-ES") + " MWh curtailed" +
+      (tech === "Todas" ? " en total." : " en " + tech + ".") +
+      " El color es el MWh/día medio curtailado en esa hora durante ese mes, para poder comparar meses de distinta duración.";
+
+    yearGrid.innerHTML = "";
+    yearGrid.appendChild(document.createElement("div")).className = "hm-corner";
+    for (var h = 0; h < 24; h++) {
+      var hl = document.createElement("div");
+      hl.className = "hm-hour-label";
+      hl.textContent = h;
+      yearGrid.appendChild(hl);
+    }
+    rows.forEach(function (r) {
+      var ml = document.createElement("div");
+      ml.className = "hm-day-label";
+      ml.textContent = MONTH_NAMES_ES_SHORT[parseInt(r.month.year_month.split("-")[1], 10) - 1];
+      yearGrid.appendChild(ml);
+      r.perHourAvg.forEach(function (avg, hour) {
+        var cell = document.createElement("div");
+        cell.className = "hm-cell";
+        var pct = avg > 0 ? Math.max(8, max > 0 ? Math.round((avg / max) * 100) : 0) : 0;
+        cell.style.background = pct === 0
+          ? "var(--gridline)"
+          : "color-mix(in srgb, var(" + varName + ") " + pct + "%, var(--gridline))";
+        cell.addEventListener("mousemove", function (evt) {
+          showTooltip(evt, "<strong>" + monthLabel(r.month.year_month) + ", " + hour + ":00–" + hour + ":59</strong><br>" +
+            avg.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " MWh/día curtailed" +
+            (tech === "Todas" ? "" : " (" + escapeHtml(tech) + ")"));
+        });
+        cell.addEventListener("mouseleave", hideTooltip);
+        yearGrid.appendChild(cell);
+      });
+    });
+
+    yearScaleBar.style.background = "linear-gradient(to right, var(--gridline), color-mix(in srgb, var(" + varName + ") 100%, var(--gridline)))";
+    yearScaleMax.textContent = Math.round(max).toLocaleString("es-ES") + " MWh/día (celda máx.)";
+  }
+
   fetch("../data/processed/curtailment_heatmap.json")
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (months) {
@@ -260,15 +373,21 @@
       var mostRecent = months.slice().sort(function (a, b) { return a.year_month < b.year_month ? 1 : -1; })[0];
       monthSel.value = mostRecent.year_month;
       render();
+      renderYear();
     })
     .catch(function (err) {
       caption.textContent = "No se pudo cargar curtailment_heatmap.json -- ¿se ha ejecutado scripts/build_curtailment_heatmap.py?";
+      yearCaption.textContent = caption.textContent;
       console.error(err);
     });
 
   monthSel.addEventListener("change", render);
   techSel.addEventListener("change", render);
-  document.documentElement.addEventListener("themechange", render);
+  yearTechSel.addEventListener("change", renderYear);
+  document.documentElement.addEventListener("themechange", function () {
+    render();
+    renderYear();
+  });
 })();
 </script>
 </body>
