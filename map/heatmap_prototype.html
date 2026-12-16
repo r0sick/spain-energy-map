@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Prototipo — Heatmap de curtailment</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  :root { --heat-all: #3a7ca5; } /* distinct from every --series-N (shared.css) so
+    "Todas" doesn't read as the same grey as Carbón y derivados (--series-6) */
+
+  .proto-banner {
+    background: var(--surface-1);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+  .proto-banner strong { color: var(--text-primary); }
+
+  .select-control {
+    background: var(--page-plane);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.85rem;
+  }
+  .rank-label { color: var(--text-secondary); font-size: 0.85rem; }
+  .chart-caption { margin: -4px 0 14px; color: var(--text-secondary); font-size: 0.85rem; }
+
+  #heatmap-wrap { overflow-x: auto; }
+  .heatmap-grid {
+    display: grid;
+    grid-template-columns: 34px repeat(24, minmax(20px, 28px));
+    gap: 2px;
+    min-width: 640px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hm-corner { background: transparent; }
+  .hm-hour-label, .hm-day-label {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hm-day-label { justify-content: flex-end; padding-right: 2px; }
+  .hm-cell {
+    aspect-ratio: 1 / 1;
+    border-radius: 2px;
+    cursor: default;
+  }
+  .hm-cell:hover { outline: 1.5px solid var(--text-primary); outline-offset: -1.5px; }
+
+  .heatmap-scale {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+  .heatmap-scale .bar {
+    width: 160px;
+    height: 10px;
+    border-radius: 5px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Prototipo — Heatmap de curtailment por día y hora</h1>
+    <p>No enlazado desde el dashboard todavía. Fuente: ESIOS I90DIA (archivo 34, tabla I90DIA03), sentido "Bajar" (instrucción de reducir producción por restricciones técnicas).</p>
+  </div>
+  <div class="header-actions">
+    <button id="theme-toggle" type="button" aria-label="Cambiar tema">🌓 Auto</button>
+  </div>
+</header>
+
+<main>
+  <div class="proto-banner">
+    <strong>Nota de alcance:</strong> este heatmap agrega <strong>todas</strong> las Unidades de Programación de tipo Generación con tecnología conocida (2.972 de 2.972 en el registro), no solo las que tienen una planta geolocalizada. Por eso sus totales mensuales son bastante más altos que los de "Curtailment por nodo de red" en el dashboard principal, que sí se limita a las ~205 UP con planta cruzada — son dos alcances distintos a propósito, no una inconsistencia. Datos definitivos con ~90 días de retraso, igual que el resto del sitio.
+  </div>
+
+  <section class="card">
+    <h2>MWh curtailed por día y hora</h2>
+    <div class="controls">
+      <label class="rank-label" for="hm-month">Mes</label>
+      <select id="hm-month" class="select-control"></select>
+      <label class="rank-label" for="hm-tech">Tecnología</label>
+      <select id="hm-tech" class="select-control"></select>
+    </div>
+    <p id="hm-caption" class="chart-caption"></p>
+    <div id="heatmap-wrap">
+      <div id="heatmap-grid" class="heatmap-grid"></div>
+    </div>
+    <div class="heatmap-scale">
+      <span>0 MWh</span>
+      <span class="bar" id="hm-scale-bar"></span>
+      <span id="hm-scale-max"></span>
+    </div>
+  </section>
+</main>
+
+<div id="tooltip"></div>
+
+<script src="theme.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var SERIES_ORDER = [
+    "Solar", "Eólica", "Hidráulica", "Gas / Ciclo Combinado",
+    "Nuclear", "Carbón y derivados", "Cogeneración / Biomasa / Residuos",
+    "Almacenamiento / Híbridas"
+  ];
+  var SERIES_VARS = ["--series-1","--series-2","--series-3","--series-4","--series-5","--series-6","--series-7","--series-8"];
+  var MONTH_NAMES_ES_FULL = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+  function varNameFor(tech) {
+    var idx = SERIES_ORDER.indexOf(tech);
+    return idx === -1 ? "--text-primary" : SERIES_VARS[idx];
+  }
+  function monthLabel(yearMonth) {
+    var parts = yearMonth.split("-");
+    return MONTH_NAMES_ES_FULL[parseInt(parts[1], 10) - 1] + " de " + parts[0];
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var tooltip = document.getElementById("tooltip");
+  function showTooltip(evt, html) {
+    tooltip.innerHTML = html;
+    var x = evt.clientX, y = evt.clientY;
+    var margin = 12;
+    requestAnimationFrame(function () {
+      var w = tooltip.offsetWidth;
+      var clampedX = Math.min(Math.max(x, w / 2 + margin), window.innerWidth - w / 2 - margin);
+      tooltip.style.left = clampedX + "px";
+      tooltip.style.top = y + "px";
+    });
+    tooltip.style.opacity = "1";
+  }
+  function hideTooltip() { tooltip.style.opacity = "0"; }
+
+  var monthSel = document.getElementById("hm-month");
+  var techSel = document.getElementById("hm-tech");
+  var caption = document.getElementById("hm-caption");
+  var grid = document.getElementById("heatmap-grid");
+  var scaleBar = document.getElementById("hm-scale-bar");
+  var scaleMax = document.getElementById("hm-scale-max");
+
+  var history = [];
+
+  function currentMonth() {
+    return history.find(function (m) { return m.year_month === monthSel.value; });
+  }
+
+  function populateTechSelect(month) {
+    var prev = techSel.value;
+    techSel.innerHTML = "";
+    // Match the series-color order (shared.css/SERIES_ORDER) instead of the JSON's
+    // alphabetical order, so the dropdown reads the same way the rest of the
+    // dashboard's legends do; anything not in SERIES_ORDER (e.g. "Otros") sorts last.
+    var sorted = month.technologies.slice().sort(function (a, b) {
+      if (a === "Todas") return -1;
+      if (b === "Todas") return 1;
+      var ia = SERIES_ORDER.indexOf(a), ib = SERIES_ORDER.indexOf(b);
+      if (ia === -1 && ib === -1) return a < b ? -1 : 1;
+      if (ia === -1) return 1;
+      if (ib === -1) return -1;
+      return ia - ib;
+    });
+    sorted.forEach(function (t) {
+      var opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      techSel.appendChild(opt);
+    });
+    techSel.value = month.technologies.indexOf(prev) !== -1 ? prev : "Todas";
+  }
+
+  function render() {
+    var month = currentMonth();
+    if (!month) return;
+    populateTechSelect(month);
+    var tech = techSel.value;
+    var matrix = month.matrix[tech];
+    var varName = tech === "Todas" ? "--heat-all" : varNameFor(tech);
+
+    var max = 0;
+    matrix.forEach(function (row) { row.forEach(function (v) { if (v > max) max = v; }); });
+
+    var techTotal = matrix.reduce(function (sum, row) { return sum + row.reduce(function (a, b) { return a + b; }, 0); }, 0);
+    caption.textContent = "Del " + month.period_start + " al " + month.period_end +
+      " (" + month.days_ok + "/" + month.days_in_month + " días disponibles). " +
+      Math.round(techTotal).toLocaleString("es-ES") + " MWh curtailed" +
+      (tech === "Todas" ? " en total ese mes." : " en " + tech + " ese mes.");
+
+    grid.innerHTML = "";
+    grid.appendChild(document.createElement("div")).className = "hm-corner";
+    for (var h = 0; h < 24; h++) {
+      var hl = document.createElement("div");
+      hl.className = "hm-hour-label";
+      hl.textContent = h;
+      grid.appendChild(hl);
+    }
+    matrix.forEach(function (row, dayIdx) {
+      var dl = document.createElement("div");
+      dl.className = "hm-day-label";
+      dl.textContent = dayIdx + 1;
+      grid.appendChild(dl);
+      row.forEach(function (mwh, hour) {
+        var cell = document.createElement("div");
+        cell.className = "hm-cell";
+        // Zero mwh must look emptier than any nonzero cell, not just a rounded-down
+        // one -- mixing nonzero cells toward --gridline (not --page-plane, which is
+        // lighter) keeps that true, and the 8% floor keeps a tiny-but-real value
+        // visually distinct from true zero instead of rounding away to the same pct.
+        var pct = mwh > 0 ? Math.max(8, max > 0 ? Math.round((mwh / max) * 100) : 0) : 0;
+        cell.style.background = pct === 0
+          ? "var(--gridline)"
+          : "color-mix(in srgb, var(" + varName + ") " + pct + "%, var(--gridline))";
+        cell.addEventListener("mousemove", function (evt) {
+          showTooltip(evt, "<strong>" + (dayIdx + 1) + " de " + monthLabel(month.year_month) + ", " +
+            hour + ":00–" + hour + ":59</strong><br>" + mwh.toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " MWh curtailed" +
+            (tech === "Todas" ? "" : " (" + escapeHtml(tech) + ")"));
+        });
+        cell.addEventListener("mouseleave", hideTooltip);
+        grid.appendChild(cell);
+      });
+    });
+
+    scaleBar.style.background = "linear-gradient(to right, var(--gridline), color-mix(in srgb, var(" + varName + ") 100%, var(--gridline)))";
+    scaleMax.textContent = Math.round(max).toLocaleString("es-ES") + " MWh (celda máx.)";
+  }
+
+  fetch("../data/processed/curtailment_heatmap.json")
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (months) {
+      if (!Array.isArray(months) || !months.length) return;
+      history = months;
+      var chronological = months.slice().sort(function (a, b) { return a.year_month < b.year_month ? -1 : 1; });
+      chronological.forEach(function (m) {
+        var opt = document.createElement("option");
+        opt.value = m.year_month;
+        opt.textContent = monthLabel(m.year_month);
+        monthSel.appendChild(opt);
+      });
+      var mostRecent = months.slice().sort(function (a, b) { return a.year_month < b.year_month ? 1 : -1; })[0];
+      monthSel.value = mostRecent.year_month;
+      render();
+    })
+    .catch(function (err) {
+      caption.textContent = "No se pudo cargar curtailment_heatmap.json -- ¿se ha ejecutado scripts/build_curtailment_heatmap.py?";
+      console.error(err);
+    });
+
+  monthSel.addEventListener("change", render);
+  techSel.addEventListener("change", render);
+  document.documentElement.addEventListener("themechange", render);
+})();
+</script>
+</body>
+</html>
