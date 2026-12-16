@@ -41,7 +41,7 @@
     font-variant-numeric: tabular-nums;
   }
   .hm-corner { background: transparent; }
-  .hm-hour-label, .hm-day-label {
+  .hm-col-label, .hm-row-label {
     font-size: 0.65rem;
     color: var(--text-muted);
     text-align: center;
@@ -49,7 +49,7 @@
     align-items: center;
     justify-content: center;
   }
-  .hm-day-label { justify-content: flex-end; padding-right: 2px; }
+  .hm-row-label { justify-content: flex-end; padding-right: 2px; }
   .hm-cell {
     aspect-ratio: 1 / 1;
     border-radius: 2px;
@@ -235,20 +235,28 @@
       Math.round(techTotal).toLocaleString("es-ES") + " MWh curtailed" +
       (tech === "Todas" ? " en total ese mes." : " en " + tech + " ese mes.");
 
+    // Días en el eje X (columnas), horas en el eje Y (filas) -- se lee mejor la curva
+    // de un día concreto bajando por una columna. El nº de columnas depende del mes
+    // (28-31 días), así que el grid-template-columns se fija aquí, no en el CSS.
+    var daysInMonth = matrix.length;
     grid.innerHTML = "";
+    grid.style.gridTemplateColumns = "34px repeat(" + daysInMonth + ", minmax(20px, 28px))";
     grid.appendChild(document.createElement("div")).className = "hm-corner";
-    for (var h = 0; h < 24; h++) {
-      var hl = document.createElement("div");
-      hl.className = "hm-hour-label";
-      hl.textContent = h;
-      grid.appendChild(hl);
-    }
-    matrix.forEach(function (row, dayIdx) {
+    for (var d = 0; d < daysInMonth; d++) {
       var dl = document.createElement("div");
-      dl.className = "hm-day-label";
-      dl.textContent = dayIdx + 1;
+      dl.className = "hm-col-label";
+      dl.textContent = d + 1;
       grid.appendChild(dl);
-      row.forEach(function (mwh, hour) {
+    }
+    var hours = [];
+    for (var hh = 0; hh < 24; hh++) hours.push(hh);
+    hours.forEach(function (hour) {
+      var hl = document.createElement("div");
+      hl.className = "hm-row-label";
+      hl.textContent = hour;
+      grid.appendChild(hl);
+      matrix.forEach(function (row, dayIdx) {
+        var mwh = row[hour];
         var cell = document.createElement("div");
         cell.className = "hm-cell";
         // Zero mwh must look emptier than any nonzero cell, not just a rounded-down
@@ -328,13 +336,13 @@
     yearGrid.appendChild(document.createElement("div")).className = "hm-corner";
     for (var h = 0; h < 24; h++) {
       var hl = document.createElement("div");
-      hl.className = "hm-hour-label";
+      hl.className = "hm-col-label";
       hl.textContent = h;
       yearGrid.appendChild(hl);
     }
     rows.forEach(function (r) {
       var ml = document.createElement("div");
-      ml.className = "hm-day-label";
+      ml.className = "hm-row-label";
       ml.textContent = MONTH_NAMES_ES_SHORT[parseInt(r.month.year_month.split("-")[1], 10) - 1];
       yearGrid.appendChild(ml);
       r.perHourAvg.forEach(function (avg, hour) {
