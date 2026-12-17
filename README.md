@@ -39,8 +39,10 @@ Curtailment (needs `ESIOS_API_KEY`), run separately:
 
 ```bash
 python scripts/fetch_curtailment_by_agent.py --start 2026-09-01 --end 2026-09-30
+python scripts/build_curtailment_by_agent_history.py --year 2026
 python scripts/curtailment_by_plant.py
 python scripts/build_curtailment_history.py --year 2026
+python scripts/build_curtailment_heatmap.py --year 2026
 ```
 
 I90DIA (the underlying ESIOS report) publishes with a ~90-day settlement
@@ -61,11 +63,14 @@ Must be served over HTTP, not opened as `file://` — the pages fetch
 `data/processed/*.json` by relative path.
 
 - **`map/index.html`** — installed MW by market agent and technology,
-  curtailment by agent, curtailment by grid node (month by month), and a
-  plant ↔ grid-node connection search.
+  curtailment by agent (month by month and total), curtailment by grid node
+  (month by month), and a plant ↔ grid-node connection search.
 - **`map/mapa.html`** — the interactive map: power plants, substations,
   transmission/distribution lines, REE grid-access nodes, international and
   island interconnections, and region/province boundaries.
+- **`map/heatmap.html`** — curtailment by technology as a day x hour
+  heatmap per month, with an annual month x hour view you can drill down
+  from into any month.
 
 ## Data sources
 

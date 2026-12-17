@@ -114,7 +114,16 @@ def fetch(start: str, end: str) -> pd.DataFrame:
     return long
 
 
-def join_to_agents(long: pd.DataFrame, start: str, end: str) -> pd.DataFrame:
+def curtail_join(long: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Filter to curtailment rows (Sentido == 'Bajar') and join them to each
+    UP's agent/capacity from up_master.csv. Pulled out of join_to_agents so
+    build_curtailment_by_agent_history.py can reuse the exact same join per
+    month, and again across months for a combined total, instead of
+    re-deriving it (and risking it drifting from the single-period script).
+    Returns (joined curtailment rows, full Generación master) -- the master
+    is returned too since summarize_agents() needs it for installed_mw per
+    agent, including agents with zero curtailment that month.
+    """
     master = pd.read_csv(PROCESSED_DIR / "up_master.csv")
     master = master[master["up_type"] == "Generación"][["up_code", "agent_name", "mw_max"]]
 
@@ -129,8 +138,13 @@ def join_to_agents(long: pd.DataFrame, start: str, end: str) -> pd.DataFrame:
               f"(stale registry or non-generation UP) -- excluded, not guessed.")
 
     joined = curtailed.merge(master, how="inner", on="up_code")
-    period_hours = long["date"].nunique() * 24
+    return joined, master
 
+
+def summarize_agents(joined: pd.DataFrame, master: pd.DataFrame, period_hours: float) -> pd.DataFrame:
+    """Per-agent curtailed MWh and the installed-capacity-hours intensity
+    proxy, for whatever period `joined`/`period_hours` cover (one day, one
+    month, or many months concatenated for a combined total)."""
     per_agent = joined.groupby("agent_name").agg(
         curtailed_mwh=("mwh", "sum"),
         up_count=("up_code", "nunique"),
@@ -146,7 +160,13 @@ def join_to_agents(long: pd.DataFrame, start: str, end: str) -> pd.DataFrame:
     per_agent["curtailment_intensity_pct"] = (
         per_agent["curtailed_mwh"] / per_agent["capacity_mwh_period"] * 100
     ).round(2)
-    per_agent = per_agent.sort_values("curtailment_intensity_pct", ascending=False)
+    return per_agent.sort_values("curtailment_intensity_pct", ascending=False)
+
+
+def join_to_agents(long: pd.DataFrame, start: str, end: str) -> pd.DataFrame:
+    joined, master = curtail_join(long)
+    period_hours = long["date"].nunique() * 24
+    per_agent = summarize_agents(joined, master, period_hours)
 
     out_path = PROCESSED_DIR / "curtailment_by_agent.csv"
     per_agent.to_csv(out_path, index=False, encoding="utf-8")

@@ -180,6 +180,8 @@
     <h2>Restricciones técnicas (curtailment) por agente</h2>
     <p id="curtailment-caption" class="chart-caption"></p>
     <div class="controls">
+      <label class="rank-label" for="curtailment-period">Periodo</label>
+      <select id="curtailment-period" class="select-control"></select>
       <label class="rank-label" for="curtailment-metric">Ranking por</label>
       <select id="curtailment-metric" class="select-control">
         <option value="curtailment_intensity_pct" selected>Intensidad (% de capacidad instalada)</option>
@@ -622,30 +624,56 @@
   });
 
   // ---- Curtailment by agent (ESIOS I90DIA, ~90-day settlement lag) ----
-  // Optional dataset: only generated once fetch_curtailment_by_agent.py has
-  // been run at least once. The whole card stays hidden rather than
+  // Optional dataset: only generated once build_curtailment_by_agent_history.py
+  // has been run at least once. The whole card stays hidden rather than
   // showing a load-error, since this is genuinely optional extra data, not
   // a core page dependency like up_master.json.
-  var curtailmentData = null;
-  var curtailmentState = { metric: "curtailment_intensity_pct", count: 10 };
+  var curtailmentHistory = null; // { months: [...], total: {...} }
+  var curtailmentState = { metric: "curtailment_intensity_pct", count: 10, period: "total" };
   var MONTH_NAMES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 
   function formatDateEs(iso) {
     var parts = iso.split("-");
     return parseInt(parts[2], 10) + " de " + MONTH_NAMES_ES[parseInt(parts[1], 10) - 1] + " de " + parts[0];
   }
+  function monthLabelEs(yearMonth) {
+    var parts = yearMonth.split("-");
+    return MONTH_NAMES_ES[parseInt(parts[1], 10) - 1] + " de " + parts[0];
+  }
 
-  fetch("../data/processed/curtailment_by_agent.json")
+  fetch("../data/processed/curtailment_by_agent_history.json")
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (payload) {
-      curtailmentData = payload;
+      curtailmentHistory = payload;
       document.getElementById("curtailment-card").style.display = "";
+
+      var periodSel = document.getElementById("curtailment-period");
+      var totalOpt = document.createElement("option");
+      totalOpt.value = "total";
+      totalOpt.textContent = "Total (" + payload.months.length + " " + (payload.months.length === 1 ? "mes completo" : "meses completos") + ")";
+      periodSel.appendChild(totalOpt);
+      payload.months.slice().sort(function (a, b) { return a.year_month < b.year_month ? -1 : 1; })
+        .forEach(function (m) {
+          var opt = document.createElement("option");
+          opt.value = m.year_month;
+          opt.textContent = monthLabelEs(m.year_month);
+          periodSel.appendChild(opt);
+        });
+      periodSel.value = "total";
+
       renderCurtailment();
     })
-    .catch(function () {
-      // No curtailment data generated yet -- not an error, just not run.
+    .catch(function (err) {
+      // A missing file (dataset not generated yet) is expected and fine; a
+      // thrown HTTP error or a bug inside the .then() chain is not -- log it
+      // so a broken render doesn't just look like "feature never ran".
+      console.warn("curtailment_by_agent_history.json: not loaded/rendered --", err);
     });
 
+  document.getElementById("curtailment-period").addEventListener("change", function (e) {
+    curtailmentState.period = e.target.value;
+    renderCurtailment();
+  });
   document.getElementById("curtailment-metric").addEventListener("change", function (e) {
     curtailmentState.metric = e.target.value;
     renderCurtailment();
@@ -656,17 +684,28 @@
   });
 
   function renderCurtailment() {
-    if (!curtailmentData) return;
+    if (!curtailmentHistory) return;
+    var isTotal = curtailmentState.period === "total";
+    var period = isTotal
+      ? curtailmentHistory.total
+      : curtailmentHistory.months.find(function (m) { return m.year_month === curtailmentState.period; });
+    if (!period) return;
+
     var metric = curtailmentState.metric;
     var isIntensity = metric === "curtailment_intensity_pct";
     var caption = document.getElementById("curtailment-caption");
-    caption.textContent = "Del " + formatDateEs(curtailmentData.period_start) + " al " +
-      formatDateEs(curtailmentData.period_end) + " (ESIOS I90DIA, datos definitivos con ~90 días de retraso). " +
+    var periodDescription = isTotal
+      ? "Del " + formatDateEs(period.period_start) + " al " + formatDateEs(period.period_end) +
+        " (" + period.months_included + " meses completos, " + period.days_ok + " días)."
+      : monthLabelEs(period.year_month).replace(/^./, function (c) { return c.toUpperCase(); }) +
+        " (" + period.days_ok + "/" + period.days_in_month + " días disponibles" +
+        (period.days_failed ? ", " + period.days_failed + " excluido(s)" : "") + ").";
+    caption.textContent = periodDescription + " ESIOS I90DIA, datos definitivos con ~90 días de retraso. " +
       (isIntensity
         ? "Intensidad = MWh curtailed ÷ (capacidad instalada × horas del periodo) -- una aproximación, no el % real de producción perdida."
         : "MWh totales curtailed (instrucciones de reducción por restricciones técnicas) en el periodo.");
 
-    var rows = curtailmentData.agents.slice().sort(function (a, b) { return b[metric] - a[metric]; });
+    var rows = period.agents.slice().sort(function (a, b) { return b[metric] - a[metric]; });
     var n = curtailmentState.count > 0 ? curtailmentState.count : rows.length;
     rows = rows.slice(0, n);
 
@@ -680,7 +719,7 @@
     rows.forEach(function (r) {
       var pct = Math.max(2, (r[metric] / maxVal) * 100);
       var valueText = isIntensity
-        ? r[metric].toLocaleString("es-ES", { maximumFractionDigits: 2 }) + "%"
+        ? r[metric].toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%"
         : Math.round(r[metric]).toLocaleString("es-ES") + " MWh";
       var row = document.createElement("div");
       row.className = "rank-row";
